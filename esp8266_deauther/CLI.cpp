@@ -7,9 +7,8 @@
 #include "wifi.h"
 
 /*
-   Shitty code used less resources so I will keep this clusterfuck as it is,
-   but if you're interested I made a library for this: github.com/spacehuhn/SimpleCLI
- */
+   Shitty code used less resources so I will keep this clusterfuck as it is
+*/
 
 CLI::CLI() {
     list  = new SimpleList<String>;

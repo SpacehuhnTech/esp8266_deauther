@@ -13,7 +13,11 @@ enum LED_MODE {
 
 namespace led {
     void setup();
-    void update();
+    void update(bool force = false);
     void setMode(LED_MODE new_mode, bool force = false);
     void setColor(uint8_t r, uint8_t g, uint8_t b);
+    void setCustomColor(uint8_t r, uint8_t g, uint8_t b);
+    void clearCustomColor();
+    void setAlertColor(uint8_t r, uint8_t g, uint8_t b, bool on);
+    void endAlert();
 }

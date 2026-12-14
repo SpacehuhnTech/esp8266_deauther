@@ -1,6 +1,7 @@
 /* This software is licensed under the MIT License: https://github.com/spacehuhntech/esp8266_deauther */
 
 #include "DisplayUI.h"
+#include "led.h"
 
 #include "settings.h"
 
@@ -88,7 +89,17 @@ void DisplayUI::setup() {
             mode = DISPLAY_MODE::PACKETMONITOR;
         });
         addMenuNode(&mainMenu, D_CLOCK, &clockMenu); // CLOCK
-
+        addMenuNode(&mainMenu, "STOPWATCH", &stopwatchMenu);
+        addMenuNode(&mainMenu, "TIMER", &countdownMenu);
+        addMenuNode(&mainMenu, "DEVICE STATUS", [this]() {
+            mode = DISPLAY_MODE::STATUS;
+            display.setFont(ArialMT_Plain_10);
+            display.setTextAlignment(TEXT_ALIGN_LEFT);
+        });
+        addMenuNode(&mainMenu, "SETTINGS", &settingsMenu);
+#if !defined(LED_DIGITAL) && (defined(LED_RGB) || defined(LED_NEOPIXEL) || defined(LED_DOTSTAR) || defined(LED_MY92))
+        addMenuNode(&mainMenu, "RGB LED", &ledColorMenu);
+#endif
 #ifdef HIGHLIGHT_LED
         addMenuNode(&mainMenu, D_LED, [this]() {     // LED
             highlightLED = !highlightLED;
@@ -453,7 +464,119 @@ void DisplayUI::setup() {
             display.setFont(ArialMT_Plain_24);
             display.setTextAlignment(TEXT_ALIGN_CENTER);
         });
+        addMenuNode(&clockMenu, [this]() {
+            return String("FORMAT: ") + (clock24Hour ? "24H" : "12H");
+        }, [this]() { clock24Hour = !clock24Hour; });
     });
+
+    // STOPWATCH MENU
+    createMenu(&stopwatchMenu, &mainMenu, [this]() {
+        addMenuNode(&stopwatchMenu, "RESET", [this]() {
+            stopwatchRunning = false;
+            stopwatchElapsed = 0;
+        });
+        addMenuNode(&stopwatchMenu, "VIEW", [this]() {
+            mode = DISPLAY_MODE::STOPWATCH;
+            display.setFont(ArialMT_Plain_16);
+            display.setTextAlignment(TEXT_ALIGN_CENTER);
+        });
+    });
+
+    // TIMER
+    createMenu(&countdownMenu, &mainMenu, [this]() {
+        addMenuNode(&countdownMenu, [this]() {
+            return String("MINUTES: ") + String(countdownMinutes);
+        }, [this]() {
+            countdownMinutes = countdownMinutes >= 60 ? 0 : countdownMinutes + 1;
+        });
+        addMenuNode(&countdownMenu, [this]() {
+            return String("SECONDS: ") + String(countdownSeconds);
+        }, [this]() {
+            countdownSeconds = countdownSeconds >= 59 ? 0 : countdownSeconds + 1;
+        });
+        addMenuNode(&countdownMenu, "START TIMER", [this]() {
+            stopCountdownLedAlert();
+            countdownDuration = countdownMinutes * 60000UL + countdownSeconds * 1000UL;
+            countdownRemaining = countdownDuration;
+            countdownRunning = true;
+            countdownFinished = false;
+            countdownStartedAt = currentTime;
+            countdownFlashOn = false;
+            countdownSelection = 0;
+            display.normalDisplay();
+            mode = DISPLAY_MODE::COUNTDOWN;
+            display.setFont(ArialMT_Plain_24);
+            display.setTextAlignment(TEXT_ALIGN_CENTER);
+        });
+        addMenuNode(&countdownMenu, "RESET TIMER", &resetTimerMenu);
+    });
+
+    createMenu(&resetTimerMenu, &countdownMenu, [this]() {
+        addMenuNode(&resetTimerMenu, "RESET MINUTES", [this]() {
+            countdownMinutes = 0;
+            countdownDuration = countdownMinutes * 60000UL + countdownSeconds * 1000UL;
+            countdownRemaining = countdownDuration;
+        });
+        addMenuNode(&resetTimerMenu, "RESET SECONDS", [this]() {
+            countdownSeconds = 0;
+            countdownDuration = countdownMinutes * 60000UL + countdownSeconds * 1000UL;
+            countdownRemaining = countdownDuration;
+        });
+    });
+
+    // BUTTON AND DISPLAY SETTINGS
+    createMenu(&settingsMenu, &mainMenu, [this]() {
+        addMenuNode(&settingsMenu, [this]() {
+            uint32_t seconds = settings::getDisplaySettings().timeout;
+            return seconds == 0 ? String("TIMEOUT: OFF") :
+                   String("TIMEOUT: ") + String(seconds / 60) + " MIN";
+        }, [this]() {
+            display_settings_t value = settings::getDisplaySettings();
+            if (value.timeout == 0) value.timeout = 60;
+            else if (value.timeout < 600) value.timeout += 60;
+            else value.timeout = 0;
+            settings::setDisplaySettings(value);
+            settings::save();
+        });
+        addMenuNode(&settingsMenu, [this]() {
+            return String("BRIGHTNESS: ") + String(brightnessStep * 10) + "%";
+        }, [this]() {
+            brightnessStep = brightnessStep <= 1 ? 10 : brightnessStep - 1;
+            display.setContrast((uint16_t)brightnessStep * 255 / 10);
+        });
+        addMenuNode(&settingsMenu, [this]() {
+            return String("SWAP UP/DOWN: ") + (swapNavigation ? "ON" : "OFF");
+        }, [this]() { swapNavigation = !swapNavigation; });
+    });
+
+#if !defined(LED_DIGITAL) && (defined(LED_RGB) || defined(LED_NEOPIXEL) || defined(LED_DOTSTAR) || defined(LED_MY92))
+    createMenu(&ledColorMenu, &mainMenu, [this]() {
+        addMenuNode(&ledColorMenu, [this]() {
+            return String("RED: ") + String(ledRedPercent) + "%";
+        }, [this]() {
+            ledRedPercent = (ledRedPercent + 10) % 110;
+            led::setCustomColor(ledRedPercent * 255 / 100, ledGreenPercent * 255 / 100,
+                                ledBluePercent * 255 / 100);
+        });
+        addMenuNode(&ledColorMenu, [this]() {
+            return String("GREEN: ") + String(ledGreenPercent) + "%";
+        }, [this]() {
+            ledGreenPercent = (ledGreenPercent + 10) % 110;
+            led::setCustomColor(ledRedPercent * 255 / 100, ledGreenPercent * 255 / 100,
+                                ledBluePercent * 255 / 100);
+        });
+        addMenuNode(&ledColorMenu, [this]() {
+            return String("BLUE: ") + String(ledBluePercent) + "%";
+        }, [this]() {
+            ledBluePercent = (ledBluePercent + 10) % 110;
+            led::setCustomColor(ledRedPercent * 255 / 100, ledGreenPercent * 255 / 100,
+                                ledBluePercent * 255 / 100);
+        });
+        addMenuNode(&ledColorMenu, "STATUS COLORS", []() {
+            led::clearCustomColor();
+        });
+    });
+#endif
 
     // ===================== //
 
@@ -482,14 +605,13 @@ void DisplayUI::update(bool force) {
 
     draw(force);
 
-    uint32_t timeout = settings::getDisplaySettings().timeout * 1000;
-
-    if (currentTime > timeout) {
-        if (!tempOff) {
-            if (buttonTime < currentTime - timeout) off();
-        } else {
-            if (buttonTime > currentTime - timeout) on();
-        }
+    uint32_t timeout = settings::getDisplaySettings().timeout * 1000UL;
+    if (timeout == 0) {
+        if (tempOff && buttonTime == currentTime) on();
+    } else if (!tempOff && currentTime - buttonTime >= timeout) {
+        off();
+    } else if (tempOff && currentTime - buttonTime < timeout) {
+        on();
     }
 }
 
@@ -528,12 +650,21 @@ void DisplayUI::setupButtons() {
 
         if (!tempOff) {
             if (mode == DISPLAY_MODE::MENU) {                 // when in menu, go up or down with cursor
-                if (currentMenu->selected > 0) currentMenu->selected--;
-                else currentMenu->selected = currentMenu->list->size() - 1;
+                if (swapNavigation) {
+                    if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
+                    else currentMenu->selected = 0;
+                } else {
+                    if (currentMenu->selected > 0) currentMenu->selected--;
+                    else currentMenu->selected = currentMenu->list->size() - 1;
+                }
             } else if (mode == DISPLAY_MODE::PACKETMONITOR) { // when in packet monitor, change channel
                 scan.setChannel(wifi_channel + 1);
             } else if (mode == DISPLAY_MODE::CLOCK) {         // when in clock, change time
                 setTime(clockHour, clockMinute + 1, clockSecond);
+            } else if (mode == DISPLAY_MODE::STOPWATCH) {
+                stopwatchSelection = 0;
+            } else if (mode == DISPLAY_MODE::COUNTDOWN) {
+                countdownSelection = 0;
             }
         }
     });
@@ -544,12 +675,21 @@ void DisplayUI::setupButtons() {
         buttonTime    = currentTime;
         if (!tempOff) {
             if (mode == DISPLAY_MODE::MENU) {                 // when in menu, go up or down with cursor
-                if (currentMenu->selected > 0) currentMenu->selected--;
-                else currentMenu->selected = currentMenu->list->size() - 1;
+                if (swapNavigation) {
+                    if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
+                    else currentMenu->selected = 0;
+                } else {
+                    if (currentMenu->selected > 0) currentMenu->selected--;
+                    else currentMenu->selected = currentMenu->list->size() - 1;
+                }
             } else if (mode == DISPLAY_MODE::PACKETMONITOR) { // when in packet monitor, change channel
                 scan.setChannel(wifi_channel + 1);
             } else if (mode == DISPLAY_MODE::CLOCK) {         // when in clock, change time
-                setTime(clockHour, clockMinute + 10, clockSecond);
+                setTime(clockHour + 1, clockMinute, clockSecond);
+            } else if (mode == DISPLAY_MODE::STOPWATCH) {
+                stopwatchSelection = 0;
+            } else if (mode == DISPLAY_MODE::COUNTDOWN) {
+                countdownSelection = 0;
             }
         }
     }, buttonDelay);
@@ -561,12 +701,21 @@ void DisplayUI::setupButtons() {
         buttonTime    = currentTime;
         if (!tempOff) {
             if (mode == DISPLAY_MODE::MENU) {                 // when in menu, go up or down with cursor
-                if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
-                else currentMenu->selected = 0;
+                if (swapNavigation) {
+                    if (currentMenu->selected > 0) currentMenu->selected--;
+                    else currentMenu->selected = currentMenu->list->size() - 1;
+                } else {
+                    if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
+                    else currentMenu->selected = 0;
+                }
             } else if (mode == DISPLAY_MODE::PACKETMONITOR) { // when in packet monitor, change channel
                 scan.setChannel(wifi_channel - 1);
             } else if (mode == DISPLAY_MODE::CLOCK) {         // when in clock, change time
                 setTime(clockHour, clockMinute - 1, clockSecond);
+            } else if (mode == DISPLAY_MODE::STOPWATCH) {
+                stopwatchSelection = 1;
+            } else if (mode == DISPLAY_MODE::COUNTDOWN) {
+                countdownSelection = 1;
             }
         }
     });
@@ -577,14 +726,23 @@ void DisplayUI::setupButtons() {
         buttonTime    = currentTime;
         if (!tempOff) {
             if (mode == DISPLAY_MODE::MENU) {                 // when in menu, go up or down with cursor
-                if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
-                else currentMenu->selected = 0;
+                if (swapNavigation) {
+                    if (currentMenu->selected > 0) currentMenu->selected--;
+                    else currentMenu->selected = currentMenu->list->size() - 1;
+                } else {
+                    if (currentMenu->selected < currentMenu->list->size() - 1) currentMenu->selected++;
+                    else currentMenu->selected = 0;
+                }
             } else if (mode == DISPLAY_MODE::PACKETMONITOR) { // when in packet monitor, change channel
                 scan.setChannel(wifi_channel - 1);
             }
 
             else if (mode == DISPLAY_MODE::CLOCK) {           // when in clock, change time
-                setTime(clockHour, clockMinute - 10, clockSecond);
+                setTime(clockHour - 1, clockMinute, clockSecond);
+            } else if (mode == DISPLAY_MODE::STOPWATCH) {
+                stopwatchSelection = 1;
+            } else if (mode == DISPLAY_MODE::COUNTDOWN) {
+                countdownSelection = 1;
             }
         }
     }, buttonDelay);
@@ -609,8 +767,78 @@ void DisplayUI::setupButtons() {
                     mode = DISPLAY_MODE::MENU;
                     break;
 
-                case DISPLAY_MODE::CLOCK:
                 case DISPLAY_MODE::CLOCK_DISPLAY:
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::CLOCK:
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::STOPWATCH:
+                    if (stopwatchSelection == 0) {
+                        if (stopwatchRunning) {
+                            stopwatchElapsed += currentTime - stopwatchStartedAt;
+                            stopwatchRunning = false;
+                        } else {
+                            stopwatchStartedAt = currentTime;
+                            stopwatchRunning = true;
+                        }
+                    } else {
+                        mode = DISPLAY_MODE::MENU;
+                        display.setFont(DejaVu_Sans_Mono_12);
+                        display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    }
+                    break;
+
+                case DISPLAY_MODE::COUNTDOWN:
+                    if (countdownSelection == 0) {
+                        if (countdownFinished) {
+                            stopCountdownLedAlert();
+                            display.normalDisplay();
+                            countdownFinished = false;
+                            countdownFlashOn = false;
+                            countdownRemaining = countdownDuration;
+                        } else if (countdownRunning) {
+                            uint32_t elapsed = currentTime - countdownStartedAt;
+                            if (elapsed >= countdownRemaining) {
+                                countdownRemaining = 0;
+                                countdownRunning = false;
+                                countdownFinished = true;
+                                countdownFlashTime = currentTime;
+                                countdownFlashOn = false;
+                                startCountdownLedAlert();
+                            } else {
+                                countdownRemaining -= elapsed;
+                                countdownRunning = false;
+                            }
+                        } else {
+                            countdownStartedAt = currentTime;
+                            countdownRunning = true;
+                        }
+                    } else {
+                        countdownRunning = false;
+                        countdownFinished = false;
+                        countdownFlashOn = false;
+                        stopCountdownLedAlert();
+                        display.normalDisplay();
+                        mode = DISPLAY_MODE::MENU;
+                        display.setFont(DejaVu_Sans_Mono_12);
+                        display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    }
+                    break;
+
+                case DISPLAY_MODE::STATUS:
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::CREDITS:
                     mode = DISPLAY_MODE::MENU;
                     display.setFont(DejaVu_Sans_Mono_12);
                     display.setTextAlignment(TEXT_ALIGN_LEFT);
@@ -650,6 +878,37 @@ void DisplayUI::setupButtons() {
                     break;
 
                 case DISPLAY_MODE::CLOCK:
+                case DISPLAY_MODE::CLOCK_DISPLAY:
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::STOPWATCH:
+                    // B exits to the stopwatch submenu without clearing the time.
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::COUNTDOWN:
+                    countdownRunning = false;
+                    countdownFinished = false;
+                    countdownFlashOn = false;
+                    stopCountdownLedAlert();
+                    display.normalDisplay();
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::STATUS:
+                    mode = DISPLAY_MODE::MENU;
+                    display.setFont(DejaVu_Sans_Mono_12);
+                    display.setTextAlignment(TEXT_ALIGN_LEFT);
+                    break;
+
+                case DISPLAY_MODE::CREDITS:
                     mode = DISPLAY_MODE::MENU;
                     display.setFont(DejaVu_Sans_Mono_12);
                     display.setTextAlignment(TEXT_ALIGN_LEFT);
@@ -685,6 +944,19 @@ void DisplayUI::draw(bool force) {
         }
 #endif // ifdef RTC_DS3231
 
+        if (countdownRunning) {
+            uint32_t elapsed = currentTime - countdownStartedAt;
+            if (elapsed >= countdownRemaining) {
+                countdownRemaining = 0;
+                countdownRunning = false;
+                countdownFinished = true;
+                countdownFlashTime = currentTime;
+                countdownFlashOn = false;
+                startCountdownLedAlert();
+                display.normalDisplay();
+            }
+        }
+
         switch (mode) {
             case DISPLAY_MODE::BUTTON_TEST:
                 drawButtonTest();
@@ -692,6 +964,10 @@ void DisplayUI::draw(bool force) {
 
             case DISPLAY_MODE::MENU:
                 drawMenu();
+                break;
+
+            case DISPLAY_MODE::CREDITS:
+                drawCredits();
                 break;
 
             case DISPLAY_MODE::LOADSCAN:
@@ -711,6 +987,15 @@ void DisplayUI::draw(bool force) {
             case DISPLAY_MODE::CLOCK:
             case DISPLAY_MODE::CLOCK_DISPLAY:
                 drawClock();
+                break;
+            case DISPLAY_MODE::STOPWATCH:
+                drawStopwatch();
+                break;
+            case DISPLAY_MODE::COUNTDOWN:
+                drawCountdown();
+                break;
+            case DISPLAY_MODE::STATUS:
+                drawStatus();
                 break;
             case DISPLAY_MODE::RESETTING:
                 drawResetting();
@@ -760,6 +1045,28 @@ void DisplayUI::drawMenu() {
     }
 }
 
+void DisplayUI::drawIntro() {
+    drawString(0, center(str(D_INTRO_0), maxLen));
+    drawString(1, center(str(D_INTRO_1), maxLen));
+    drawString(2, center(str(D_INTRO_2), maxLen));
+    drawString(3, center(DEAUTHER_VERSION, maxLen));
+
+    if (scan.isScanning()) {
+        if (currentTime - startTime >= screenIntroTime + 4500) drawString(4, left(str(D_SCANNING_3), maxLen));
+        else if (currentTime - startTime >= screenIntroTime + 3000) drawString(4, left(str(D_SCANNING_2), maxLen));
+        else if (currentTime - startTime >= screenIntroTime + 1500) drawString(4, left(str(D_SCANNING_1), maxLen));
+        else if (currentTime - startTime >= screenIntroTime) drawString(4, left(str(D_SCANNING_0), maxLen));
+    }
+}
+
+void DisplayUI::drawCredits() {
+    display.setFont(ArialMT_Plain_10);
+    display.setTextAlignment(TEXT_ALIGN_CENTER);
+    display.drawString(screenWidth / 2, 8, "Hardware by DSTIKE");
+    display.drawString(screenWidth / 2, 26, "Software by execRooted");
+    display.drawString(screenWidth / 2, 44, String("Version ") + DEAUTHER_VERSION);
+}
+
 void DisplayUI::drawLoadingScan() {
     String percentage;
 
@@ -804,27 +1111,136 @@ void DisplayUI::drawPacketMonitor() {
     }
 }
 
-void DisplayUI::drawIntro() {
-    drawString(0, center(str(D_INTRO_0), maxLen));
-    drawString(1, center(str(D_INTRO_1), maxLen));
-    drawString(2, center(str(D_INTRO_2), maxLen));
-    drawString(3, center(DEAUTHER_VERSION, maxLen));
-    if (scan.isScanning()) {
-        if (currentTime - startTime >= screenIntroTime+4500) drawString(4, left(str(D_SCANNING_3), maxLen));
-        else if (currentTime - startTime >= screenIntroTime+3000) drawString(4, left(str(D_SCANNING_2), maxLen));
-        else if (currentTime - startTime >= screenIntroTime+1500) drawString(4, left(str(D_SCANNING_1), maxLen));
-        else if (currentTime - startTime >= screenIntroTime) drawString(4, left(str(D_SCANNING_0), maxLen));
+void DisplayUI::drawClock() {
+    int shownHour = clockHour;
+    String suffix;
+    if (!clock24Hour) {
+        suffix = clockHour < 12 ? " AM" : " PM";
+        shownHour = clockHour % 12;
+        if (shownHour == 0) shownHour = 12;
+    }
+
+    String timeText = String(shownHour);
+    timeText += ':';
+    if (clockMinute < 10) timeText += '0';
+    timeText += String(clockMinute);
+    timeText += suffix;
+    display.drawString(screenWidth / 2, 18, timeText);
+
+}
+
+void DisplayUI::drawStopwatch() {
+    uint32_t elapsed = stopwatchElapsed;
+    if (stopwatchRunning) elapsed += currentTime - stopwatchStartedAt;
+
+    uint32_t centiseconds = (elapsed / 10) % 100;
+    uint32_t seconds = (elapsed / 1000) % 60;
+    uint32_t minutes = (elapsed / 60000) % 100;
+
+    char text[12];
+    snprintf(text, sizeof(text), "%02lu:%02lu.%02lu",
+             (unsigned long)minutes,
+             (unsigned long)seconds,
+             (unsigned long)centiseconds);
+    display.drawString(screenWidth / 2, 20, text);
+    display.setFont(ArialMT_Plain_10);
+    String action = stopwatchRunning ? "STOP" : "START";
+    display.drawString(screenWidth / 2, 48,
+                       String(stopwatchSelection == 0 ? ">" : "") + action +
+                       (stopwatchSelection == 1 ? "  >MENU" : "   MENU"));
+    display.setFont(ArialMT_Plain_16);
+}
+
+void DisplayUI::drawCountdown() {
+    uint32_t remaining = countdownRemaining;
+    if (countdownRunning) {
+        uint32_t elapsed = currentTime - countdownStartedAt;
+        remaining = elapsed >= countdownRemaining ? 0 : countdownRemaining - elapsed;
+    }
+
+    uint32_t minutes = remaining / 60000UL;
+    uint32_t seconds = (remaining / 1000UL) % 60;
+    char text[12];
+    snprintf(text, sizeof(text), "%02lu:%02lu",
+             (unsigned long)minutes, (unsigned long)seconds);
+    display.drawString(screenWidth / 2, 18, text);
+
+    if (countdownFinished) {
+        if (currentTime - countdownFlashTime >= 500) {
+            countdownFlashTime = currentTime;
+            countdownFlashOn = !countdownFlashOn;
+            if (countdownFlashOn) {
+                display.invertDisplay();
+                uint8_t red = ledRedPercent * 255 / 100;
+                uint8_t green = ledGreenPercent * 255 / 100;
+                uint8_t blue = ledBluePercent * 255 / 100;
+                if (red == 0 && green == 0 && blue == 0) red = green = blue = 255;
+                led::setAlertColor(red, green, blue, true);
+#ifdef HIGHLIGHT_LED
+                digitalWrite(HIGHLIGHT_LED, HIGH);
+#endif // ifdef HIGHLIGHT_LED
+            } else {
+                display.normalDisplay();
+                led::setAlertColor(0, 0, 0, false);
+#ifdef HIGHLIGHT_LED
+                digitalWrite(HIGHLIGHT_LED, LOW);
+#endif // ifdef HIGHLIGHT_LED
+            }
+        }
+        display.setFont(ArialMT_Plain_10);
+        display.drawString(screenWidth / 2, 50,
+                           countdownSelection == 0 ? ">RESET  MENU" : " RESET  >MENU");
+        display.setFont(ArialMT_Plain_24);
+    } else {
+        display.setFont(ArialMT_Plain_10);
+        String action = countdownRunning ? "STOP" : "START";
+        display.drawString(screenWidth / 2, 50,
+                           String(countdownSelection == 0 ? ">" : "") + action +
+                           (countdownSelection == 1 ? "  >MENU" : "   MENU"));
+        display.setFont(ArialMT_Plain_24);
     }
 }
 
-void DisplayUI::drawClock() {
-    String clockTime = String(clockHour);
+void DisplayUI::drawStatus() {
+    uint32_t totalSeconds = currentTime / 1000UL;
+    uint32_t days = totalSeconds / 86400UL;
+    uint32_t hours = (totalSeconds / 3600UL) % 24;
+    uint32_t minutes = (totalSeconds / 60UL) % 60;
+    char uptime[22];
+    snprintf(uptime, sizeof(uptime), "UPTIME: %02lud %02luh %02lum",
+             (unsigned long)days, (unsigned long)hours, (unsigned long)minutes);
+    drawString(0, uptime);
+    drawString(1, String("HEAP: ") + String(ESP.getFreeHeap()));
+    drawString(2, String("WIFI CH: ") + String(wifi_channel));
+}
 
-    clockTime += ':';
-    if (clockMinute < 10) clockTime += '0';
-    clockTime += String(clockMinute);
+void DisplayUI::startCountdownLedAlert() {
+    countdownLedAlertActive = true;
+    countdownFlashOn = false;
+    countdownFlashTime = currentTime;
 
-    display.drawString(64, 20, clockTime);
+    uint8_t red = ledRedPercent * 255 / 100;
+    uint8_t green = ledGreenPercent * 255 / 100;
+    uint8_t blue = ledBluePercent * 255 / 100;
+    if (red == 0 && green == 0 && blue == 0) red = green = blue = 255;
+    led::setAlertColor(red, green, blue, false);
+#ifdef HIGHLIGHT_LED
+    countdownSavedHighlightLED = highlightLED;
+    digitalWrite(HIGHLIGHT_LED, LOW);
+#endif // ifdef HIGHLIGHT_LED
+    display.normalDisplay();
+}
+
+void DisplayUI::stopCountdownLedAlert() {
+    if (countdownLedAlertActive) {
+        countdownLedAlertActive = false;
+        led::endAlert();
+#ifdef HIGHLIGHT_LED
+        digitalWrite(HIGHLIGHT_LED, countdownSavedHighlightLED ? HIGH : LOW);
+#endif // ifdef HIGHLIGHT_LED
+    }
+    countdownFlashOn = false;
+    display.normalDisplay();
 }
 
 void DisplayUI::drawResetting() {
@@ -846,19 +1262,27 @@ void DisplayUI::changeMenu(Menu* menu) {
             return;
         }
 
+        bool restoreSelection = menu->selectionInitialized;
+        uint8_t savedSelection = menu->selected;
         if (currentMenu) clearMenu(currentMenu);
-        currentMenu           = menu;
-        currentMenu->selected = 0;
-        buttonTime            = currentTime;
+        currentMenu = menu;
+        currentMenu->selected = restoreSelection ? savedSelection : 0;
+        buttonTime = currentTime;
 
         if (selectedID < 0) selectedID = 0;
 
         if (currentMenu->parentMenu) {
             addMenuNode(currentMenu, D_BACK, currentMenu->parentMenu); // add [BACK]
-            currentMenu->selected = 1;
+            if (!restoreSelection) currentMenu->selected = 1;
         }
 
         if (currentMenu->build) currentMenu->build();
+
+        if (currentMenu->list->size() == 0) currentMenu->selected = 0;
+        else if (currentMenu->selected >= currentMenu->list->size()) {
+            currentMenu->selected = currentMenu->list->size() - 1;
+        }
+        currentMenu->selectionInitialized = true;
     }
 }
 
@@ -870,6 +1294,7 @@ void DisplayUI::createMenu(Menu* menu, Menu* parent, std::function<void()>build)
     menu->list       = new SimpleList<MenuNode>;
     menu->parentMenu = parent;
     menu->selected   = 0;
+    menu->selectionInitialized = false;
     menu->build      = build;
 }
 

@@ -6,6 +6,7 @@
 #include "language.h"     // prnt and prntln
 #include "EEPROMHelper.h" // To load and save settings_t
 #include "debug.h"
+#include <string.h>
 
 #define MAGIC_NUM 3416245
 
@@ -116,6 +117,17 @@ namespace settings {
         // calc and check hash
         if (newData.magic_num == MAGIC_NUM) {
             data                  = newData;
+
+            // Migrate devices that still have the original factory AP credentials
+            // saved in EEPROM. Updating A_config.h alone does not replace stored settings.
+            if (strcmp(data.ap.ssid, "pwned") == 0 &&
+                strcmp(data.ap.password, "deauther") == 0) {
+                strncpy(data.ap.ssid, AP_SSID, sizeof(data.ap.ssid) - 1);
+                data.ap.ssid[sizeof(data.ap.ssid) - 1] = '\0';
+                strncpy(data.ap.password, AP_PASSWD, sizeof(data.ap.password) - 1);
+                data.ap.password[sizeof(data.ap.password) - 1] = '\0';
+            }
+
             data.version.major    = DEAUTHER_VERSION_MAJOR;
             data.version.minor    = DEAUTHER_VERSION_MINOR;
             data.version.revision = DEAUTHER_VERSION_REVISION;

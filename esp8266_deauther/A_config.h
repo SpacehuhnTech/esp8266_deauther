@@ -8,6 +8,9 @@
 
 #define DEFAULT_ESP8266
 
+//#define DSTIKE_DEAUTHER_WATCH_V2
+
+
 // #define NODEMCU
 // #define WEMOS_D1_MINI
 // #define HACKHELD_VEGA
@@ -41,7 +44,6 @@
 // #define DSTIKE_USB_DEAUTHER
 // #define DSTIKE_USB_DEAUTHER_V2
 // #define DSTIKE_DEAUTHER_WATCH
-// #define DSTIKE_DEAUTHER_WATCH_V2
 // #define DSTIKE_DEAUTHER_MINI
 // #define DSTIKE_DEAUTHER_MINI_EVO
 
@@ -607,7 +609,7 @@
 
 // ======== CONSTANTS ========== //
 // Do not change these values unless you know what you're doing!
-#define DEAUTHER_VERSION "2.6.1"
+#define DEAUTHER_VERSION "2.6.2"
 #define DEAUTHER_VERSION_MAJOR 2
 #define DEAUTHER_VERSION_MINOR 6
 #define DEAUTHER_VERSION_REVISION 1

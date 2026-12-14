@@ -4,6 +4,7 @@
   Based on Wireshark manufacturer database
   source: https://www.wireshark.org/tools/oui-lookup.html
   Wireshark is released under the GNU General Public License version 2
+  Modified by execRooted
 */
 
 #define ENABLE_MAC_LIST // comment out if you want to save memory
