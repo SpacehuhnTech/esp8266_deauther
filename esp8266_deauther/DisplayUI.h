@@ -67,17 +67,22 @@ struct Menu {
     SimpleList<MenuNode>* list;
     Menu                * parentMenu;
     uint8_t               selected;
+    bool                  selectionInitialized;
     std::function<void()> build; // function that is executed when button is clicked
 };
 
 enum class DISPLAY_MODE { OFF,
                           BUTTON_TEST,
                           MENU,
+                          CREDITS,
                           LOADSCAN,
                           PACKETMONITOR,
                           INTRO,
                           CLOCK,
                           CLOCK_DISPLAY,
+                          STOPWATCH,
+                          COUNTDOWN,
+                          STATUS,
                           RESETTING };
 
 class DisplayUI {
@@ -158,6 +163,11 @@ class DisplayUI {
         Menu showMenu;
         Menu attackMenu;
         Menu clockMenu;
+        Menu stopwatchMenu;
+        Menu countdownMenu;
+        Menu resetTimerMenu;
+        Menu settingsMenu;
+        Menu ledColorMenu;
 
         Menu apListMenu;
         Menu stationListMenu;
@@ -177,10 +187,16 @@ class DisplayUI {
         void draw(bool force = false);
         void drawButtonTest();
         void drawMenu();
+        void drawIntro();
+        void drawCredits();
         void drawLoadingScan();
         void drawPacketMonitor();
-        void drawIntro();
         void drawResetting();
+        void drawStopwatch();
+        void drawCountdown();
+        void drawStatus();
+        void startCountdownLedAlert();
+        void stopCountdownLedAlert();
         void clearMenu(Menu* menu);
 
         // menu functions
@@ -193,6 +209,7 @@ class DisplayUI {
         void addMenuNode(Menu* menu, std::function<String()>getStr, Menu* next);
         void addMenuNode(Menu* menu, const char* ptr, std::function<void()>click);
         void addMenuNode(Menu* menu, const char* ptr, Menu* next);
+        
 
         // fake clock
         void drawClock();
@@ -203,6 +220,35 @@ class DisplayUI {
         int clockSecond = 0;
 
         uint32_t clockTime = 0;
+        bool clock24Hour = true;
+
+
+
+        // stopwatch
+        bool stopwatchRunning = false;
+        uint32_t stopwatchStartedAt = 0;
+        uint32_t stopwatchElapsed = 0;
+        uint8_t stopwatchSelection = 0; // 0: start/pause, 1: return to menu
+
+        uint8_t countdownMinutes = 1;
+        uint8_t countdownSeconds = 0;
+        uint32_t countdownDuration = 60 * 1000UL;
+        uint32_t countdownStartedAt = 0;
+        uint32_t countdownRemaining = 0;
+        uint32_t countdownFlashTime = 0;
+        bool countdownRunning = false;
+        bool countdownFinished = false;
+        bool countdownFlashOn = false;
+        uint8_t countdownSelection = 0; // 0: start/pause, 1: return to menu
+        bool countdownLedAlertActive = false;
+        bool countdownSavedHighlightLED = false;
+
+        uint8_t ledRedPercent = 0;
+        uint8_t ledGreenPercent = 0;
+        uint8_t ledBluePercent = 0;
+
+        uint8_t brightnessStep = 10; // 10% steps
+        bool swapNavigation = false;
 
 #ifdef RTC_DS3231
         DS3231 clock;

@@ -280,11 +280,11 @@ namespace wifi {
             server.on("/index.html", HTTP_GET, []() {
                 sendProgmem(indexhtml, sizeof(indexhtml), W_HTML);
             });
-            server.on("/scan.html", HTTP_GET, []() {
-                sendProgmem(scanhtml, sizeof(scanhtml), W_HTML);
-            });
             server.on("/info.html", HTTP_GET, []() {
                 sendProgmem(infohtml, sizeof(infohtml), W_HTML);
+            });
+            server.on("/scan.html", HTTP_GET, []() {
+                sendProgmem(scanhtml, sizeof(scanhtml), W_HTML);
             });
             server.on("/ssids.html", HTTP_GET, []() {
                 sendProgmem(ssidshtml, sizeof(ssidshtml), W_HTML);

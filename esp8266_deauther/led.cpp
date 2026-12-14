@@ -24,6 +24,16 @@ extern Scan   scan;
 namespace led {
     // ===== PRIVATE ===== //
     LED_MODE mode = OFF;
+    bool customColorEnabled = false;
+    uint8_t customR = 0;
+    uint8_t customG = 0;
+    uint8_t customB = 0;
+    bool alertActive = false;
+    bool alertOn = false;
+    uint8_t alertR = 0;
+    uint8_t alertG = 0;
+    uint8_t alertB = 0;
+    bool fullColorRange = false;
 
 #if defined(LED_NEOPIXEL_RGB)
     Adafruit_NeoPixel strip { LED_NUM, LED_NEOPIXEL_PIN, NEO_RGB + NEO_KHZ800 };
@@ -48,9 +58,11 @@ namespace led {
             if (LED_PIN_B < 255) digitalWrite(LED_PIN_B, b == 0);
         }
 #elif defined(LED_RGB)
-        if (r > 0) r = r * LED_MODE_BRIGHTNESS / 100;
-        if (g > 0) g = g * LED_MODE_BRIGHTNESS / 100;
-        if (b > 0) b = b * LED_MODE_BRIGHTNESS / 100;
+        if (!fullColorRange) {
+            if (r > 0) r = r * LED_MODE_BRIGHTNESS / 100;
+            if (g > 0) g = g * LED_MODE_BRIGHTNESS / 100;
+            if (b > 0) b = b * LED_MODE_BRIGHTNESS / 100;
+        }
 
         if (LED_ANODE) {
             r = 255 - r;
@@ -62,20 +74,26 @@ namespace led {
         analogWrite(LED_PIN_G, g);
         analogWrite(LED_PIN_B, b);
 #elif defined(LED_NEOPIXEL) || defined(LED_DOTSTAR)
-
+        strip.setBrightness(fullColorRange ? 255 : LED_MODE_BRIGHTNESS);
         for (size_t i = 0; i < strip.numPixels(); i++) {
             strip.setPixelColor(i, r, g, b);
         }
 
         strip.show();
-#elif defined(LED_MY9291)
+#elif defined(LED_MY92)
         myled.setChannel(LED_MY92_CH_R, r);
         myled.setChannel(LED_MY92_CH_G, g);
         myled.setChannel(LED_MY92_CH_B, b);
-        myled.setChannel(LED_MY92_CH_BRIGHTNESS, LED_MODE_BRIGHTNESS);
+        myled.setChannel(LED_MY92_CH_BRIGHTNESS, fullColorRange ? 255 : LED_MODE_BRIGHTNESS);
         myled.setState(true);
         myled.update();
 #endif // if defined(LED_DIGITAL)
+    }
+
+    void setFullColor(uint8_t r, uint8_t g, uint8_t b) {
+        fullColorRange = true;
+        setColor(r, g, b);
+        fullColorRange = false;
     }
 
     // ===== PUBLIC ===== //
@@ -90,7 +108,7 @@ namespace led {
         strip.begin();
         strip.setBrightness(LED_MODE_BRIGHTNESS);
         strip.show();
-#elif defined(LED_MY9291)
+#elif defined(LED_MY92)
         myled.setChannel(LED_MY92_CH_R, 0);
         myled.setChannel(LED_MY92_CH_G, 0);
         myled.setChannel(LED_MY92_CH_B, 0);
@@ -100,16 +118,47 @@ namespace led {
 #endif // if defined(LED_DIGITAL) || defined(LED_RGB)
     }
 
-    void update() {
+    void update(bool force) {
         if (!settings::getLEDSettings().enabled) {
             setMode(OFF);
+        } else if (alertActive) {
+            setFullColor(alertOn ? alertR : 0, alertOn ? alertG : 0, alertOn ? alertB : 0);
+        } else if (customColorEnabled) {
+            setFullColor(customR, customG, customB);
         } else if (scan.isScanning() && (scan.deauths < settings::getSnifferSettings().min_deauth_frames)) {
-            setMode(SCAN);
+            setMode(SCAN, force);
         } else if (attack.isRunning()) {
-            setMode(ATTACK);
+            setMode(ATTACK, force);
         } else {
-            setMode(IDLE);
+            setMode(IDLE, force);
         }
+    }
+
+    void setCustomColor(uint8_t r, uint8_t g, uint8_t b) {
+        customColorEnabled = true;
+        customR = r;
+        customG = g;
+        customB = b;
+        if (!alertActive && settings::getLEDSettings().enabled) setFullColor(r, g, b);
+    }
+
+    void clearCustomColor() {
+        customColorEnabled = false;
+        update(true);
+    }
+
+    void setAlertColor(uint8_t r, uint8_t g, uint8_t b, bool on) {
+        alertActive = true;
+        alertR = r;
+        alertG = g;
+        alertB = b;
+        alertOn = on;
+        if (settings::getLEDSettings().enabled) setFullColor(on ? r : 0, on ? g : 0, on ? b : 0);
+    }
+
+    void endAlert() {
+        alertActive = false;
+        update(true);
     }
 
     void setMode(LED_MODE new_mode, bool force) {
