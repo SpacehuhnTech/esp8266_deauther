@@ -37,7 +37,7 @@ There is no settings screen. The only display involvement is the `Resetting...` 
 
 ### Autosave
 
-`loop()` calls `names.save(false)`, `ssids.save(false)` and `settings::save(false)` once `autosave.enabled` is set and the autosave interval has elapsed since the last autosave; `CLI.cpp` duplicates the same check for the script/queue path. Because each `save(false)` call is a no-op unless that object actually changed, an idle device does not rewrite flash. `AUTOSAVE_ENABLED` and `AUTOSAVE_TIME` (60) in `A_config.h` are the compiled-in defaults, and `AUTOSAVE_TIME` is compared directly against a `millis()` delta, i.e. in milliseconds — see [Limitations](#limitations) for how this disagrees with the documented interval.
+`loop()` calls `names.save(false)`, `ssids.save(false)` and `settings::save(false)` once `autosave.enabled` is set and the autosave interval has elapsed since the last autosave; `CLI.cpp` duplicates the same check for the script/queue path. Because each `save(false)` call is a no-op unless that object actually changed, an idle device does not rewrite flash. `AUTOSAVE_ENABLED` and `AUTOSAVE_TIME` (30000) in `A_config.h` are the compiled-in defaults. The interval is compared directly against a `millis()` delta, so it is in milliseconds. These defaults are not applied yet — see [Limitations](#limitations).
 
 ### Resetting and wiping
 
@@ -90,7 +90,6 @@ There is no settings screen. The only display involvement is the `Resetting...` 
 Fixing these is tracked in separate issues. The page documents current behavior, not the intended behavior:
 
 - [#82](https://github.com/darthjee/esp8266_deauther/issues/82): `settings::reset()` never assigns `data.autosave`, so the `AUTOSAVE_ENABLED`/`AUTOSAVE_TIME` defaults in `A_config.h` reach no code path and a reset can leave autosave disabled with whatever value happened to be in memory.
-- [#83](https://github.com/darthjee/esp8266_deauther/issues/83): the autosave interval is compared against a `millis()` delta in milliseconds, but `AUTOSAVE_TIME` is `60` while the root [settings.md](../../../settings.md) documents `30000`; the two disagree, and once fixed the interval stated above needs a one-line correction.
 - [#84](https://github.com/darthjee/esp8266_deauther/issues/84): `load settings <file>`/`save settings <file>` is documented in [serialcommands.md](../../../serialcommands.md#load-save), but that branch is commented out in `CLI.cpp`, so it fails with a parameter error.
 - [#142](https://github.com/darthjee/esp8266_deauther/issues/142): a quote or backslash in the access point SSID or password produces invalid `/settings.json`.
 - [#143](https://github.com/darthjee/esp8266_deauther/issues/143): `get settings` alters an SSID or password containing commas, braces or quotes, because `settings::print()` removes or replaces those characters in the values too.

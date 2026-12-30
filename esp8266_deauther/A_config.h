@@ -390,11 +390,11 @@
 // ===== AUTOSAVE ===== //
 #ifndef AUTOSAVE_ENABLED
   #define AUTOSAVE_ENABLED true
-#endif /* ifndef ATTACK_ALL_CH */
+#endif /* ifndef AUTOSAVE_ENABLED */
 
 #ifndef AUTOSAVE_TIME
-  #define AUTOSAVE_TIME 60
-#endif /* ifndef ATTACK_ALL_CH */
+  #define AUTOSAVE_TIME 30000 // in milliseconds
+#endif /* ifndef AUTOSAVE_TIME */
 
 // ===== ATTACK ===== //
 #ifndef ATTACK_ALL_CH

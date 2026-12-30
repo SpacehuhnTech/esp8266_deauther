@@ -226,6 +226,10 @@ TEST_F(SettingsTest, ResetAppliesTheAutosaveDefaults) {
   EXPECT_EQ(settings::getAutosaveSettings().time, static_cast<uint32_t>(AUTOSAVE_TIME));
 }
 
+TEST_F(SettingsTest, TheAutosaveIntervalDefaultIsInMilliseconds) {
+  EXPECT_EQ(static_cast<uint32_t>(AUTOSAVE_TIME), 30000u);
+}
+
 // ===== save ===== //
 
 TEST_F(SettingsTest, SaveWritesNothingWhenNothingChanged) {
