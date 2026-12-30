@@ -932,33 +932,14 @@ void DisplayUI::addMenuNode(Menu* menu, const char* ptr, Menu* next) {
 }
 
 void DisplayUI::setTime(int h, int m, int s) {
-    if (s >= 60) {
-        s = 0;
-        m++;
-    }
+    const int secondsPerDay = 24 * 60 * 60;
+    int seconds             = (h * 3600 + m * 60 + s) % secondsPerDay;
 
-    if (m >= 60) {
-        m = 0;
-        h++;
-    }
+    if (seconds < 0) seconds += secondsPerDay;
 
-    if (h >= 24) {
-        h = 0;
-    }
-
-    if (s < 0) {
-        s = 59;
-        m--;
-    }
-
-    if (m < 0) {
-        m = 59;
-        h--;
-    }
-
-    if (h < 0) {
-        h = 23;
-    }
+    h = seconds / 3600;
+    m = (seconds / 60) % 60;
+    s = seconds % 60;
 
     clockHour   = h;
     clockMinute = m;

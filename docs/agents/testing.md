@@ -284,7 +284,6 @@ A test that runs into a known bug is written for the correct behavior and left p
 
 | Issue | Skipped case |
 | --- | --- |
-| [#61](https://github.com/darthjee/esp8266_deauther/issues/61) | Setting the clock does not carry minutes into or borrow them from the hour |
 | [#63](https://github.com/darthjee/esp8266_deauther/issues/63) | `Clock`'s random mode does not cache the text at 00:00:00 |
 | [#64](https://github.com/darthjee/esp8266_deauther/issues/64) | Without a real-time clock, the clock runs fast after boot |
 | [#68](https://github.com/darthjee/esp8266_deauther/issues/68) | A `displayTimeout` of 0 turns the display off |

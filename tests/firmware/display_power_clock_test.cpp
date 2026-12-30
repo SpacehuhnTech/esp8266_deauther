@@ -246,8 +246,6 @@ TEST_F(DisplayClockTest, HoldingUpToTheNextHourWrapsIt) {
 }
 
 TEST_F(DisplayClockTest, HoldingUpCarriesTheMinutesIntoTheNextHour) {
-  GTEST_SKIP() << "Known bug #61";
-
   setClock(12, 55);
 
   hold(BUTTON_UP);
@@ -256,13 +254,46 @@ TEST_F(DisplayClockTest, HoldingUpCarriesTheMinutesIntoTheNextHour) {
 }
 
 TEST_F(DisplayClockTest, HoldingDownBorrowsTheMinutesFromTheHour) {
-  GTEST_SKIP() << "Known bug #61";
-
   setClock(13, 5);
 
   hold(BUTTON_DOWN);
 
   EXPECT_EQ("12:55", shown());
+}
+
+TEST_F(DisplayClockTest, HoldingUpCarriesTheMinutesPastMidnight) {
+  setClock(23, 55);
+
+  hold(BUTTON_UP);
+
+  EXPECT_EQ("00:05", shown());
+}
+
+TEST_F(DisplayClockTest, HoldingDownBorrowsTheMinutesBeforeMidnight) {
+  setClock(0, 5);
+
+  hold(BUTTON_DOWN);
+
+  EXPECT_EQ("23:55", shown());
+}
+
+// The buttons keep the seconds, so these set the time directly.
+TEST_F(DisplayClockTest, SecondsOverflowCarriesIntoTheMinutesAndHours) {
+  ui->setTime(12, 59, 75);
+
+  EXPECT_EQ("13:00", shown());
+#ifdef RTC_DS3231
+  EXPECT_EQ(15, fake::rtc.second);
+#endif
+}
+
+TEST_F(DisplayClockTest, SecondsUnderflowBorrowsFromTheMinutesAndHours) {
+  ui->setTime(0, 0, -15);
+
+  EXPECT_EQ("23:59", shown());
+#ifdef RTC_DS3231
+  EXPECT_EQ(45, fake::rtc.second);
+#endif
 }
 
 #ifdef RTC_DS3231

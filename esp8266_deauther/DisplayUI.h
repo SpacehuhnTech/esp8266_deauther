@@ -138,6 +138,9 @@ class DisplayUI {
         void on();
         void off();
 
+        // Sets the time, carrying and borrowing between seconds, minutes and hours
+        void setTime(int h, int m, int s);
+
     private:
         DISPLAY_MODE mode = DISPLAY_MODE::MENU;
         int16_t selectedID    = 0; // i.e. access point ID to draw the apMenu
@@ -203,7 +206,6 @@ class DisplayUI {
 
         // fake clock
         void drawClock();
-        void setTime(int h, int m, int s);
 
         int clockHour   = 6;
         int clockMinute = 0;
