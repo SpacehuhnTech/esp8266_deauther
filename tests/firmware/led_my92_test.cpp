@@ -24,7 +24,7 @@ TEST(LedMy92Test, SetupSetsTheRangeAndConfiguresNoPin) {
 }
 
 TEST(LedMy92Test, SetupTurnsTheChannelsOffAtTheModeBrightness) {
-  GTEST_SKIP() << "Known bug #97";
+  const unsigned before = fake::my92().updates;
 
   led::setup();
 
@@ -33,12 +33,10 @@ TEST(LedMy92Test, SetupTurnsTheChannelsOffAtTheModeBrightness) {
   EXPECT_EQ(fake::my92().channels[LED_MY92_CH_B], 0u);
   EXPECT_EQ(fake::my92().channels[LED_MY92_CH_BRIGHTNESS], static_cast<unsigned>(LED_MODE_BRIGHTNESS));
   EXPECT_TRUE(fake::my92().state);
-  EXPECT_EQ(fake::my92().updates, 1u);
+  EXPECT_EQ(fake::my92().updates, before + 1);
 }
 
 TEST(LedMy92Test, SetColorWritesTheChannels) {
-  GTEST_SKIP() << "Known bug #97";
-
   const unsigned updates = fake::my92().updates;
 
   led::setColor(1, 2, 3);

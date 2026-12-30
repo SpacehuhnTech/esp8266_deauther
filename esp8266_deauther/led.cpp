@@ -68,7 +68,7 @@ namespace led {
         }
 
         strip.show();
-#elif defined(LED_MY9291)
+#elif defined(LED_MY92)
         myled.setChannel(LED_MY92_CH_R, r);
         myled.setChannel(LED_MY92_CH_G, g);
         myled.setChannel(LED_MY92_CH_B, b);
@@ -90,7 +90,7 @@ namespace led {
         strip.begin();
         strip.setBrightness(LED_MODE_BRIGHTNESS);
         strip.show();
-#elif defined(LED_MY9291)
+#elif defined(LED_MY92)
         myled.setChannel(LED_MY92_CH_R, 0);
         myled.setChannel(LED_MY92_CH_G, 0);
         myled.setChannel(LED_MY92_CH_B, 0);

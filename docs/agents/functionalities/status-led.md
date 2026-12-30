@@ -74,6 +74,7 @@ A single pin, `HIGHLIGHT_LED` (16), set by three board blocks in `A_config.h`: `
 - **The digital LED polarity reads backwards.** `LED_ANODE` selects which level lights a channel, but no board block in `A_config.h` defines it, so it always falls back to its default `false`. With that default, `led::setColor()` writes `digitalWrite(pin, r == 0)`, so a channel that should be lit is driven LOW — the macro name suggests the opposite of what it does. This matches the real common-anode wiring of the digital boards, so it is not filed as a bug.
 - **The `LED_RGB` branch writes all three pins unconditionally.** `led::setup()` and the `LED_DIGITAL` branch of `setColor()` both guard each pin with `pin < 255` ("this board has no such channel"); the `LED_RGB` branch does not, and calls `analogWrite()` on all three pins regardless. Not filed as a bug either: no board selects `LED_RGB`, so the path is unreachable as shipped.
 - `LED_MODE_BRIGHTNESS` means a different thing per LED type (see the table above), and is ignored entirely for `LED_DIGITAL`.
+- **MY92xx boards write the brightness channel in every mode.** `setColor()` always writes `LED_MODE_BRIGHTNESS` into `LED_MY92_CH_BRIGHTNESS` (channel 3), including in off mode and at boot. On an MY9291 that channel is presumably white, so a lamp may glow faintly instead of going dark. Found by reading the code, not tested on a device.
 - No web or display control over the status LED itself — only the separate highlight LED has a menu toggle.
 - Behavior was checked by reading the code, not tested on a device.
 
@@ -81,5 +82,4 @@ A single pin, `HIGHLIGHT_LED` (16), set by three board blocks in `A_config.h`: `
 
 Fixing these is tracked in separate issues. The page documents current behavior, not the intended behavior:
 
-- [#97](https://github.com/darthjee/esp8266_deauther/issues/97): `A_config.h` defines `LED_MY92` for the `LYASI_7W_E27_LAMP` and `AVATAR_5W_E14_LAMP` boards, but `led.cpp` guards the body of both `setColor()` and `setup()` with `#elif defined(LED_MY9291)`, which nothing defines. The `my92xx` object is constructed and then no branch ever writes to it, so on those two boards the status LED does nothing at all — which on a lamp with no display and no buttons is the whole of its behavior.
 - [#144](https://github.com/darthjee/esp8266_deauther/issues/144): with `ledEnabled` false, a digital LED with `LED_ANODE` false is not written to after boot, so it can stay lit. Found by reading the code, not reproduced on a device.
