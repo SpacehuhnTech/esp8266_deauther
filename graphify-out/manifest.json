@@ -1,0 +1,2420 @@
+{
+  ".circleci/config.yml": {
+    "mtime": 1798636609.7940893,
+    "seen": 1798671105.9757981,
+    "ast_hash": "e10e416fb66b703d37e2f69364b10a83",
+    "semantic_hash": "e10e416fb66b703d37e2f69364b10a83"
+  },
+  ".claude/configuration/arcanum-repo-config.json": {
+    "mtime": 1797681277.0777647,
+    "seen": 1798671105.9758022,
+    "ast_hash": "f14e3054db63214486331f91af28642f",
+    "semantic_hash": "f14e3054db63214486331f91af28642f"
+  },
+  ".claude/scripts/check_firmware.sh": {
+    "mtime": 1798070810.6541991,
+    "seen": 1798671105.9758039,
+    "ast_hash": "bc44c0f40963b0e32ac590d27811af5b",
+    "semantic_hash": "bc44c0f40963b0e32ac590d27811af5b"
+  },
+  ".claude/scripts/check_firmware_tests.sh": {
+    "mtime": 1798198265.0474646,
+    "seen": 1798671105.975805,
+    "ast_hash": "4e6ca8ccda6b4ff5517b1df768de9df2",
+    "semantic_hash": "4e6ca8ccda6b4ff5517b1df768de9df2"
+  },
+  ".claude/scripts/check_font-helper.sh": {
+    "mtime": 1797681707.770819,
+    "seen": 1798671105.975806,
+    "ast_hash": "a5acb56a055643790eff229dec52c072",
+    "semantic_hash": "a5acb56a055643790eff229dec52c072"
+  },
+  ".claude/scripts/check_fonts.sh": {
+    "mtime": 1798636413.1515882,
+    "seen": 1798671105.975807,
+    "ast_hash": "5bbea9ef6a02da07dfd2948e26713cba",
+    "semantic_hash": "5bbea9ef6a02da07dfd2948e26713cba"
+  },
+  ".claude/scripts/check_utils.sh": {
+    "mtime": 1798634578.602866,
+    "seen": 1798671105.975808,
+    "ast_hash": "4d34cc7bdf89117d4ec265bd5907378c",
+    "semantic_hash": "4d34cc7bdf89117d4ec265bd5907378c"
+  },
+  ".claude/scripts/check_web_interface.sh": {
+    "mtime": 1798070810.6482506,
+    "seen": 1798671105.975808,
+    "ast_hash": "1a5b9f2665164f0756bfa63d62bd0a59",
+    "semantic_hash": "1a5b9f2665164f0756bfa63d62bd0a59"
+  },
+  ".claude/settings.json": {
+    "mtime": 1797681277.077973,
+    "seen": 1798671105.975809,
+    "ast_hash": "28bf16e61b7abdcc2bfe78f145095600",
+    "semantic_hash": "28bf16e61b7abdcc2bfe78f145095600"
+  },
+  ".github/FUNDING.yml": {
+    "mtime": 1722026734.6224532,
+    "seen": 1798671105.97581,
+    "ast_hash": "b088901aa07f705acbf6ae5635fa28f7",
+    "semantic_hash": "b088901aa07f705acbf6ae5635fa28f7"
+  },
+  ".github/config.yml": {
+    "mtime": 1722026734.6235251,
+    "seen": 1798671105.97581,
+    "ast_hash": "ce238b3aa7db8d9bdbd549a6065b24fe",
+    "semantic_hash": "ce238b3aa7db8d9bdbd549a6065b24fe"
+  },
+  ".github/stale.yml": {
+    "mtime": 1722026734.6236513,
+    "seen": 1798671105.975811,
+    "ast_hash": "9772100bbd1a7858b7e1adb2c6ed84fc",
+    "semantic_hash": "9772100bbd1a7858b7e1adb2c6ed84fc"
+  },
+  ".github/workflows/nightly.yml": {
+    "mtime": 1722026734.6238334,
+    "seen": 1798671105.9758122,
+    "ast_hash": "59902d4663560d8e6efdf0007a74b806",
+    "semantic_hash": "59902d4663560d8e6efdf0007a74b806"
+  },
+  "Reset_Sketch/Reset_Sketch.ino": {
+    "mtime": 1722026734.6245227,
+    "seen": 1798671105.9758132,
+    "ast_hash": "917b801ac26c1080c38200256452b1e6",
+    "semantic_hash": "917b801ac26c1080c38200256452b1e6"
+  },
+  "arduino-cli.yaml": {
+    "mtime": 1722026734.630399,
+    "seen": 1798671105.9758132,
+    "ast_hash": "ac39cd06312d20643261af7059b5f432",
+    "semantic_hash": "ac39cd06312d20643261af7059b5f432"
+  },
+  "esp8266_deauther/A_config.h": {
+    "mtime": 1798639154.8447523,
+    "seen": 1798671105.9758139,
+    "ast_hash": "8a12ba81a2fdbda0f52a94d4a9f4737b",
+    "semantic_hash": "8a12ba81a2fdbda0f52a94d4a9f4737b"
+  },
+  "esp8266_deauther/Accesspoints.cpp": {
+    "mtime": 1726161281.3418128,
+    "seen": 1798671105.9758148,
+    "ast_hash": "23ac4700fca35506cc84200820fa7b83",
+    "semantic_hash": "23ac4700fca35506cc84200820fa7b83"
+  },
+  "esp8266_deauther/Accesspoints.h": {
+    "mtime": 1726161281.370519,
+    "seen": 1798671105.9758148,
+    "ast_hash": "acb9d13d86d01f3e255ee7ccc9d5333e",
+    "semantic_hash": "acb9d13d86d01f3e255ee7ccc9d5333e"
+  },
+  "esp8266_deauther/Attack.cpp": {
+    "mtime": 1798163721.9801304,
+    "seen": 1798671105.975816,
+    "ast_hash": "0a6aa5709ba90f1aa45df5f51874581c",
+    "semantic_hash": "0a6aa5709ba90f1aa45df5f51874581c"
+  },
+  "esp8266_deauther/Attack.h": {
+    "mtime": 1726161281.4231126,
+    "seen": 1798671105.975817,
+    "ast_hash": "3d0111e9db67f29f18c36ea96ba640e1",
+    "semantic_hash": "3d0111e9db67f29f18c36ea96ba640e1"
+  },
+  "esp8266_deauther/CLI.cpp": {
+    "mtime": 1798664510.1408856,
+    "seen": 1798671105.975817,
+    "ast_hash": "a7bde49d858d829b617958622d915ea7",
+    "semantic_hash": "a7bde49d858d829b617958622d915ea7"
+  },
+  "esp8266_deauther/CLI.h": {
+    "mtime": 1798660901.8096988,
+    "seen": 1798671105.975818,
+    "ast_hash": "8d70f90090afb21a3bfc634997ef3ae7",
+    "semantic_hash": "8d70f90090afb21a3bfc634997ef3ae7"
+  },
+  "esp8266_deauther/Clock.cpp": {
+    "mtime": 1746553170.4610715,
+    "seen": 1798671105.975819,
+    "ast_hash": "568d7a20a70e2ab48e8dd357dcc41a14",
+    "semantic_hash": "568d7a20a70e2ab48e8dd357dcc41a14"
+  },
+  "esp8266_deauther/Clock.h": {
+    "mtime": 1726161282.261622,
+    "seen": 1798671105.975819,
+    "ast_hash": "6cd12e6766fd575acf4d7e2fdd7a3db7",
+    "semantic_hash": "6cd12e6766fd575acf4d7e2fdd7a3db7"
+  },
+  "esp8266_deauther/DisplayUI.cpp": {
+    "mtime": 1798657176.1274474,
+    "seen": 1798671105.97582,
+    "ast_hash": "aa5325fb8ce2df8e38b03c54373e61f2",
+    "semantic_hash": "aa5325fb8ce2df8e38b03c54373e61f2"
+  },
+  "esp8266_deauther/DisplayUI.h": {
+    "mtime": 1798657176.1233933,
+    "seen": 1798671105.975821,
+    "ast_hash": "32ac50bbdb28a879cdc9265e67fd990a",
+    "semantic_hash": "32ac50bbdb28a879cdc9265e67fd990a"
+  },
+  "esp8266_deauther/EEPROMHelper.h": {
+    "mtime": 1726161281.5582798,
+    "seen": 1798671105.975821,
+    "ast_hash": "5e82918e5277d8ea0512bdb6dc2ed451",
+    "semantic_hash": "5e82918e5277d8ea0512bdb6dc2ed451"
+  },
+  "esp8266_deauther/Names.cpp": {
+    "mtime": 1798664510.144899,
+    "seen": 1798671105.975822,
+    "ast_hash": "9811e22d10e0ff26794f8cfabf813ca3",
+    "semantic_hash": "9811e22d10e0ff26794f8cfabf813ca3"
+  },
+  "esp8266_deauther/Names.h": {
+    "mtime": 1798163721.9899807,
+    "seen": 1798671105.9758232,
+    "ast_hash": "a0ac1a3e9dee0452f9cdd9e2afde6c0f",
+    "semantic_hash": "a0ac1a3e9dee0452f9cdd9e2afde6c0f"
+  },
+  "esp8266_deauther/SSIDs.cpp": {
+    "mtime": 1798660333.7726612,
+    "seen": 1798671105.9758232,
+    "ast_hash": "5c0a8b02baeed714e0028c69dcf05235",
+    "semantic_hash": "5c0a8b02baeed714e0028c69dcf05235"
+  },
+  "esp8266_deauther/SSIDs.h": {
+    "mtime": 1726161281.6634383,
+    "seen": 1798671105.9758239,
+    "ast_hash": "68543ece5067649eea33465a9e317b8f",
+    "semantic_hash": "68543ece5067649eea33465a9e317b8f"
+  },
+  "esp8266_deauther/Scan.cpp": {
+    "mtime": 1798058235.1272533,
+    "seen": 1798671105.9758248,
+    "ast_hash": "d69a02093ac00417738c18b1728bbd8f",
+    "semantic_hash": "d69a02093ac00417738c18b1728bbd8f"
+  },
+  "esp8266_deauther/Scan.h": {
+    "mtime": 1798058235.1274567,
+    "seen": 1798671105.9758248,
+    "ast_hash": "f1017898d68ee9858a5f81c2cd6f4ed5",
+    "semantic_hash": "f1017898d68ee9858a5f81c2cd6f4ed5"
+  },
+  "esp8266_deauther/SimpleList.h": {
+    "mtime": 1798655782.0899003,
+    "seen": 1798671105.975826,
+    "ast_hash": "3b5c9a7f09396e87f21f8661b23d1501",
+    "semantic_hash": "3b5c9a7f09396e87f21f8661b23d1501"
+  },
+  "esp8266_deauther/Stations.cpp": {
+    "mtime": 1798655834.9265077,
+    "seen": 1798671105.975826,
+    "ast_hash": "596a879db27302489f554c2637324b09",
+    "semantic_hash": "596a879db27302489f554c2637324b09"
+  },
+  "esp8266_deauther/Stations.h": {
+    "mtime": 1726161281.8284469,
+    "seen": 1798671105.975827,
+    "ast_hash": "5a56ac0ac04276a3f4beb825a0990420",
+    "semantic_hash": "5a56ac0ac04276a3f4beb825a0990420"
+  },
+  "esp8266_deauther/debug.h": {
+    "mtime": 1726161281.862166,
+    "seen": 1798671105.975828,
+    "ast_hash": "c94ea9c26f0205ddea254d8f6f0771ab",
+    "semantic_hash": "c94ea9c26f0205ddea254d8f6f0771ab"
+  },
+  "esp8266_deauther/esp8266_deauther.ino": {
+    "mtime": 1797852383.475556,
+    "seen": 1798671105.975828,
+    "ast_hash": "644a82d58ae6473a77e43fef84fe17cf",
+    "semantic_hash": "644a82d58ae6473a77e43fef84fe17cf"
+  },
+  "esp8266_deauther/functions.h": {
+    "mtime": 1798664510.1205904,
+    "seen": 1798671105.975829,
+    "ast_hash": "b053b5502ddbea0f430fed1bd166aaed",
+    "semantic_hash": "b053b5502ddbea0f430fed1bd166aaed"
+  },
+  "esp8266_deauther/language.h": {
+    "mtime": 1798058235.134791,
+    "seen": 1798671105.97583,
+    "ast_hash": "134868cd3e0d0a970d9fd77c47e67b2f",
+    "semantic_hash": "134868cd3e0d0a970d9fd77c47e67b2f"
+  },
+  "esp8266_deauther/led.cpp": {
+    "mtime": 1798635805.654598,
+    "seen": 1798671105.97583,
+    "ast_hash": "fc2dd5e8a25f62aee707a38851d547c3",
+    "semantic_hash": "fc2dd5e8a25f62aee707a38851d547c3"
+  },
+  "esp8266_deauther/led.h": {
+    "mtime": 1746492985.7053504,
+    "seen": 1798671105.975831,
+    "ast_hash": "4027871e854e665a0c075f5d2dfcf529",
+    "semantic_hash": "4027871e854e665a0c075f5d2dfcf529"
+  },
+  "esp8266_deauther/oui.h": {
+    "mtime": 1726161282.0787404,
+    "seen": 1798671105.975832,
+    "ast_hash": "98d414ea950ab054c95f6a4d6242445e",
+    "semantic_hash": "98d414ea950ab054c95f6a4d6242445e"
+  },
+  "esp8266_deauther/settings.cpp": {
+    "mtime": 1798639765.4704716,
+    "seen": 1798671105.9758332,
+    "ast_hash": "53461d5e6c04c521328cf1a48217e080",
+    "semantic_hash": "53461d5e6c04c521328cf1a48217e080"
+  },
+  "esp8266_deauther/settings.h": {
+    "mtime": 1726161282.1488955,
+    "seen": 1798671105.9758332,
+    "ast_hash": "4b8858edbe039554ecb91290019a7ab0",
+    "semantic_hash": "4b8858edbe039554ecb91290019a7ab0"
+  },
+  "esp8266_deauther/src/Adafruit_DotStar-1.1.4/Adafruit_DotStar.cpp": {
+    "mtime": 1722032598.3252282,
+    "seen": 1798671105.9758341,
+    "ast_hash": "55d397a748292db7f58f00bb968c5169",
+    "semantic_hash": "55d397a748292db7f58f00bb968c5169"
+  },
+  "esp8266_deauther/src/Adafruit_DotStar-1.1.4/Adafruit_DotStar.h": {
+    "mtime": 1722032598.3019266,
+    "seen": 1798671105.9758348,
+    "ast_hash": "18239a7d8262fff6078bca5ec0a6d845",
+    "semantic_hash": "18239a7d8262fff6078bca5ec0a6d845"
+  },
+  "esp8266_deauther/src/Adafruit_NeoPixel-1.7.0/Adafruit_NeoPixel.cpp": {
+    "mtime": 1722032597.6975625,
+    "seen": 1798671105.9758348,
+    "ast_hash": "31457ad340b7bd5490659ed16af78ce8",
+    "semantic_hash": "31457ad340b7bd5490659ed16af78ce8"
+  },
+  "esp8266_deauther/src/Adafruit_NeoPixel-1.7.0/Adafruit_NeoPixel.h": {
+    "mtime": 1722032597.7140877,
+    "seen": 1798671105.9758358,
+    "ast_hash": "7403112a1c98afdb583a1aa3cb824954",
+    "semantic_hash": "7403112a1c98afdb583a1aa3cb824954"
+  },
+  "esp8266_deauther/src/Adafruit_NeoPixel-1.7.0/esp8266.c": {
+    "mtime": 1722032597.703088,
+    "seen": 1798671105.975837,
+    "ast_hash": "10e97ee9b6270647d9350def392cb263",
+    "semantic_hash": "10e97ee9b6270647d9350def392cb263"
+  },
+  "esp8266_deauther/src/ArduinoJson-v5.13.5/ArduinoJson.h": {
+    "mtime": 1722032598.297165,
+    "seen": 1798671105.975838,
+    "ast_hash": "53c122c9af7c04e5e3e3e0b5b04939cc",
+    "semantic_hash": "53c122c9af7c04e5e3e3e0b5b04939cc"
+  },
+  "esp8266_deauther/src/DS3231-1.0.3/DS3231.cpp": {
+    "mtime": 1722032598.2725317,
+    "seen": 1798671105.975838,
+    "ast_hash": "6e3d5fc106b1aaf4b9b399455963d8c7",
+    "semantic_hash": "6e3d5fc106b1aaf4b9b399455963d8c7"
+  },
+  "esp8266_deauther/src/DS3231-1.0.3/DS3231.h": {
+    "mtime": 1722032598.2803733,
+    "seen": 1798671105.975839,
+    "ast_hash": "65c0d05490a8fe9364a3941110b81577",
+    "semantic_hash": "65c0d05490a8fe9364a3941110b81577"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/AnalogStick.cpp": {
+    "mtime": 1722032597.820778,
+    "seen": 1798671105.97584,
+    "ast_hash": "a48a979b655325a0242653307b415c63",
+    "semantic_hash": "a48a979b655325a0242653307b415c63"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/AnalogStick.h": {
+    "mtime": 1722032597.931496,
+    "seen": 1798671105.975841,
+    "ast_hash": "a1366ff9cda4e4ce868551627cffa14c",
+    "semantic_hash": "a1366ff9cda4e4ce868551627cffa14c"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/Button.cpp": {
+    "mtime": 1722032597.7828002,
+    "seen": 1798671105.975842,
+    "ast_hash": "0ba507b8ebc3d15cd0f4475fa8738484",
+    "semantic_hash": "0ba507b8ebc3d15cd0f4475fa8738484"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/Button.h": {
+    "mtime": 1722032597.8838413,
+    "seen": 1798671105.9758432,
+    "ast_hash": "d981c52cc938a015dab5f842ffc96ad4",
+    "semantic_hash": "d981c52cc938a015dab5f842ffc96ad4"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonAnalog.cpp": {
+    "mtime": 1722032597.9524386,
+    "seen": 1798671105.9758441,
+    "ast_hash": "692c43e6161e9c43add02270bd6d1fa9",
+    "semantic_hash": "692c43e6161e9c43add02270bd6d1fa9"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonAnalog.h": {
+    "mtime": 1722032597.840882,
+    "seen": 1798671105.9758441,
+    "ast_hash": "e02446845eb8660e3fe8ebb0f5eec0dc",
+    "semantic_hash": "e02446845eb8660e3fe8ebb0f5eec0dc"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonGPIOExpander.cpp": {
+    "mtime": 1722032597.9399288,
+    "seen": 1798671105.975845,
+    "ast_hash": "db796ad4376275fcd598231d3dd35118",
+    "semantic_hash": "db796ad4376275fcd598231d3dd35118"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonGPIOExpander.h": {
+    "mtime": 1722032597.913109,
+    "seen": 1798671105.9758458,
+    "ast_hash": "13c2ba4655f6609695af051f01fccae5",
+    "semantic_hash": "13c2ba4655f6609695af051f01fccae5"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonPullup.cpp": {
+    "mtime": 1722032597.9676514,
+    "seen": 1798671105.975847,
+    "ast_hash": "f022d59449c77ff1493f5e1029cf08a9",
+    "semantic_hash": "f022d59449c77ff1493f5e1029cf08a9"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonPullup.h": {
+    "mtime": 1722032597.8978086,
+    "seen": 1798671105.975848,
+    "ast_hash": "ec7d56f9cdab995ebc1b889bde536e43",
+    "semantic_hash": "ec7d56f9cdab995ebc1b889bde536e43"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonPullupGPIOExpander.cpp": {
+    "mtime": 1722032597.798882,
+    "seen": 1798671105.975849,
+    "ast_hash": "3ac4cec174f5c194ccb25d1e056e0709",
+    "semantic_hash": "3ac4cec174f5c194ccb25d1e056e0709"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/ButtonPullupGPIOExpander.h": {
+    "mtime": 1722032597.8482447,
+    "seen": 1798671105.9758499,
+    "ast_hash": "def058200c417f00cb8eb7cf711e078d",
+    "semantic_hash": "def058200c417f00cb8eb7cf711e078d"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/PS2Gamepad.cpp": {
+    "mtime": 1722032597.8758843,
+    "seen": 1798671105.9758499,
+    "ast_hash": "53a8720b378696186ce259037750188b",
+    "semantic_hash": "53a8720b378696186ce259037750188b"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/PS2Gamepad.h": {
+    "mtime": 1722032597.9054134,
+    "seen": 1798671105.975851,
+    "ast_hash": "dfe9fa0dc2a7f8ad1b2b5a473bda38f6",
+    "semantic_hash": "dfe9fa0dc2a7f8ad1b2b5a473bda38f6"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/RotaryEncoder.cpp": {
+    "mtime": 1722032597.8913467,
+    "seen": 1798671105.975852,
+    "ast_hash": "a4fea01fc3e5e772c9e557b391f2bcc8",
+    "semantic_hash": "a4fea01fc3e5e772c9e557b391f2bcc8"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/RotaryEncoder.h": {
+    "mtime": 1722032597.7696748,
+    "seen": 1798671105.975853,
+    "ast_hash": "13160e507d79361005536dd4fabc17c1",
+    "semantic_hash": "13160e507d79361005536dd4fabc17c1"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/RotaryEncoderI2C.cpp": {
+    "mtime": 1722032597.8658905,
+    "seen": 1798671105.9758542,
+    "ast_hash": "66dd0263c98493f414075c86413e9d4a",
+    "semantic_hash": "66dd0263c98493f414075c86413e9d4a"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/RotaryEncoderI2C.h": {
+    "mtime": 1722032597.9200027,
+    "seen": 1798671105.975855,
+    "ast_hash": "19c3487956caa8c8ec425b858ba61b2e",
+    "semantic_hash": "19c3487956caa8c8ec425b858ba61b2e"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/Switch.cpp": {
+    "mtime": 1722032597.8568058,
+    "seen": 1798671105.975856,
+    "ast_hash": "8a794a33405c58378ca2d7b87bd08729",
+    "semantic_hash": "8a794a33405c58378ca2d7b87bd08729"
+  },
+  "esp8266_deauther/src/SimpleButton/Buttons/Switch.h": {
+    "mtime": 1722032597.9264534,
+    "seen": 1798671105.9758568,
+    "ast_hash": "64167f45c2c6de9e08cff38154b77a26",
+    "semantic_hash": "64167f45c2c6de9e08cff38154b77a26"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/ClickEvent.cpp": {
+    "mtime": 1722032598.075367,
+    "seen": 1798671105.9758568,
+    "ast_hash": "805ca3d62fc241afd0e7de5cc9b6c8c7",
+    "semantic_hash": "805ca3d62fc241afd0e7de5cc9b6c8c7"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/ClickEvent.h": {
+    "mtime": 1722032598.101431,
+    "seen": 1798671105.975858,
+    "ast_hash": "fccf70e038c6daf8bdf9cd1ae4bf8990",
+    "semantic_hash": "fccf70e038c6daf8bdf9cd1ae4bf8990"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/DoubleclickEvent.cpp": {
+    "mtime": 1722032598.0823174,
+    "seen": 1798671105.975859,
+    "ast_hash": "a26ec890ae8424503ca04fd5113d2da1",
+    "semantic_hash": "a26ec890ae8424503ca04fd5113d2da1"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/DoubleclickEvent.h": {
+    "mtime": 1722032598.1231472,
+    "seen": 1798671105.9758599,
+    "ast_hash": "3d0bb710efc76227292123dce2b878f1",
+    "semantic_hash": "3d0bb710efc76227292123dce2b878f1"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/Event.cpp": {
+    "mtime": 1722032598.1094549,
+    "seen": 1798671105.975861,
+    "ast_hash": "b16808ad3f314fb052dfd4e8cf5e60d1",
+    "semantic_hash": "b16808ad3f314fb052dfd4e8cf5e60d1"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/Event.h": {
+    "mtime": 1722032598.0545833,
+    "seen": 1798671105.975861,
+    "ast_hash": "385a9cf5d383eb561cdc433f75a9bba9",
+    "semantic_hash": "385a9cf5d383eb561cdc433f75a9bba9"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/HoldEvent.cpp": {
+    "mtime": 1722032598.0895379,
+    "seen": 1798671105.975862,
+    "ast_hash": "52813028f7761891a0b10eaab7ea9553",
+    "semantic_hash": "52813028f7761891a0b10eaab7ea9553"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/HoldEvent.h": {
+    "mtime": 1722032598.0611858,
+    "seen": 1798671105.975863,
+    "ast_hash": "4af1b53c0643b25e9c1eb1374ee002e7",
+    "semantic_hash": "4af1b53c0643b25e9c1eb1374ee002e7"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/PushEvent.cpp": {
+    "mtime": 1722032598.1162727,
+    "seen": 1798671105.975863,
+    "ast_hash": "8f466050759e229a417605e399b38fd2",
+    "semantic_hash": "8f466050759e229a417605e399b38fd2"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/PushEvent.h": {
+    "mtime": 1722032598.0690079,
+    "seen": 1798671105.9758642,
+    "ast_hash": "3313e0eb4c959b9599c83f564e8225a0",
+    "semantic_hash": "3313e0eb4c959b9599c83f564e8225a0"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/ReleaseEvent.cpp": {
+    "mtime": 1722032598.0959537,
+    "seen": 1798671105.9758651,
+    "ast_hash": "f20b345616fae72d958ad3c22e7c3431",
+    "semantic_hash": "f20b345616fae72d958ad3c22e7c3431"
+  },
+  "esp8266_deauther/src/SimpleButton/Events/ReleaseEvent.h": {
+    "mtime": 1722032598.0489442,
+    "seen": 1798671105.9758651,
+    "ast_hash": "1a51d77524c0bf8b899d739573f8419e",
+    "semantic_hash": "1a51d77524c0bf8b899d739573f8419e"
+  },
+  "esp8266_deauther/src/SimpleButton/SimpleButton.h": {
+    "mtime": 1722032598.0434608,
+    "seen": 1798671105.975866,
+    "ast_hash": "4fa4685c051edf049c89696c92970f89",
+    "semantic_hash": "4fa4685c051edf049c89696c92970f89"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/GPIOExpander.cpp": {
+    "mtime": 1722032598.0240574,
+    "seen": 1798671105.9758668,
+    "ast_hash": "362bd6618159a7c315e6192aa4675c94",
+    "semantic_hash": "362bd6618159a7c315e6192aa4675c94"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/GPIOExpander.h": {
+    "mtime": 1722032598.0142558,
+    "seen": 1798671105.975868,
+    "ast_hash": "4597f359c34c17293d2a7d4855e9e6cf",
+    "semantic_hash": "4597f359c34c17293d2a7d4855e9e6cf"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/MCP23017.cpp": {
+    "mtime": 1722032597.9923077,
+    "seen": 1798671105.975869,
+    "ast_hash": "9a14b55ff470963e75c8b2f6bc2034b1",
+    "semantic_hash": "9a14b55ff470963e75c8b2f6bc2034b1"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/MCP23017.h": {
+    "mtime": 1722032598.0043044,
+    "seen": 1798671105.975869,
+    "ast_hash": "c4adae1bb893f9fef04ccb076c1cbdc0",
+    "semantic_hash": "c4adae1bb893f9fef04ccb076c1cbdc0"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/PCF8574.cpp": {
+    "mtime": 1722032598.0370057,
+    "seen": 1798671105.97587,
+    "ast_hash": "ac371918dc5c582770f2d251969de544",
+    "semantic_hash": "ac371918dc5c582770f2d251969de544"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/PCF8574.h": {
+    "mtime": 1722032597.983941,
+    "seen": 1798671105.97587,
+    "ast_hash": "399f96a1c7f509b20328ac1aea9d5c6d",
+    "semantic_hash": "399f96a1c7f509b20328ac1aea9d5c6d"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/PCF8575.cpp": {
+    "mtime": 1722032598.0313303,
+    "seen": 1798671105.975871,
+    "ast_hash": "22ee0f8ea1ff925fff06a20b970c49c6",
+    "semantic_hash": "22ee0f8ea1ff925fff06a20b970c49c6"
+  },
+  "esp8266_deauther/src/SimpleButton/libs/PCF8575.h": {
+    "mtime": 1722032597.9985871,
+    "seen": 1798671105.975872,
+    "ast_hash": "494e3e9124a5d85ac8ee3d1a888110a3",
+    "semantic_hash": "494e3e9124a5d85ac8ee3d1a888110a3"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplay.cpp": {
+    "mtime": 1722032598.2035196,
+    "seen": 1798671105.975872,
+    "ast_hash": "f7ce159d2cc3642b7a1d024ee02cf689",
+    "semantic_hash": "f7ce159d2cc3642b7a1d024ee02cf689"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplay.h": {
+    "mtime": 1722032598.1880047,
+    "seen": 1798671105.975873,
+    "ast_hash": "6530eada07c8ff8673682c02ce642ded",
+    "semantic_hash": "6530eada07c8ff8673682c02ce642ded"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayFonts.h": {
+    "mtime": 1798636756.359841,
+    "seen": 1798671105.975874,
+    "ast_hash": "0e45ee2a88e93ee810716bafd5eac1f9",
+    "semantic_hash": "0e45ee2a88e93ee810716bafd5eac1f9"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayUi.cpp": {
+    "mtime": 1722032598.2561202,
+    "seen": 1798671105.975874,
+    "ast_hash": "fa7a3aa17261de1217fa665cbfd18fec",
+    "semantic_hash": "fa7a3aa17261de1217fa665cbfd18fec"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayUi.h": {
+    "mtime": 1722032598.2480793,
+    "seen": 1798671105.9758751,
+    "ast_hash": "2c15b1232bdc519696a6ce6cfa63ea71",
+    "semantic_hash": "2c15b1232bdc519696a6ce6cfa63ea71"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SH1106.h": {
+    "mtime": 1722032598.1294234,
+    "seen": 1798671105.975876,
+    "ast_hash": "149cd225f8c5e24d2acf253c7534f198",
+    "semantic_hash": "149cd225f8c5e24d2acf253c7534f198"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SH1106Brzo.h": {
+    "mtime": 1722032598.1802447,
+    "seen": 1798671105.975876,
+    "ast_hash": "20b20715832095acae38e3ca02024519",
+    "semantic_hash": "20b20715832095acae38e3ca02024519"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SH1106Spi.h": {
+    "mtime": 1722032598.235789,
+    "seen": 1798671105.975877,
+    "ast_hash": "e7402675e70f7a907cc820dbc44f2641",
+    "semantic_hash": "e7402675e70f7a907cc820dbc44f2641"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SH1106Wire.h": {
+    "mtime": 1722032598.141423,
+    "seen": 1798671105.975878,
+    "ast_hash": "a470370136eed36ebf8bfe6a2aa28daa",
+    "semantic_hash": "a470370136eed36ebf8bfe6a2aa28daa"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SSD1306.h": {
+    "mtime": 1722032598.2215002,
+    "seen": 1798671105.975878,
+    "ast_hash": "68def77fb30bd140075cb77674132c35",
+    "semantic_hash": "68def77fb30bd140075cb77674132c35"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SSD1306Brzo.h": {
+    "mtime": 1722032598.2292073,
+    "seen": 1798671105.975879,
+    "ast_hash": "5524821d9a970dec9ba0c8a49d6d4553",
+    "semantic_hash": "5524821d9a970dec9ba0c8a49d6d4553"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SSD1306I2C.h": {
+    "mtime": 1722032598.1955557,
+    "seen": 1798671105.975879,
+    "ast_hash": "30549c5aee35384150881780ad6bcc95",
+    "semantic_hash": "30549c5aee35384150881780ad6bcc95"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SSD1306Spi.h": {
+    "mtime": 1722032598.1354032,
+    "seen": 1798671105.97588,
+    "ast_hash": "bc5dc6797c9457683cea2f8811d59158",
+    "semantic_hash": "bc5dc6797c9457683cea2f8811d59158"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/SSD1306Wire.h": {
+    "mtime": 1722032598.2418215,
+    "seen": 1798671105.9758809,
+    "ast_hash": "ff66f7c858f9ddea201bee69ca4f834f",
+    "semantic_hash": "ff66f7c858f9ddea201bee69ca4f834f"
+  },
+  "esp8266_deauther/src/my92xx-3.0.3/my92xx.cpp": {
+    "mtime": 1722032597.7394454,
+    "seen": 1798671105.9758809,
+    "ast_hash": "429ea92484311049045c6050798e1845",
+    "semantic_hash": "429ea92484311049045c6050798e1845"
+  },
+  "esp8266_deauther/src/my92xx-3.0.3/my92xx.h": {
+    "mtime": 1722032597.7579966,
+    "seen": 1798671105.975882,
+    "ast_hash": "9c576b26c4106e82c318b53813df7c77",
+    "semantic_hash": "9c576b26c4106e82c318b53813df7c77"
+  },
+  "esp8266_deauther/webfiles.h": {
+    "mtime": 1798163721.9962113,
+    "seen": 1798671105.975883,
+    "ast_hash": "272437098d32b7a2355511369ca37a57",
+    "semantic_hash": "272437098d32b7a2355511369ca37a57"
+  },
+  "esp8266_deauther/wifi.cpp": {
+    "mtime": 1798651575.9717546,
+    "seen": 1798671105.975883,
+    "ast_hash": "8a4a7ff56c6955b270a4547a91f6a443",
+    "semantic_hash": "8a4a7ff56c6955b270a4547a91f6a443"
+  },
+  "esp8266_deauther/wifi.h": {
+    "mtime": 1726161282.2374651,
+    "seen": 1798671105.975884,
+    "ast_hash": "9008cbdc80015c1a08744e4cc5e5a2d1",
+    "semantic_hash": "9008cbdc80015c1a08744e4cc5e5a2d1"
+  },
+  "tests/firmware/attack_test.cpp": {
+    "mtime": 1798634578.609404,
+    "seen": 1798671105.9758852,
+    "ast_hash": "ef249a185510545a57c6f0ef8d2e8c79",
+    "semantic_hash": "ef249a185510545a57c6f0ef8d2e8c79"
+  },
+  "tests/firmware/cli_attack_test.cpp": {
+    "mtime": 1798659239.7796922,
+    "seen": 1798671105.9758852,
+    "ast_hash": "92ae66a638e2e60879a1bd95809616b6",
+    "semantic_hash": "92ae66a638e2e60879a1bd95809616b6"
+  },
+  "tests/firmware/cli_input_test.cpp": {
+    "mtime": 1798654300.1698596,
+    "seen": 1798671105.975886,
+    "ast_hash": "752b1f154b6a96011b5f2193889dcd22",
+    "semantic_hash": "752b1f154b6a96011b5f2193889dcd22"
+  },
+  "tests/firmware/cli_lists_test.cpp": {
+    "mtime": 1798660334.730009,
+    "seen": 1798671105.975887,
+    "ast_hash": "8a8adba402a7b3b45cc41591c5a5088c",
+    "semantic_hash": "8a8adba402a7b3b45cc41591c5a5088c"
+  },
+  "tests/firmware/cli_settings_test.cpp": {
+    "mtime": 1798664526.0416152,
+    "seen": 1798671105.975887,
+    "ast_hash": "886b69dfa047c5681682b12387d8c521",
+    "semantic_hash": "886b69dfa047c5681682b12387d8c521"
+  },
+  "tests/firmware/cli_system_test.cpp": {
+    "mtime": 1798634578.6098683,
+    "seen": 1798671105.9758878,
+    "ast_hash": "d2dc2d10ec412223edcd3e3935725237",
+    "semantic_hash": "d2dc2d10ec412223edcd3e3935725237"
+  },
+  "tests/firmware/clock_test.cpp": {
+    "mtime": 1798058235.1460352,
+    "seen": 1798671105.975889,
+    "ast_hash": "3c5b7065d47282f5e361155a3802f031",
+    "semantic_hash": "3c5b7065d47282f5e361155a3802f031"
+  },
+  "tests/firmware/display_button_test.cpp": {
+    "mtime": 1798656513.7283168,
+    "seen": 1798671105.975889,
+    "ast_hash": "55cd1b0a45cf272acb31edf5b1d7c2f9",
+    "semantic_hash": "55cd1b0a45cf272acb31edf5b1d7c2f9"
+  },
+  "tests/firmware/display_menu_test.cpp": {
+    "mtime": 1798655782.0964446,
+    "seen": 1798671105.97589,
+    "ast_hash": "fba8d383f946129bf30ced02043cf621",
+    "semantic_hash": "fba8d383f946129bf30ced02043cf621"
+  },
+  "tests/firmware/display_power_clock_test.cpp": {
+    "mtime": 1798657176.1305919,
+    "seen": 1798671105.9758909,
+    "ast_hash": "ad3b56dc1d579916aba4808ebb011af2",
+    "semantic_hash": "ad3b56dc1d579916aba4808ebb011af2"
+  },
+  "tests/firmware/display_screen_test.cpp": {
+    "mtime": 1798655731.4137883,
+    "seen": 1798671105.9758909,
+    "ast_hash": "9a80bc0e7249cb59332fc731474684cc",
+    "semantic_hash": "9a80bc0e7249cb59332fc731474684cc"
+  },
+  "tests/firmware/docker-compose.yml": {
+    "mtime": 1798634578.6103396,
+    "seen": 1798671105.975892,
+    "ast_hash": "bcdf96516f4dbdc78876e88e74e4d754",
+    "semantic_hash": "bcdf96516f4dbdc78876e88e74e4d754"
+  },
+  "tests/firmware/eeprom_helper_test.cpp": {
+    "mtime": 1798634578.6105087,
+    "seen": 1798671105.975893,
+    "ast_hash": "6aa4b20e8e89b61932c428813fe3658c",
+    "semantic_hash": "6aa4b20e8e89b61932c428813fe3658c"
+  },
+  "tests/firmware/functions_test.cpp": {
+    "mtime": 1798664510.151862,
+    "seen": 1798671105.975893,
+    "ast_hash": "15323f29832e868e271cb38c272fd00e",
+    "semantic_hash": "15323f29832e868e271cb38c272fd00e"
+  },
+  "tests/firmware/led_digital_test.cpp": {
+    "mtime": 1798634578.6106038,
+    "seen": 1798671105.975894,
+    "ast_hash": "3c058c90592c59a08163bfbdf09c3b7b",
+    "semantic_hash": "3c058c90592c59a08163bfbdf09c3b7b"
+  },
+  "tests/firmware/led_dotstar_test.cpp": {
+    "mtime": 1798634578.6106763,
+    "seen": 1798671105.975895,
+    "ast_hash": "dfd58c6c92adbff319bbd693527a0d96",
+    "semantic_hash": "dfd58c6c92adbff319bbd693527a0d96"
+  },
+  "tests/firmware/led_my92_test.cpp": {
+    "mtime": 1798635805.6555154,
+    "seen": 1798671105.975895,
+    "ast_hash": "e21ce57dd4366c1d46df54376ef3871b",
+    "semantic_hash": "e21ce57dd4366c1d46df54376ef3871b"
+  },
+  "tests/firmware/led_neopixel_test.cpp": {
+    "mtime": 1798634578.6108148,
+    "seen": 1798671105.9758961,
+    "ast_hash": "031ff4786d77b71102caf59cf0d26144",
+    "semantic_hash": "031ff4786d77b71102caf59cf0d26144"
+  },
+  "tests/firmware/led_none_test.cpp": {
+    "mtime": 1798634578.6108866,
+    "seen": 1798671105.975897,
+    "ast_hash": "cbecdeeb4cc5083830366588d587826b",
+    "semantic_hash": "cbecdeeb4cc5083830366588d587826b"
+  },
+  "tests/firmware/led_rgb_test.cpp": {
+    "mtime": 1798634578.6109502,
+    "seen": 1798671105.975897,
+    "ast_hash": "a02379e460d800098a974cdb9d9fa88a",
+    "semantic_hash": "a02379e460d800098a974cdb9d9fa88a"
+  },
+  "tests/firmware/names_test.cpp": {
+    "mtime": 1798163722.0068762,
+    "seen": 1798671105.975898,
+    "ast_hash": "2fbb7159699e0f7a5a90fcd722753f2a",
+    "semantic_hash": "2fbb7159699e0f7a5a90fcd722753f2a"
+  },
+  "tests/firmware/report/test_unlisted_files.py": {
+    "mtime": 1798198256.12508,
+    "seen": 1798671105.975899,
+    "ast_hash": "c06ada8cc0561a8f3f1ed9728d720c0d",
+    "semantic_hash": "c06ada8cc0561a8f3f1ed9728d720c0d"
+  },
+  "tests/firmware/report/unlisted_files.py": {
+    "mtime": 1798198244.971952,
+    "seen": 1798671105.975899,
+    "ast_hash": "4d79102731f0e50cb9fb74c92ce557e6",
+    "semantic_hash": "4d79102731f0e50cb9fb74c92ce557e6"
+  },
+  "tests/firmware/scan_test.cpp": {
+    "mtime": 1798634578.6113622,
+    "seen": 1798671105.9759,
+    "ast_hash": "dbbcb7db31544f97c961f4bf2c6e0759",
+    "semantic_hash": "dbbcb7db31544f97c961f4bf2c6e0759"
+  },
+  "tests/firmware/settings_test.cpp": {
+    "mtime": 1798639765.4717522,
+    "seen": 1798671105.975901,
+    "ast_hash": "d6cadf52554765eb4f607328a2719ebf",
+    "semantic_hash": "d6cadf52554765eb4f607328a2719ebf"
+  },
+  "tests/firmware/simple_list_test.cpp": {
+    "mtime": 1798655782.0946283,
+    "seen": 1798671105.975901,
+    "ast_hash": "9a4fc70f7335d0b396d4cf9da89fc531",
+    "semantic_hash": "9a4fc70f7335d0b396d4cf9da89fc531"
+  },
+  "tests/firmware/ssids_test.cpp": {
+    "mtime": 1798058235.1465356,
+    "seen": 1798671105.9759018,
+    "ast_hash": "2d176903b06ef3ebf3082def69e09e4d",
+    "semantic_hash": "2d176903b06ef3ebf3082def69e09e4d"
+  },
+  "tests/firmware/stations_test.cpp": {
+    "mtime": 1798655834.928282,
+    "seen": 1798671105.975903,
+    "ast_hash": "ee1f4e92b5e58d6a1814c22d76f19157",
+    "semantic_hash": "ee1f4e92b5e58d6a1814c22d76f19157"
+  },
+  "tests/firmware/support/DNSServer.h": {
+    "mtime": 1798634578.611602,
+    "seen": 1798671105.975903,
+    "ast_hash": "67c559bd9b01276017b0d2eb21712dc9",
+    "semantic_hash": "67c559bd9b01276017b0d2eb21712dc9"
+  },
+  "tests/firmware/support/EEPROM.cpp": {
+    "mtime": 1798634578.611656,
+    "seen": 1798671105.975904,
+    "ast_hash": "ed833dd614075fc0f8a06c64ebdb879b",
+    "semantic_hash": "ed833dd614075fc0f8a06c64ebdb879b"
+  },
+  "tests/firmware/support/EEPROM.h": {
+    "mtime": 1798634578.6117125,
+    "seen": 1798671105.975905,
+    "ast_hash": "759bd2e2caf7a891f835b5fbd17ab120",
+    "semantic_hash": "759bd2e2caf7a891f835b5fbd17ab120"
+  },
+  "tests/firmware/support/ESP8266WebServer.h": {
+    "mtime": 1798634578.6117723,
+    "seen": 1798671105.975905,
+    "ast_hash": "a5a4e96322894ab92596ad93090960e3",
+    "semantic_hash": "a5a4e96322894ab92596ad93090960e3"
+  },
+  "tests/firmware/support/ESP8266WiFi.h": {
+    "mtime": 1798634578.6119423,
+    "seen": 1798671105.9759061,
+    "ast_hash": "e00bc8f567206db35a1affc9a7141be0",
+    "semantic_hash": "e00bc8f567206db35a1affc9a7141be0"
+  },
+  "tests/firmware/support/ESP8266mDNS.h": {
+    "mtime": 1798634578.6120033,
+    "seen": 1798671105.975907,
+    "ast_hash": "14e0650a99bd188473c7f2193bca047f",
+    "semantic_hash": "14e0650a99bd188473c7f2193bca047f"
+  },
+  "tests/firmware/support/IPAddress.h": {
+    "mtime": 1798634578.6120768,
+    "seen": 1798671105.975907,
+    "ast_hash": "bd7040f5f421f4900f17ec54840713bd",
+    "semantic_hash": "bd7040f5f421f4900f17ec54840713bd"
+  },
+  "tests/firmware/support/WiFiClient.h": {
+    "mtime": 1798634578.61215,
+    "seen": 1798671105.975908,
+    "ast_hash": "43df8bcfd655ad6ac77af49bc2fa895d",
+    "semantic_hash": "43df8bcfd655ad6ac77af49bc2fa895d"
+  },
+  "tests/firmware/support/button_host.h": {
+    "mtime": 1798634578.6122246,
+    "seen": 1798671105.9759092,
+    "ast_hash": "0b02f9d392226547bda6d52265ed5c3f",
+    "semantic_hash": "0b02f9d392226547bda6d52265ed5c3f"
+  },
+  "tests/firmware/support/cli_fakes.cpp": {
+    "mtime": 1798634578.6123078,
+    "seen": 1798671105.9759092,
+    "ast_hash": "c6001021339284b140ae487375ba3ed2",
+    "semantic_hash": "c6001021339284b140ae487375ba3ed2"
+  },
+  "tests/firmware/support/cli_fakes.h": {
+    "mtime": 1798634578.6123793,
+    "seen": 1798671105.97591,
+    "ast_hash": "feab0945e046de8bd941e1624873bc60",
+    "semantic_hash": "feab0945e046de8bd941e1624873bc60"
+  },
+  "tests/firmware/support/cli_fixture.h": {
+    "mtime": 1798634578.612441,
+    "seen": 1798671105.975911,
+    "ast_hash": "cc850ad83fcb5f4638608e94d6e78c1c",
+    "semantic_hash": "cc850ad83fcb5f4638608e94d6e78c1c"
+  },
+  "tests/firmware/support/cli_host.h": {
+    "mtime": 1798634578.6125197,
+    "seen": 1798671105.975911,
+    "ast_hash": "142dadb69af1dee6613b3fc3a773ea9a",
+    "semantic_hash": "142dadb69af1dee6613b3fc3a773ea9a"
+  },
+  "tests/firmware/support/config.h": {
+    "mtime": 1798634578.6125767,
+    "seen": 1798671105.9759119,
+    "ast_hash": "09d09e34a89b9f1b44ff832aacfa0bb2",
+    "semantic_hash": "09d09e34a89b9f1b44ff832aacfa0bb2"
+  },
+  "tests/firmware/support/display_fakes.cpp": {
+    "mtime": 1798634578.6126363,
+    "seen": 1798671105.975913,
+    "ast_hash": "dd41213901f56d2dea0ec4cebb73b020",
+    "semantic_hash": "dd41213901f56d2dea0ec4cebb73b020"
+  },
+  "tests/firmware/support/display_fakes.h": {
+    "mtime": 1798634578.6127012,
+    "seen": 1798671105.975913,
+    "ast_hash": "560d4dfb191ee380bab5869f1bfc757c",
+    "semantic_hash": "560d4dfb191ee380bab5869f1bfc757c"
+  },
+  "tests/firmware/support/display_fixture.h": {
+    "mtime": 1798634578.6127694,
+    "seen": 1798671105.975914,
+    "ast_hash": "dd306b52902ca2d392cbad101d9a0dc5",
+    "semantic_hash": "dd306b52902ca2d392cbad101d9a0dc5"
+  },
+  "tests/firmware/support/fake_cli.cpp": {
+    "mtime": 1798634578.6128335,
+    "seen": 1798671105.975915,
+    "ast_hash": "a37f95feb43ee09203648cf8f9cff97a",
+    "semantic_hash": "a37f95feb43ee09203648cf8f9cff97a"
+  },
+  "tests/firmware/support/functions_support.cpp": {
+    "mtime": 1798634578.612903,
+    "seen": 1798671105.975915,
+    "ast_hash": "c8c28af7795f848ee1b83aa456c62140",
+    "semantic_hash": "c8c28af7795f848ee1b83aa456c62140"
+  },
+  "tests/firmware/support/led/dotstar.h": {
+    "mtime": 1798634578.6130028,
+    "seen": 1798671105.9759161,
+    "ast_hash": "5d2f94b90a86ec7d993fd86f5e3c58d4",
+    "semantic_hash": "5d2f94b90a86ec7d993fd86f5e3c58d4"
+  },
+  "tests/firmware/support/led/my92xx.h": {
+    "mtime": 1798634578.6130857,
+    "seen": 1798671105.975917,
+    "ast_hash": "d57dae0fcfbe6e8828e922935cafff43",
+    "semantic_hash": "d57dae0fcfbe6e8828e922935cafff43"
+  },
+  "tests/firmware/support/led/neopixel.h": {
+    "mtime": 1798634578.6131546,
+    "seen": 1798671105.975917,
+    "ast_hash": "110486e75576269aae10100084a0824d",
+    "semantic_hash": "110486e75576269aae10100084a0824d"
+  },
+  "tests/firmware/support/led/strip.h": {
+    "mtime": 1798634578.613228,
+    "seen": 1798671105.975918,
+    "ast_hash": "ebe2f60591b7fbf476f33e5ad60bb0c3",
+    "semantic_hash": "ebe2f60591b7fbf476f33e5ad60bb0c3"
+  },
+  "tests/firmware/support/oled_fakes.cpp": {
+    "mtime": 1798634578.6132913,
+    "seen": 1798671105.975919,
+    "ast_hash": "16a73a381c1f4092c0a76577732eec79",
+    "semantic_hash": "16a73a381c1f4092c0a76577732eec79"
+  },
+  "tests/firmware/support/pins.cpp": {
+    "mtime": 1798634578.6133418,
+    "seen": 1798671105.975919,
+    "ast_hash": "2c2e573bce8ddd2c161abd1b7ad259aa",
+    "semantic_hash": "2c2e573bce8ddd2c161abd1b7ad259aa"
+  },
+  "tests/firmware/support/pins.h": {
+    "mtime": 1798634578.6134048,
+    "seen": 1798671105.9759202,
+    "ast_hash": "f9c4674ed2e45fdcbc60c5af46820c54",
+    "semantic_hash": "f9c4674ed2e45fdcbc60c5af46820c54"
+  },
+  "tests/firmware/support/prelude.h": {
+    "mtime": 1798058235.146779,
+    "seen": 1798671105.975921,
+    "ast_hash": "87bcc966a62bf0a4a63b8d89f42a1643",
+    "semantic_hash": "87bcc966a62bf0a4a63b8d89f42a1643"
+  },
+  "tests/firmware/support/radio_fakes.h": {
+    "mtime": 1798634578.6134644,
+    "seen": 1798671105.975921,
+    "ast_hash": "634d3678100e70e086009210fb51de5f",
+    "semantic_hash": "634d3678100e70e086009210fb51de5f"
+  },
+  "tests/firmware/support/radio_fixture.h": {
+    "mtime": 1798655782.0968971,
+    "seen": 1798671105.9759219,
+    "ast_hash": "fdc0942da30b6294199c3df0299ccb13",
+    "semantic_hash": "fdc0942da30b6294199c3df0299ccb13"
+  },
+  "tests/firmware/support/radio_globals.cpp": {
+    "mtime": 1798634578.6136248,
+    "seen": 1798671105.975923,
+    "ast_hash": "5b6f7c7d6b587773708ab7e6937cc334",
+    "semantic_hash": "5b6f7c7d6b587773708ab7e6937cc334"
+  },
+  "tests/firmware/support/radio_globals.h": {
+    "mtime": 1798634578.6136923,
+    "seen": 1798671105.975924,
+    "ast_hash": "089bc9367cf699052b4fdcaefef5be04",
+    "semantic_hash": "089bc9367cf699052b4fdcaefef5be04"
+  },
+  "tests/firmware/support/rtc_fakes.cpp": {
+    "mtime": 1798634578.6137512,
+    "seen": 1798671105.975925,
+    "ast_hash": "ccca934d14118afbabdcf55d9795e6ae",
+    "semantic_hash": "ccca934d14118afbabdcf55d9795e6ae"
+  },
+  "tests/firmware/support/rtc_fakes.h": {
+    "mtime": 1798634578.613818,
+    "seen": 1798671105.975925,
+    "ast_hash": "28e8f0727efe174182045c4b1d6f195f",
+    "semantic_hash": "28e8f0727efe174182045c4b1d6f195f"
+  },
+  "tests/firmware/support/scan_attack.cpp": {
+    "mtime": 1798634578.6138897,
+    "seen": 1798671105.975926,
+    "ast_hash": "581c46ea8a1bb7af3fbcf8e1bc7bde16",
+    "semantic_hash": "581c46ea8a1bb7af3fbcf8e1bc7bde16"
+  },
+  "tests/firmware/support/scan_attack.h": {
+    "mtime": 1798634578.613964,
+    "seen": 1798671105.975926,
+    "ast_hash": "276edc3781297502aae7c6816588c57c",
+    "semantic_hash": "276edc3781297502aae7c6816588c57c"
+  },
+  "tests/firmware/support/support.cpp": {
+    "mtime": 1798634578.614277,
+    "seen": 1798671105.975927,
+    "ast_hash": "3d72daf7aeccad0269e5a11ec4fa219a",
+    "semantic_hash": "3d72daf7aeccad0269e5a11ec4fa219a"
+  },
+  "tests/firmware/support/target_lists.cpp": {
+    "mtime": 1798070810.6572285,
+    "seen": 1798671105.975928,
+    "ast_hash": "8479a59ef9800360d6bd924ba6630248",
+    "semantic_hash": "8479a59ef9800360d6bd924ba6630248"
+  },
+  "tests/firmware/support/user_interface.h": {
+    "mtime": 1798634578.6144776,
+    "seen": 1798671105.975928,
+    "ast_hash": "a0cf84147259484a4272132d30c7d383",
+    "semantic_hash": "a0cf84147259484a4272132d30c7d383"
+  },
+  "tests/firmware/support/wire_fakes.cpp": {
+    "mtime": 1798634578.61454,
+    "seen": 1798671105.975929,
+    "ast_hash": "4d03e51837adba02b35174a118e1777d",
+    "semantic_hash": "4d03e51837adba02b35174a118e1777d"
+  },
+  "tests/firmware/support_test.cpp": {
+    "mtime": 1798058235.147017,
+    "seen": 1798671105.9759302,
+    "ast_hash": "f8bf2e943c2564679c017606973be707",
+    "semantic_hash": "f8bf2e943c2564679c017606973be707"
+  },
+  "tests/firmware/wifi_test.cpp": {
+    "mtime": 1798655731.409756,
+    "seen": 1798671105.9759302,
+    "ast_hash": "25ce74056b5c27429da2bfa21caff862",
+    "semantic_hash": "25ce74056b5c27429da2bfa21caff862"
+  },
+  "tests/utils/compile_script/test_arduino_cli_compile.py": {
+    "mtime": 1798634578.6148305,
+    "seen": 1798671105.975931,
+    "ast_hash": "dcd505e7ef4ba140110b6021ca927bdf",
+    "semantic_hash": "dcd505e7ef4ba140110b6021ca927bdf"
+  },
+  "tests/utils/conftest.py": {
+    "mtime": 1798070810.648422,
+    "seen": 1798671105.975932,
+    "ast_hash": "7fbd305250ea171a7ece37eacb2ac00f",
+    "semantic_hash": "7fbd305250ea171a7ece37eacb2ac00f"
+  },
+  "tests/utils/vendor_list_updater/test_update_manuf.py": {
+    "mtime": 1798070810.6487103,
+    "seen": 1798671105.975932,
+    "ast_hash": "150f2decc6140db710317bb77ad781cf",
+    "semantic_hash": "150f2decc6140db710317bb77ad781cf"
+  },
+  "tests/utils/web_converter/test_generated_files.py": {
+    "mtime": 1798070810.6489232,
+    "seen": 1798671105.9759328,
+    "ast_hash": "b2ae21c1024139417608115a4a0f8d32",
+    "semantic_hash": "b2ae21c1024139417608115a4a0f8d32"
+  },
+  "tests/utils/web_converter/test_web_converter.py": {
+    "mtime": 1798070810.649128,
+    "seen": 1798671105.975934,
+    "ast_hash": "70f07cf1da5f4c584a79d7b354415705",
+    "semantic_hash": "70f07cf1da5f4c584a79d7b354415705"
+  },
+  "tests/web_interface/eslint.config.js": {
+    "mtime": 1798070810.6494257,
+    "seen": 1798671105.975934,
+    "ast_hash": "72ee677e22568afca5332b805ce27b71",
+    "semantic_hash": "72ee677e22568afca5332b805ce27b71"
+  },
+  "tests/web_interface/package.json": {
+    "mtime": 1798163885.8246439,
+    "seen": 1798671105.975935,
+    "ast_hash": "602a17c3ea78f068074584e678f5addf",
+    "semantic_hash": "602a17c3ea78f068074584e678f5addf"
+  },
+  "tests/web_interface/spec/attack.spec.js": {
+    "mtime": 1798070810.6522849,
+    "seen": 1798671105.975936,
+    "ast_hash": "38060ae23b8a66fa6942ef191e758d2d",
+    "semantic_hash": "38060ae23b8a66fa6942ef191e758d2d"
+  },
+  "tests/web_interface/spec/lang.spec.js": {
+    "mtime": 1798070810.6520007,
+    "seen": 1798671105.975936,
+    "ast_hash": "bee295f58d52eb0d68bb94257e0f413d",
+    "semantic_hash": "bee295f58d52eb0d68bb94257e0f413d"
+  },
+  "tests/web_interface/spec/scan.spec.js": {
+    "mtime": 1798163722.009902,
+    "seen": 1798671105.9759371,
+    "ast_hash": "26cb1edbce7a2364dc8c99b924109921",
+    "semantic_hash": "26cb1edbce7a2364dc8c99b924109921"
+  },
+  "tests/web_interface/spec/settings.spec.js": {
+    "mtime": 1798070810.6529741,
+    "seen": 1798671105.975938,
+    "ast_hash": "f3fa7e803e654a3f72289019e96b52bd",
+    "semantic_hash": "f3fa7e803e654a3f72289019e96b52bd"
+  },
+  "tests/web_interface/spec/site.spec.js": {
+    "mtime": 1798070810.6532307,
+    "seen": 1798671105.975938,
+    "ast_hash": "204f796087ac6f9d00797514c8fcec3b",
+    "semantic_hash": "204f796087ac6f9d00797514c8fcec3b"
+  },
+  "tests/web_interface/spec/ssids.spec.js": {
+    "mtime": 1798070810.6538596,
+    "seen": 1798671105.975939,
+    "ast_hash": "f33804a3549c84a2f62850f4e7ff420d",
+    "semantic_hash": "f33804a3549c84a2f62850f4e7ff420d"
+  },
+  "tests/web_interface/spec/support/harness.js": {
+    "mtime": 1798070810.651695,
+    "seen": 1798671105.97594,
+    "ast_hash": "e9afc3c8bb280d8043304d37e74226d0",
+    "semantic_hash": "e9afc3c8bb280d8043304d37e74226d0"
+  },
+  "tests/web_interface/spec/support/jasmine.json": {
+    "mtime": 1798058235.1490152,
+    "seen": 1798671105.97594,
+    "ast_hash": "da4d603de84e5e7bf7845607b74bf810",
+    "semantic_hash": "da4d603de84e5e7bf7845607b74bf810"
+  },
+  "utils/arduino-cli-compile.py": {
+    "mtime": 1798058235.1496594,
+    "seen": 1798671105.9759412,
+    "ast_hash": "14fddd9174fa7cc66d67022f233661e6",
+    "semantic_hash": "14fddd9174fa7cc66d67022f233661e6"
+  },
+  "utils/font_helper/.rubocop.yml": {
+    "mtime": 1723593248.9688914,
+    "seen": 1798671105.9759412,
+    "ast_hash": "06c4fad6aabd8cbebb30faa42057e45c",
+    "semantic_hash": "06c4fad6aabd8cbebb30faa42057e45c"
+  },
+  "utils/font_helper/config/rubycritc.rb": {
+    "mtime": 1724001422.917156,
+    "seen": 1798671105.975942,
+    "ast_hash": "ab2dccc7280d5f755936c5b9e5686db3",
+    "semantic_hash": "ab2dccc7280d5f755936c5b9e5686db3"
+  },
+  "utils/font_helper/docker-compose.yml": {
+    "mtime": 1722797254.3523548,
+    "seen": 1798671105.9759429,
+    "ast_hash": "8dc518c3d97e6c1537670800ba95d343",
+    "semantic_hash": "8dc518c3d97e6c1537670800ba95d343"
+  },
+  "utils/font_helper/font_helper.rb": {
+    "mtime": 1798058235.150268,
+    "seen": 1798671105.9759429,
+    "ast_hash": "5a64bc35f24954556485d3d60b875a87",
+    "semantic_hash": "5a64bc35f24954556485d3d60b875a87"
+  },
+  "utils/font_helper/font_helper.sh": {
+    "mtime": 1798058235.150937,
+    "seen": 1798671105.975944,
+    "ast_hash": "f874d59d31c1fdf09ee2d439a7b52e78",
+    "semantic_hash": "f874d59d31c1fdf09ee2d439a7b52e78"
+  },
+  "utils/font_helper/fonts/crypt/script.yml": {
+    "mtime": 1724196053.6378784,
+    "seen": 1798671105.975945,
+    "ast_hash": "423edd669df7930f5eaffacb9fcece0b",
+    "semantic_hash": "423edd669df7930f5eaffacb9fcece0b"
+  },
+  "utils/font_helper/fonts/crypt_36/script.yml": {
+    "mtime": 1724449712.3560843,
+    "seen": 1798671105.975945,
+    "ast_hash": "d8e88464e3c9f6e9750bd5960947f4d4",
+    "semantic_hash": "d8e88464e3c9f6e9750bd5960947f4d4"
+  },
+  "utils/font_helper/fonts/predator/script.yml": {
+    "mtime": 1724453900.6405675,
+    "seen": 1798671105.975946,
+    "ast_hash": "90207b36ae856476c35054cb963143ff",
+    "semantic_hash": "90207b36ae856476c35054cb963143ff"
+  },
+  "utils/font_helper/fonts/random/generate.rb": {
+    "mtime": 1724888107.8998964,
+    "seen": 1798671105.975947,
+    "ast_hash": "d873a8a5c4c3fd2e3631a61bdbf119c7",
+    "semantic_hash": "d873a8a5c4c3fd2e3631a61bdbf119c7"
+  },
+  "utils/font_helper/fonts/random/script.yml": {
+    "mtime": 1724793268.1391497,
+    "seen": 1798671105.975947,
+    "ast_hash": "1d1256805b576b5b13b8342833ce461c",
+    "semantic_hash": "1d1256805b576b5b13b8342833ce461c"
+  },
+  "utils/font_helper/fonts/simplified/script.yml": {
+    "mtime": 1724018603.0,
+    "seen": 1798671105.975948,
+    "ast_hash": "538fa8c04d7ca51c12e0053e976a3ded",
+    "semantic_hash": "538fa8c04d7ca51c12e0053e976a3ded"
+  },
+  "utils/font_helper/source/array_ext.rb": {
+    "mtime": 1724449712.3597445,
+    "seen": 1798671105.975949,
+    "ast_hash": "c3af8fb524c097c4feab16a4e07e21bb",
+    "semantic_hash": "c3af8fb524c097c4feab16a4e07e21bb"
+  },
+  "utils/font_helper/source/font_helper.rb": {
+    "mtime": 1724449712.3608255,
+    "seen": 1798671105.975949,
+    "ast_hash": "89418a61a0ae0c5753bb9e9c1700d064",
+    "semantic_hash": "89418a61a0ae0c5753bb9e9c1700d064"
+  },
+  "utils/font_helper/source/font_helper/binary_converter.rb": {
+    "mtime": 1724449712.3614688,
+    "seen": 1798671105.97595,
+    "ast_hash": "cf3253b62476be4c2587e55012a26ec9",
+    "semantic_hash": "cf3253b62476be4c2587e55012a26ec9"
+  },
+  "utils/font_helper/source/font_helper/bit_map.rb": {
+    "mtime": 1724286345.1353745,
+    "seen": 1798671105.9759512,
+    "ast_hash": "3b5fcb1b2df7160c0f4dc48ebca849ca",
+    "semantic_hash": "3b5fcb1b2df7160c0f4dc48ebca849ca"
+  },
+  "utils/font_helper/source/font_helper/bit_map/binary_operations.rb": {
+    "mtime": 1724449712.3625226,
+    "seen": 1798671105.9759512,
+    "ast_hash": "2aa3fc845e14653fca460501228c1ba5",
+    "semantic_hash": "2aa3fc845e14653fca460501228c1ba5"
+  },
+  "utils/font_helper/source/font_helper/bit_map/bit_operations.rb": {
+    "mtime": 1724449712.3630767,
+    "seen": 1798671105.975952,
+    "ast_hash": "7957e8333655b26c37147a399cacd969",
+    "semantic_hash": "7957e8333655b26c37147a399cacd969"
+  },
+  "utils/font_helper/source/font_helper/bit_map/flipper.rb": {
+    "mtime": 1724449712.3635626,
+    "seen": 1798671105.9759529,
+    "ast_hash": "46d8dc7bf04ac261f555f845b8503626",
+    "semantic_hash": "46d8dc7bf04ac261f555f845b8503626"
+  },
+  "utils/font_helper/source/font_helper/character.rb": {
+    "mtime": 1724449712.3641994,
+    "seen": 1798671105.9759529,
+    "ast_hash": "dc0e4eeccb96414efce144f538861cf0",
+    "semantic_hash": "dc0e4eeccb96414efce144f538861cf0"
+  },
+  "utils/font_helper/source/font_helper/character_binary_writter.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.9759538,
+    "ast_hash": "33acccaa9691a10f56184f48320a1e73",
+    "semantic_hash": "33acccaa9691a10f56184f48320a1e73"
+  },
+  "utils/font_helper/source/font_helper/character_builder.rb": {
+    "mtime": 1724103109.0679395,
+    "seen": 1798671105.975955,
+    "ast_hash": "6610f31e2d56efe21a3cbe36d626848e",
+    "semantic_hash": "6610f31e2d56efe21a3cbe36d626848e"
+  },
+  "utils/font_helper/source/font_helper/character_writter.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.975955,
+    "ast_hash": "9a11c134965458b6d59ae93970bb1e52",
+    "semantic_hash": "9a11c134965458b6d59ae93970bb1e52"
+  },
+  "utils/font_helper/source/font_helper/command.rb": {
+    "mtime": 1724449712.3648052,
+    "seen": 1798671105.975956,
+    "ast_hash": "80e0793309325a8a68ca63ad568aaefe",
+    "semantic_hash": "80e0793309325a8a68ca63ad568aaefe"
+  },
+  "utils/font_helper/source/font_helper/command/add_character.rb": {
+    "mtime": 1724196053.641149,
+    "seen": 1798671105.975957,
+    "ast_hash": "b1df49728ddef47fcf83181b8298374d",
+    "semantic_hash": "b1df49728ddef47fcf83181b8298374d"
+  },
+  "utils/font_helper/source/font_helper/command/create_font.rb": {
+    "mtime": 1724185875.061037,
+    "seen": 1798671105.975957,
+    "ast_hash": "d2dd9695b1cc769daec441d9c9b6fecd",
+    "semantic_hash": "d2dd9695b1cc769daec441d9c9b6fecd"
+  },
+  "utils/font_helper/source/font_helper/command/crop.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.975958,
+    "ast_hash": "4de7f77bb866a311d867b698a90f19bc",
+    "semantic_hash": "4de7f77bb866a311d867b698a90f19bc"
+  },
+  "utils/font_helper/source/font_helper/command/flip_horizontally.rb": {
+    "mtime": 1724449712.3650765,
+    "seen": 1798671105.975959,
+    "ast_hash": "93aeb6a60fdf9c729b4d935163823160",
+    "semantic_hash": "93aeb6a60fdf9c729b4d935163823160"
+  },
+  "utils/font_helper/source/font_helper/command/flip_vertically.rb": {
+    "mtime": 1724449712.3653233,
+    "seen": 1798671105.975959,
+    "ast_hash": "a7f98e708f06b57576379654766a437d",
+    "semantic_hash": "a7f98e708f06b57576379654766a437d"
+  },
+  "utils/font_helper/source/font_helper/command/open.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.97596,
+    "ast_hash": "7b31a413afbd3150ff6e24ab56d6da43",
+    "semantic_hash": "7b31a413afbd3150ff6e24ab56d6da43"
+  },
+  "utils/font_helper/source/font_helper/command/read_image.rb": {
+    "mtime": 1724182798.6571198,
+    "seen": 1798671105.97596,
+    "ast_hash": "2408371681f5df1fe51d60d4ad25565b",
+    "semantic_hash": "2408371681f5df1fe51d60d4ad25565b"
+  },
+  "utils/font_helper/source/font_helper/command/read_images.rb": {
+    "mtime": 1724196053.6415665,
+    "seen": 1798671105.975961,
+    "ast_hash": "5899698074d4dd8c7c6f9ef9a043256f",
+    "semantic_hash": "5899698074d4dd8c7c6f9ef9a043256f"
+  },
+  "utils/font_helper/source/font_helper/command/remove.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.9759622,
+    "ast_hash": "44d03be14c0b9f7bd72416e757588e6c",
+    "semantic_hash": "44d03be14c0b9f7bd72416e757588e6c"
+  },
+  "utils/font_helper/source/font_helper/command/remove_range.rb": {
+    "mtime": 1724182798.65745,
+    "seen": 1798671105.9759622,
+    "ast_hash": "29014250fb737e25ba5e608b22208017",
+    "semantic_hash": "29014250fb737e25ba5e608b22208017"
+  },
+  "utils/font_helper/source/font_helper/command/write.rb": {
+    "mtime": 1724182798.657788,
+    "seen": 1798671105.975969,
+    "ast_hash": "3a9dee931d8ece04a9054133f61cd1c9",
+    "semantic_hash": "3a9dee931d8ece04a9054133f61cd1c9"
+  },
+  "utils/font_helper/source/font_helper/command/write_image.rb": {
+    "mtime": 1724265664.433155,
+    "seen": 1798671105.97597,
+    "ast_hash": "ac365052af03790a362eecc775768804",
+    "semantic_hash": "ac365052af03790a362eecc775768804"
+  },
+  "utils/font_helper/source/font_helper/command/write_images.rb": {
+    "mtime": 1724271386.177396,
+    "seen": 1798671105.97597,
+    "ast_hash": "9224eacb0e9f63050f68bc148921ec17",
+    "semantic_hash": "9224eacb0e9f63050f68bc148921ec17"
+  },
+  "utils/font_helper/source/font_helper/file_loader.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.975971,
+    "ast_hash": "8fe1517099048c33c0f724e95d089c39",
+    "semantic_hash": "8fe1517099048c33c0f724e95d089c39"
+  },
+  "utils/font_helper/source/font_helper/font.rb": {
+    "mtime": 1724182798.6581495,
+    "seen": 1798671105.9759722,
+    "ast_hash": "3ee45825e9b155c9df35e797b490b891",
+    "semantic_hash": "3ee45825e9b155c9df35e797b490b891"
+  },
+  "utils/font_helper/source/font_helper/font_builder.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.9759722,
+    "ast_hash": "84a051bcf1c4ebba3a5ea8dbfd17b0e2",
+    "semantic_hash": "84a051bcf1c4ebba3a5ea8dbfd17b0e2"
+  },
+  "utils/font_helper/source/font_helper/font_loader.rb": {
+    "mtime": 1724158763.3074634,
+    "seen": 1798671105.9759731,
+    "ast_hash": "05fbfe4468de25a42761eb194d5b58de",
+    "semantic_hash": "05fbfe4468de25a42761eb194d5b58de"
+  },
+  "utils/font_helper/source/font_helper/font_writter.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.9759738,
+    "ast_hash": "6f11f33e93f10a3cfc6db48eeb8f9cb1",
+    "semantic_hash": "6f11f33e93f10a3cfc6db48eeb8f9cb1"
+  },
+  "utils/font_helper/source/font_helper/image_reader.rb": {
+    "mtime": 1724182798.6584306,
+    "seen": 1798671105.9759738,
+    "ast_hash": "3dfde1f12d846c4695acd4cb7bbe75ad",
+    "semantic_hash": "3dfde1f12d846c4695acd4cb7bbe75ad"
+  },
+  "utils/font_helper/source/font_helper/image_writter.rb": {
+    "mtime": 1724182798.6586695,
+    "seen": 1798671105.9759748,
+    "ast_hash": "aee7221586381055e1601898437d54c4",
+    "semantic_hash": "aee7221586381055e1601898437d54c4"
+  },
+  "utils/font_helper/source/font_helper/script.rb": {
+    "mtime": 1724018580.0,
+    "seen": 1798671105.975976,
+    "ast_hash": "be8a411a25bf52eceb02c9710bd14ae9",
+    "semantic_hash": "be8a411a25bf52eceb02c9710bd14ae9"
+  },
+  "utils/font_helper/source/font_helper/script_context.rb": {
+    "mtime": 1724265664.4344156,
+    "seen": 1798671105.975976,
+    "ast_hash": "aec0e1df0738d94127489d38700824a4",
+    "semantic_hash": "aec0e1df0738d94127489d38700824a4"
+  },
+  "utils/font_helper/spec/absolute_lcov_formatter_spec.rb": {
+    "mtime": 1798163969.52698,
+    "seen": 1798671105.975977,
+    "ast_hash": "b0510400c87df2d43a67573abfbbd3a7",
+    "semantic_hash": "b0510400c87df2d43a67573abfbbd3a7"
+  },
+  "utils/font_helper/spec/array_spec.rb": {
+    "mtime": 1724449712.3656058,
+    "seen": 1798671105.975978,
+    "ast_hash": "66d997b1055ac55cf509454068bc0ae1",
+    "semantic_hash": "66d997b1055ac55cf509454068bc0ae1"
+  },
+  "utils/font_helper/spec/config/rubycritc_spec.rb": {
+    "mtime": 1798634578.6151083,
+    "seen": 1798671105.975978,
+    "ast_hash": "15a31fe6b0461273824b284a749df804",
+    "semantic_hash": "15a31fe6b0461273824b284a749df804"
+  },
+  "utils/font_helper/spec/font_helper/binary_converter_spec.rb": {
+    "mtime": 1724449712.3669794,
+    "seen": 1798671105.975979,
+    "ast_hash": "b63df67b8186bdf0582e5e34c304cb0f",
+    "semantic_hash": "b63df67b8186bdf0582e5e34c304cb0f"
+  },
+  "utils/font_helper/spec/font_helper/bit_map_spec.rb": {
+    "mtime": 1724449712.3676152,
+    "seen": 1798671105.97598,
+    "ast_hash": "f1e5df94cdb2d305e1725cef2d8a06c8",
+    "semantic_hash": "f1e5df94cdb2d305e1725cef2d8a06c8"
+  },
+  "utils/font_helper/spec/font_helper/character_builder_spec.rb": {
+    "mtime": 1724185875.0627062,
+    "seen": 1798671105.97598,
+    "ast_hash": "39a93cef414826921cc18d968c9b34fb",
+    "semantic_hash": "39a93cef414826921cc18d968c9b34fb"
+  },
+  "utils/font_helper/spec/font_helper/character_spec.rb": {
+    "mtime": 1724185875.062991,
+    "seen": 1798671105.975981,
+    "ast_hash": "88747c7ccb2e8c05e1f1e48170f3cbc6",
+    "semantic_hash": "88747c7ccb2e8c05e1f1e48170f3cbc6"
+  },
+  "utils/font_helper/spec/font_helper/command/add_character_spec.rb": {
+    "mtime": 1724265664.4352343,
+    "seen": 1798671105.9759822,
+    "ast_hash": "d3e283848a973993ca453d92ed1ca065",
+    "semantic_hash": "d3e283848a973993ca453d92ed1ca065"
+  },
+  "utils/font_helper/spec/font_helper/command/create_font_spec.rb": {
+    "mtime": 1724185875.0637305,
+    "seen": 1798671105.9759822,
+    "ast_hash": "33234592287a02d9fc4edc3307b1bbf4",
+    "semantic_hash": "33234592287a02d9fc4edc3307b1bbf4"
+  },
+  "utils/font_helper/spec/font_helper/command/crop_spec.rb": {
+    "mtime": 1724265664.4355428,
+    "seen": 1798671105.9759831,
+    "ast_hash": "f120216581c8926afd46f4ce04eb3420",
+    "semantic_hash": "f120216581c8926afd46f4ce04eb3420"
+  },
+  "utils/font_helper/spec/font_helper/command/flip_horizontally_spec.rb": {
+    "mtime": 1798634578.6153119,
+    "seen": 1798671105.9759831,
+    "ast_hash": "1d4d643d7efdf8ec4814f167e3d258e2",
+    "semantic_hash": "1d4d643d7efdf8ec4814f167e3d258e2"
+  },
+  "utils/font_helper/spec/font_helper/command/flip_vertically_spec.rb": {
+    "mtime": 1724449712.3680384,
+    "seen": 1798671105.975984,
+    "ast_hash": "7e5859328bb364af3cbe598571151fd8",
+    "semantic_hash": "7e5859328bb364af3cbe598571151fd8"
+  },
+  "utils/font_helper/spec/font_helper/command/open_spec.rb": {
+    "mtime": 1724185875.064132,
+    "seen": 1798671105.9759848,
+    "ast_hash": "7045143fcb1c5df9978bc27a7153cbc9",
+    "semantic_hash": "7045143fcb1c5df9978bc27a7153cbc9"
+  },
+  "utils/font_helper/spec/font_helper/command/read_image_spec.rb": {
+    "mtime": 1724265664.4358792,
+    "seen": 1798671105.9759848,
+    "ast_hash": "4b77bf9dd3c247a61944e2dcad1b283c",
+    "semantic_hash": "4b77bf9dd3c247a61944e2dcad1b283c"
+  },
+  "utils/font_helper/spec/font_helper/command/read_images_spec.rb": {
+    "mtime": 1724265664.4361963,
+    "seen": 1798671105.975986,
+    "ast_hash": "db0af153abe835e23cdcb38c6a247116",
+    "semantic_hash": "db0af153abe835e23cdcb38c6a247116"
+  },
+  "utils/font_helper/spec/font_helper/command/remove_range_spec.rb": {
+    "mtime": 1724265664.4367836,
+    "seen": 1798671105.975987,
+    "ast_hash": "7353bca4875d275a1ffdeae406ca90c8",
+    "semantic_hash": "7353bca4875d275a1ffdeae406ca90c8"
+  },
+  "utils/font_helper/spec/font_helper/command/remove_spec.rb": {
+    "mtime": 1724265664.437115,
+    "seen": 1798671105.975987,
+    "ast_hash": "b8a2004dfc541126bf4440869fc87d1d",
+    "semantic_hash": "b8a2004dfc541126bf4440869fc87d1d"
+  },
+  "utils/font_helper/spec/font_helper/command/write_image_spec.rb": {
+    "mtime": 1724265664.4373662,
+    "seen": 1798671105.975988,
+    "ast_hash": "d0e763aaff5a6d4abc372752c5dc14ee",
+    "semantic_hash": "d0e763aaff5a6d4abc372752c5dc14ee"
+  },
+  "utils/font_helper/spec/font_helper/command/write_images_spec.rb": {
+    "mtime": 1724271739.071785,
+    "seen": 1798671105.975989,
+    "ast_hash": "285b843cc2174f4dacde1d0d081dea90",
+    "semantic_hash": "285b843cc2174f4dacde1d0d081dea90"
+  },
+  "utils/font_helper/spec/font_helper/command/write_spec.rb": {
+    "mtime": 1724265664.437856,
+    "seen": 1798671105.975989,
+    "ast_hash": "9ff9e2cc2dd1f16a49baa47cd27c0220",
+    "semantic_hash": "9ff9e2cc2dd1f16a49baa47cd27c0220"
+  },
+  "utils/font_helper/spec/font_helper/command_spec.rb": {
+    "mtime": 1798634578.6156836,
+    "seen": 1798671105.97599,
+    "ast_hash": "048a9aebea382435f86897db959480f6",
+    "semantic_hash": "048a9aebea382435f86897db959480f6"
+  },
+  "utils/font_helper/spec/font_helper/file_loader_spec.rb": {
+    "mtime": 1724185875.0658042,
+    "seen": 1798671105.975991,
+    "ast_hash": "e7cdc7a919a121108bb223ba0de9caf0",
+    "semantic_hash": "e7cdc7a919a121108bb223ba0de9caf0"
+  },
+  "utils/font_helper/spec/font_helper/font_builder_spec.rb": {
+    "mtime": 1724185875.0659704,
+    "seen": 1798671105.975991,
+    "ast_hash": "aa4fd786df615698583c68566baadfd5",
+    "semantic_hash": "aa4fd786df615698583c68566baadfd5"
+  },
+  "utils/font_helper/spec/font_helper/font_loader_spec.rb": {
+    "mtime": 1724185875.0662148,
+    "seen": 1798671105.975992,
+    "ast_hash": "771683e3f178ba2831fd5060dd2c1a32",
+    "semantic_hash": "771683e3f178ba2831fd5060dd2c1a32"
+  },
+  "utils/font_helper/spec/font_helper/font_spec.rb": {
+    "mtime": 1724185875.066384,
+    "seen": 1798671105.9759932,
+    "ast_hash": "d8dc2c90eaae0f9fbe78383c549ac586",
+    "semantic_hash": "d8dc2c90eaae0f9fbe78383c549ac586"
+  },
+  "utils/font_helper/spec/font_helper/font_writter_spec.rb": {
+    "mtime": 1724185875.0665398,
+    "seen": 1798671105.9759932,
+    "ast_hash": "d9506fba75a1f029c7b1b3c3c2b28ea5",
+    "semantic_hash": "d9506fba75a1f029c7b1b3c3c2b28ea5"
+  },
+  "utils/font_helper/spec/font_helper/image_reader_spec.rb": {
+    "mtime": 1724265664.4381976,
+    "seen": 1798671105.975994,
+    "ast_hash": "f33e8d06e3962b10e1484b0eda731366",
+    "semantic_hash": "f33e8d06e3962b10e1484b0eda731366"
+  },
+  "utils/font_helper/spec/font_helper/image_writter_spec.rb": {
+    "mtime": 1724265664.4384706,
+    "seen": 1798671105.9759948,
+    "ast_hash": "fc379cfbacf63b3e49698205bb570ec8",
+    "semantic_hash": "fc379cfbacf63b3e49698205bb570ec8"
+  },
+  "utils/font_helper/spec/font_helper/script_spec.rb": {
+    "mtime": 1724196053.6439478,
+    "seen": 1798671105.9759948,
+    "ast_hash": "14b9a023dc5501637a4779a1ea40d25a",
+    "semantic_hash": "14b9a023dc5501637a4779a1ea40d25a"
+  },
+  "utils/font_helper/spec/font_helper_rb_spec.rb": {
+    "mtime": 1798634578.6160889,
+    "seen": 1798671105.975996,
+    "ast_hash": "7d326efd4f732fdccbdc5c4cd2a425ed",
+    "semantic_hash": "7d326efd4f732fdccbdc5c4cd2a425ed"
+  },
+  "utils/font_helper/spec/font_helper_sh_spec.rb": {
+    "mtime": 1798058235.15281,
+    "seen": 1798671105.975997,
+    "ast_hash": "d8f676d50d8b3e5a3e26d2cae6d8aa66",
+    "semantic_hash": "d8f676d50d8b3e5a3e26d2cae6d8aa66"
+  },
+  "utils/font_helper/spec/spec_helper.rb": {
+    "mtime": 1798634578.6166215,
+    "seen": 1798671105.975997,
+    "ast_hash": "eab29d5672070f162650366ba7707d96",
+    "semantic_hash": "eab29d5672070f162650366ba7707d96"
+  },
+  "utils/font_helper/spec/support/absolute_lcov_formatter.rb": {
+    "mtime": 1798163958.3273997,
+    "seen": 1798671105.975998,
+    "ast_hash": "b2f707f8828ee93124be8df1840fa562",
+    "semantic_hash": "b2f707f8828ee93124be8df1840fa562"
+  },
+  "utils/font_helper/spec/support/factories/binary.rb": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.9759989,
+    "ast_hash": "53f1397e40a150afcbabc85c6dd20591",
+    "semantic_hash": "53f1397e40a150afcbabc85c6dd20591"
+  },
+  "utils/font_helper/spec/support/factories/character.rb": {
+    "mtime": 1724158352.1256208,
+    "seen": 1798671105.9759989,
+    "ast_hash": "58295f101c5c575e1ae089dba8af07cd",
+    "semantic_hash": "58295f101c5c575e1ae089dba8af07cd"
+  },
+  "utils/font_helper/spec/support/factories/character_binaries.rb": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976,
+    "ast_hash": "72359bd8fb4a1b653f12b1595150be23",
+    "semantic_hash": "72359bd8fb4a1b653f12b1595150be23"
+  },
+  "utils/font_helper/spec/support/factories/font.rb": {
+    "mtime": 1724182798.6622589,
+    "seen": 1798671105.976001,
+    "ast_hash": "bd5c8d285b9600a1f22b45c91b5619a8",
+    "semantic_hash": "bd5c8d285b9600a1f22b45c91b5619a8"
+  },
+  "utils/font_helper/spec/support/factories/font_binaries.rb": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976001,
+    "ast_hash": "a8fef219704b6ce9d7c643859ed051a5",
+    "semantic_hash": "a8fef219704b6ce9d7c643859ed051a5"
+  },
+  "utils/font_helper/spec/support/factory_bot.rb": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976002,
+    "ast_hash": "0e0fc060795361df9288d92767ccc28d",
+    "semantic_hash": "0e0fc060795361df9288d92767ccc28d"
+  },
+  "utils/font_helper/spec/support/fixtures/script.yml": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976002,
+    "ast_hash": "17c335a01a7565bd1f6f278f23c22d5b",
+    "semantic_hash": "17c335a01a7565bd1f6f278f23c22d5b"
+  },
+  "utils/font_helper/spec/support/fixtures/script_croping.yml": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.9760032,
+    "ast_hash": "86b4efef6d710169a98716926aa4a547",
+    "semantic_hash": "86b4efef6d710169a98716926aa4a547"
+  },
+  "utils/font_helper/spec/support/fixtures/script_load_image.yml": {
+    "mtime": 1724265664.4425807,
+    "seen": 1798671105.9760041,
+    "ast_hash": "be158278cb6aa286a794e30bfc1eb7f3",
+    "semantic_hash": "be158278cb6aa286a794e30bfc1eb7f3"
+  },
+  "utils/font_helper/spec/support/fixtures/script_removing_characters.yml": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.9760041,
+    "ast_hash": "5c7e3313d038adc8e1d5f3ef4d0c59aa",
+    "semantic_hash": "5c7e3313d038adc8e1d5f3ef4d0c59aa"
+  },
+  "utils/font_helper/spec/support/fixtures/script_simplify.yml": {
+    "mtime": 1724182798.6666849,
+    "seen": 1798671105.976005,
+    "ast_hash": "0643794e6eb9eec0d7ebe22fc4c84cb9",
+    "semantic_hash": "0643794e6eb9eec0d7ebe22fc4c84cb9"
+  },
+  "utils/old_web_converter/convert_all.sh": {
+    "mtime": 1722026734.6821852,
+    "seen": 1798671105.9760058,
+    "ast_hash": "e383e6f95f6cb1e7a2ca245ee86e70e2",
+    "semantic_hash": "e383e6f95f6cb1e7a2ca245ee86e70e2"
+  },
+  "utils/old_web_converter/jquery-3.2.1.min.js": {
+    "mtime": 1722026734.6830862,
+    "seen": 1798671105.9760058,
+    "ast_hash": "c9f5aeeca3ad37bf2aa006139b935f0a",
+    "semantic_hash": "c9f5aeeca3ad37bf2aa006139b935f0a"
+  },
+  "utils/old_web_converter/style.css": {
+    "mtime": 1722026734.683608,
+    "seen": 1798671105.976007,
+    "ast_hash": "7c4a1f64645c964519244d4f8290da77",
+    "semantic_hash": "7c4a1f64645c964519244d4f8290da77"
+  },
+  "utils/vendor_list_updater/update_manuf.py": {
+    "mtime": 1798058235.1530364,
+    "seen": 1798671105.976008,
+    "ast_hash": "306758e866ece00c0f3e06dbe617584f",
+    "semantic_hash": "306758e866ece00c0f3e06dbe617584f"
+  },
+  "utils/web_converter/css_html_js_minify/__init__.py": {
+    "mtime": 1722026734.6847656,
+    "seen": 1798671105.976008,
+    "ast_hash": "666f05f1653f51701e6c3b2230b54487",
+    "semantic_hash": "666f05f1653f51701e6c3b2230b54487"
+  },
+  "utils/web_converter/css_html_js_minify/css_minifier.py": {
+    "mtime": 1722026734.6850822,
+    "seen": 1798671105.976009,
+    "ast_hash": "8d271fa705718c8157784ab0b5147c81",
+    "semantic_hash": "8d271fa705718c8157784ab0b5147c81"
+  },
+  "utils/web_converter/css_html_js_minify/html_minifier.py": {
+    "mtime": 1722026734.6853678,
+    "seen": 1798671105.97601,
+    "ast_hash": "cbff6b12f80bcc5f4889b5caf9329fb8",
+    "semantic_hash": "cbff6b12f80bcc5f4889b5caf9329fb8"
+  },
+  "utils/web_converter/css_html_js_minify/js_minifier.py": {
+    "mtime": 1722026734.6856458,
+    "seen": 1798671105.97601,
+    "ast_hash": "1205fb51180fceffc55deb304a5c08cf",
+    "semantic_hash": "1205fb51180fceffc55deb304a5c08cf"
+  },
+  "utils/web_converter/css_html_js_minify/minify.py": {
+    "mtime": 1798058235.1532018,
+    "seen": 1798671105.976011,
+    "ast_hash": "c96febeb428a34060ef9489839f24940",
+    "semantic_hash": "c96febeb428a34060ef9489839f24940"
+  },
+  "utils/web_converter/css_html_js_minify/variables.py": {
+    "mtime": 1722026734.686178,
+    "seen": 1798671105.976012,
+    "ast_hash": "33e06b16d68e9f2cf7f74adde6a4acac",
+    "semantic_hash": "33e06b16d68e9f2cf7f74adde6a4acac"
+  },
+  "utils/web_converter/webConverter.py": {
+    "mtime": 1798058235.1536522,
+    "seen": 1798671105.976012,
+    "ast_hash": "c940c76d0f5fd17b21505e40ee373524",
+    "semantic_hash": "c940c76d0f5fd17b21505e40ee373524"
+  },
+  "web_interface/attack.json": {
+    "mtime": 1722026734.6873002,
+    "seen": 1798671105.976013,
+    "ast_hash": "1e9aabd53499ac3d9ece8980f12503cf",
+    "semantic_hash": "1e9aabd53499ac3d9ece8980f12503cf"
+  },
+  "web_interface/js/attack.js": {
+    "mtime": 1722026734.6881099,
+    "seen": 1798671105.9760141,
+    "ast_hash": "626fd0341b8d0757a2bbb6ca041fddc9",
+    "semantic_hash": "626fd0341b8d0757a2bbb6ca041fddc9"
+  },
+  "web_interface/js/scan.js": {
+    "mtime": 1798163722.012385,
+    "seen": 1798671105.9760141,
+    "ast_hash": "74b9d294837ed2203ac65905b7169336",
+    "semantic_hash": "74b9d294837ed2203ac65905b7169336"
+  },
+  "web_interface/js/settings.js": {
+    "mtime": 1722026734.6887383,
+    "seen": 1798671105.976015,
+    "ast_hash": "1e86b5e0484f6f6b06d1e5f22bfe34c5",
+    "semantic_hash": "1e86b5e0484f6f6b06d1e5f22bfe34c5"
+  },
+  "web_interface/js/site.js": {
+    "mtime": 1722026734.6889925,
+    "seen": 1798671105.9760158,
+    "ast_hash": "d55ca37c630afe409033e160efd5954b",
+    "semantic_hash": "d55ca37c630afe409033e160efd5954b"
+  },
+  "web_interface/js/ssids.js": {
+    "mtime": 1722026734.6892054,
+    "seen": 1798671105.9760158,
+    "ast_hash": "066964c258d71c2cde2e8469e277c9c6",
+    "semantic_hash": "066964c258d71c2cde2e8469e277c9c6"
+  },
+  "web_interface/names.json": {
+    "mtime": 1722026734.6954665,
+    "seen": 1798671105.976017,
+    "ast_hash": "c5bd46cb4429cabcf34ddfc88d94ad52",
+    "semantic_hash": "c5bd46cb4429cabcf34ddfc88d94ad52"
+  },
+  "web_interface/scan.json": {
+    "mtime": 1722026734.6961718,
+    "seen": 1798671105.976018,
+    "ast_hash": "557c787aa35b68db8708db70b9c33bfd",
+    "semantic_hash": "557c787aa35b68db8708db70b9c33bfd"
+  },
+  "web_interface/settings.json": {
+    "mtime": 1746492985.7063622,
+    "seen": 1798671105.976018,
+    "ast_hash": "757c3e95778c801cb7b95ff02b62f4aa",
+    "semantic_hash": "757c3e95778c801cb7b95ff02b62f4aa"
+  },
+  "web_interface/ssids.json": {
+    "mtime": 1722026734.697024,
+    "seen": 1798671105.976019,
+    "ast_hash": "9e156e49c1a070aec6062c7e7c38ac47",
+    "semantic_hash": "9e156e49c1a070aec6062c7e7c38ac47"
+  },
+  "web_interface/style.css": {
+    "mtime": 1722026734.6972883,
+    "seen": 1798671105.9760199,
+    "ast_hash": "796a6a57bffca093b5d26b63e735df86",
+    "semantic_hash": "796a6a57bffca093b5d26b63e735df86"
+  },
+  ".claude/agents/architect.md": {
+    "mtime": 1798634578.6022508,
+    "seen": 1798671105.9760199,
+    "ast_hash": "fed7cba69f3a33d369efadb0785961e0",
+    "semantic_hash": "fed7cba69f3a33d369efadb0785961e0"
+  },
+  ".claude/agents/firmware.md": {
+    "mtime": 1798634578.6024032,
+    "seen": 1798671105.976021,
+    "ast_hash": "d2ac73c74118e8880b2d207728cabc14",
+    "semantic_hash": "d2ac73c74118e8880b2d207728cabc14"
+  },
+  ".claude/agents/font-helper.md": {
+    "mtime": 1797681707.7603102,
+    "seen": 1798671105.976022,
+    "ast_hash": "b5827554c6133c31b21b110d977cc07a",
+    "semantic_hash": "b5827554c6133c31b21b110d977cc07a"
+  },
+  ".claude/agents/web.md": {
+    "mtime": 1798058235.1182013,
+    "seen": 1798671105.976022,
+    "ast_hash": "c1f3f2d249d87f8bf21df59c0cd264a5",
+    "semantic_hash": "c1f3f2d249d87f8bf21df59c0cd264a5"
+  },
+  ".github/CODE_OF_CONDUCT.md": {
+    "mtime": 1722026734.6219058,
+    "seen": 1798671105.976023,
+    "ast_hash": "01da0d42346ea74301a5f342ba9c2c83",
+    "semantic_hash": "01da0d42346ea74301a5f342ba9c2c83"
+  },
+  ".github/CONTRIBUTING.md": {
+    "mtime": 1722026734.62216,
+    "seen": 1798671105.9760242,
+    "ast_hash": "bc69dec8221a341b38644658a84c845f",
+    "semantic_hash": "bc69dec8221a341b38644658a84c845f"
+  },
+  ".github/ISSUE_TEMPLATE/1--error-report.md": {
+    "mtime": 1722026734.6228395,
+    "seen": 1798671105.9760242,
+    "ast_hash": "b4662dcc3113ebe13bff94db2e217d12",
+    "semantic_hash": "b4662dcc3113ebe13bff94db2e217d12"
+  },
+  ".github/ISSUE_TEMPLATE/2--question.md": {
+    "mtime": 1722026734.622966,
+    "seen": 1798671105.976025,
+    "ast_hash": "81ed6ca3262d218ba6fbfbce7413373b",
+    "semantic_hash": "81ed6ca3262d218ba6fbfbce7413373b"
+  },
+  ".github/ISSUE_TEMPLATE/3--feature-request.md": {
+    "mtime": 1722026734.62312,
+    "seen": 1798671105.976026,
+    "ast_hash": "d75b98e4b4a3e9fde31b9c90d7e89830",
+    "semantic_hash": "d75b98e4b4a3e9fde31b9c90d7e89830"
+  },
+  ".github/ISSUE_TEMPLATE/4--bug-report.md": {
+    "mtime": 1722026734.6232576,
+    "seen": 1798671105.976026,
+    "ast_hash": "7d7a788c953563e5108158a341732143",
+    "semantic_hash": "7d7a788c953563e5108158a341732143"
+  },
+  ".github/ISSUE_TEMPLATE/5--documentation.md": {
+    "mtime": 1722026734.6233778,
+    "seen": 1798671105.9760268,
+    "ast_hash": "e46420a8fe3442cd325ba145d1caee9c",
+    "semantic_hash": "e46420a8fe3442cd325ba145d1caee9c"
+  },
+  ".github/commit_message_template-2.0.md": {
+    "mtime": 1797680072.1865368,
+    "seen": 1798671105.976028,
+    "ast_hash": "c3f8daf81b5cc5975bad0729e4d2b67a",
+    "semantic_hash": "c3f8daf81b5cc5975bad0729e4d2b67a"
+  },
+  ".github/commit_message_template.md": {
+    "mtime": 1797680072.1638303,
+    "seen": 1798671105.976028,
+    "ast_hash": "2225bce9293484a0207b21eaa561854a",
+    "semantic_hash": "2225bce9293484a0207b21eaa561854a"
+  },
+  ".github/copilot-instructions.md": {
+    "mtime": 1797681276.7619317,
+    "seen": 1798671105.976029,
+    "ast_hash": "2dd5dd32f62871f6fa735609bc8aea38",
+    "semantic_hash": "2dd5dd32f62871f6fa735609bc8aea38"
+  },
+  ".github/pull_request_template.md": {
+    "mtime": 1797680072.163428,
+    "seen": 1798671105.9760299,
+    "ast_hash": "5855e8e52ab6262ba71c86250fa79b17",
+    "semantic_hash": "5855e8e52ab6262ba71c86250fa79b17"
+  },
+  "AGENTS.md": {
+    "mtime": 1798070810.644366,
+    "seen": 1798671105.9760299,
+    "ast_hash": "b8429a0f24202c43ac4444e047cef0ee",
+    "semantic_hash": "b8429a0f24202c43ac4444e047cef0ee"
+  },
+  "CLAUDE.md": {
+    "mtime": 1797681276.7637298,
+    "seen": 1798671105.976031,
+    "ast_hash": "1615ebdecaa30dd3f2dbf9b2719e6ca7",
+    "semantic_hash": "1615ebdecaa30dd3f2dbf9b2719e6ca7"
+  },
+  "README.md": {
+    "mtime": 1722026734.6242142,
+    "seen": 1798671105.976032,
+    "ast_hash": "05547211bdfe42bdb958c13660567901",
+    "semantic_hash": "05547211bdfe42bdb958c13660567901"
+  },
+  "docs/agents/arcanum-split-issue.md": {
+    "mtime": 1797681276.8717694,
+    "seen": 1798671105.976032,
+    "ast_hash": "47c5eff2b9ba513064d5d78a1e578782",
+    "semantic_hash": "47c5eff2b9ba513064d5d78a1e578782"
+  },
+  "docs/agents/architecture.md": {
+    "mtime": 1797681466.2030773,
+    "seen": 1798671105.976033,
+    "ast_hash": "10d8088693148fd1494c1dd0d445e32e",
+    "semantic_hash": "10d8088693148fd1494c1dd0d445e32e"
+  },
+  "docs/agents/contributing.md": {
+    "mtime": 1798636609.7962456,
+    "seen": 1798671105.9760342,
+    "ast_hash": "e410def25975caa675475b1f3948f513",
+    "semantic_hash": "e410def25975caa675475b1f3948f513"
+  },
+  "docs/agents/flow.md": {
+    "mtime": 1797681276.872481,
+    "seen": 1798671105.9760342,
+    "ast_hash": "98a0ca3ab157b6c0e12e6666a7baeef1",
+    "semantic_hash": "98a0ca3ab157b6c0e12e6666a7baeef1"
+  },
+  "docs/agents/folder-structure.md": {
+    "mtime": 1798634578.6037998,
+    "seen": 1798671105.976035,
+    "ast_hash": "9307cba7e35a014f9e1135cfa068597c",
+    "semantic_hash": "9307cba7e35a014f9e1135cfa068597c"
+  },
+  "docs/agents/functionalities.md": {
+    "mtime": 1798133429.9061298,
+    "seen": 1798671105.976035,
+    "ast_hash": "06e793c4f7290969e9c287c4982710f6",
+    "semantic_hash": "06e793c4f7290969e9c287c4982710f6"
+  },
+  "docs/agents/functionalities/attacks.md": {
+    "mtime": 1797727299.0754688,
+    "seen": 1798671105.976036,
+    "ast_hash": "c96deb47229cafc82932f37ff4b569b8",
+    "semantic_hash": "c96deb47229cafc82932f37ff4b569b8"
+  },
+  "docs/agents/functionalities/attacks/beacon.md": {
+    "mtime": 1797727299.0759852,
+    "seen": 1798671105.976037,
+    "ast_hash": "f1b4b64364fa8a9ff53d663ab265a272",
+    "semantic_hash": "f1b4b64364fa8a9ff53d663ab265a272"
+  },
+  "docs/agents/functionalities/attacks/deauth.md": {
+    "mtime": 1797727299.0778406,
+    "seen": 1798671105.976037,
+    "ast_hash": "77d05dcfee34d3f2e9bec6efbc0fc4e6",
+    "semantic_hash": "77d05dcfee34d3f2e9bec6efbc0fc4e6"
+  },
+  "docs/agents/functionalities/attacks/probe.md": {
+    "mtime": 1797727299.0785422,
+    "seen": 1798671105.976038,
+    "ast_hash": "e6ecf4b9da8aa1bae01080657d41b158",
+    "semantic_hash": "e6ecf4b9da8aa1bae01080657d41b158"
+  },
+  "docs/agents/functionalities/board-support.md": {
+    "mtime": 1798070810.6597347,
+    "seen": 1798671105.976039,
+    "ast_hash": "f0ea9f29faba9407dca0941181e0f8c1",
+    "semantic_hash": "f0ea9f29faba9407dca0941181e0f8c1"
+  },
+  "docs/agents/functionalities/clock.md": {
+    "mtime": 1798657163.0807796,
+    "seen": 1798671105.976039,
+    "ast_hash": "f961afc57df3ddf8ab718cd855238a9a",
+    "semantic_hash": "f961afc57df3ddf8ab718cd855238a9a"
+  },
+  "docs/agents/functionalities/clock/cryptic.md": {
+    "mtime": 1798656508.2801306,
+    "seen": 1798671105.97604,
+    "ast_hash": "1266d0b3d87c848d2dfd956470436f6c",
+    "semantic_hash": "1266d0b3d87c848d2dfd956470436f6c"
+  },
+  "docs/agents/functionalities/clock/predator.md": {
+    "mtime": 1798656508.2799256,
+    "seen": 1798671105.976041,
+    "ast_hash": "23bd6f6f271208e584e0cd543b50891d",
+    "semantic_hash": "23bd6f6f271208e584e0cd543b50891d"
+  },
+  "docs/agents/functionalities/clock/random.md": {
+    "mtime": 1798656508.2806206,
+    "seen": 1798671105.976041,
+    "ast_hash": "d6ed968dfa7160bd2de90e5773c3172c",
+    "semantic_hash": "d6ed968dfa7160bd2de90e5773c3172c"
+  },
+  "docs/agents/functionalities/clock/regular.md": {
+    "mtime": 1798656508.2802892,
+    "seen": 1798671105.976046,
+    "ast_hash": "196052ac22fe22b836354a68d1a16355",
+    "semantic_hash": "196052ac22fe22b836354a68d1a16355"
+  },
+  "docs/agents/functionalities/clock/set-time.md": {
+    "mtime": 1798657163.079812,
+    "seen": 1798671105.976046,
+    "ast_hash": "dcbe6695e46fcafef92b71d3a9a5d446",
+    "semantic_hash": "dcbe6695e46fcafef92b71d3a9a5d446"
+  },
+  "docs/agents/functionalities/command-line.md": {
+    "mtime": 1798654648.8531415,
+    "seen": 1798671105.976047,
+    "ast_hash": "3675f165743f735a964673e496f956cc",
+    "semantic_hash": "3675f165743f735a964673e496f956cc"
+  },
+  "docs/agents/functionalities/development-tools.md": {
+    "mtime": 1798058235.1232274,
+    "seen": 1798671105.9760482,
+    "ast_hash": "254fd0e00ad0cf0aceb449a4ab41f5ac",
+    "semantic_hash": "254fd0e00ad0cf0aceb449a4ab41f5ac"
+  },
+  "docs/agents/functionalities/development-tools/compile-script.md": {
+    "mtime": 1798634578.6040497,
+    "seen": 1798671105.9760482,
+    "ast_hash": "c87578516a7b66ebd05a66e12a8e422e",
+    "semantic_hash": "c87578516a7b66ebd05a66e12a8e422e"
+  },
+  "docs/agents/functionalities/development-tools/vendor-list-updater.md": {
+    "mtime": 1798070817.3908587,
+    "seen": 1798671105.976049,
+    "ast_hash": "9ee49e4a7011df22bc59aa8ddabc9fd9",
+    "semantic_hash": "9ee49e4a7011df22bc59aa8ddabc9fd9"
+  },
+  "docs/agents/functionalities/development-tools/web-converter.md": {
+    "mtime": 1798070817.3928442,
+    "seen": 1798671105.97605,
+    "ast_hash": "9c6a2433f01f70dc29d067f34226003d",
+    "semantic_hash": "9c6a2433f01f70dc29d067f34226003d"
+  },
+  "docs/agents/functionalities/display.md": {
+    "mtime": 1798656508.274278,
+    "seen": 1798671105.97605,
+    "ast_hash": "590bff2475c1696623b211eedc01ba39",
+    "semantic_hash": "590bff2475c1696623b211eedc01ba39"
+  },
+  "docs/agents/functionalities/font-helper.md": {
+    "mtime": 1798636609.7946305,
+    "seen": 1798671105.9760509,
+    "ast_hash": "d35eb753c39de33013278118241efef4",
+    "semantic_hash": "d35eb753c39de33013278118241efef4"
+  },
+  "docs/agents/functionalities/packet-monitor.md": {
+    "mtime": 1797765877.455936,
+    "seen": 1798671105.976052,
+    "ast_hash": "fcf87b41854f5f8665cf9b02f94f33f8",
+    "semantic_hash": "fcf87b41854f5f8665cf9b02f94f33f8"
+  },
+  "docs/agents/functionalities/scanning.md": {
+    "mtime": 1798133429.8985426,
+    "seen": 1798671105.976052,
+    "ast_hash": "2890d9422d7b5c3313b68cbf61baa99d",
+    "semantic_hash": "2890d9422d7b5c3313b68cbf61baa99d"
+  },
+  "docs/agents/functionalities/settings.md": {
+    "mtime": 1798639403.7230356,
+    "seen": 1798671105.976053,
+    "ast_hash": "e7f075afc31bf5e3814a6da90087991d",
+    "semantic_hash": "e7f075afc31bf5e3814a6da90087991d"
+  },
+  "docs/agents/functionalities/ssid-list.md": {
+    "mtime": 1798133429.8982017,
+    "seen": 1798671105.976054,
+    "ast_hash": "15638d8e86c37f5836b6d5afa7ca4b75",
+    "semantic_hash": "15638d8e86c37f5836b6d5afa7ca4b75"
+  },
+  "docs/agents/functionalities/status-led.md": {
+    "mtime": 1798636061.7336802,
+    "seen": 1798671105.976054,
+    "ast_hash": "28232c5b2ad5d307a9c8561a72d8b1bb",
+    "semantic_hash": "28232c5b2ad5d307a9c8561a72d8b1bb"
+  },
+  "docs/agents/functionalities/target-lists.md": {
+    "mtime": 1798163721.972135,
+    "seen": 1798671105.9760551,
+    "ast_hash": "202bbc20724ddf971f08e9da93e8e7b0",
+    "semantic_hash": "202bbc20724ddf971f08e9da93e8e7b0"
+  },
+  "docs/agents/functionalities/target-lists/access-points.md": {
+    "mtime": 1797718573.4902894,
+    "seen": 1798671105.976056,
+    "ast_hash": "6670b3666b04869ea74964b7f0b4e504",
+    "semantic_hash": "6670b3666b04869ea74964b7f0b4e504"
+  },
+  "docs/agents/functionalities/target-lists/names.md": {
+    "mtime": 1798163721.9731767,
+    "seen": 1798671105.976057,
+    "ast_hash": "06bda7d61506f0f6865c992954418fb1",
+    "semantic_hash": "06bda7d61506f0f6865c992954418fb1"
+  },
+  "docs/agents/functionalities/target-lists/stations.md": {
+    "mtime": 1798163721.9758139,
+    "seen": 1798671105.976058,
+    "ast_hash": "3b13eae5f6744965d30016fb8af86e3e",
+    "semantic_hash": "3b13eae5f6744965d30016fb8af86e3e"
+  },
+  "docs/agents/functionalities/web-interface.md": {
+    "mtime": 1798651750.4133258,
+    "seen": 1798671105.976059,
+    "ast_hash": "fa6a4dbf605fcc8cbcdbe01b7c3a3a46",
+    "semantic_hash": "fa6a4dbf605fcc8cbcdbe01b7c3a3a46"
+  },
+  "docs/agents/functionalities/web-interface/attack.md": {
+    "mtime": 1797792418.027585,
+    "seen": 1798671105.976059,
+    "ast_hash": "fd93f7afc105f349bbf5d96a929aa119",
+    "semantic_hash": "fd93f7afc105f349bbf5d96a929aa119"
+  },
+  "docs/agents/functionalities/web-interface/disclaimer.md": {
+    "mtime": 1797792418.0281732,
+    "seen": 1798671105.97606,
+    "ast_hash": "ceb071d236597f7b75129dedcd325ad9",
+    "semantic_hash": "ceb071d236597f7b75129dedcd325ad9"
+  },
+  "docs/agents/functionalities/web-interface/info.md": {
+    "mtime": 1797792418.0288672,
+    "seen": 1798671105.9760609,
+    "ast_hash": "995183f86120a128889f5b02d16b9ec5",
+    "semantic_hash": "995183f86120a128889f5b02d16b9ec5"
+  },
+  "docs/agents/functionalities/web-interface/scan.md": {
+    "mtime": 1797792418.0306158,
+    "seen": 1798671105.9760609,
+    "ast_hash": "038c480e8afac24d441c5a7d646b7435",
+    "semantic_hash": "038c480e8afac24d441c5a7d646b7435"
+  },
+  "docs/agents/functionalities/web-interface/settings.md": {
+    "mtime": 1798133429.8934424,
+    "seen": 1798671105.976062,
+    "ast_hash": "18f7ef8b65f1b84e8561c186aa0eebc0",
+    "semantic_hash": "18f7ef8b65f1b84e8561c186aa0eebc0"
+  },
+  "docs/agents/functionalities/web-interface/ssids.md": {
+    "mtime": 1798133429.896438,
+    "seen": 1798671105.976063,
+    "ast_hash": "9aba43fcc2bf8cddbca8775aae2cd505",
+    "semantic_hash": "9aba43fcc2bf8cddbca8775aae2cd505"
+  },
+  "docs/agents/issue-enhancement.md": {
+    "mtime": 1797681466.3658233,
+    "seen": 1798671105.976063,
+    "ast_hash": "d6065cf5d88c5084209e3d2f9d3e4ca5",
+    "semantic_hash": "d6065cf5d88c5084209e3d2f9d3e4ca5"
+  },
+  "docs/agents/issues/94-fix-59-split-the-component-tests-spec-into-implementation-issues.md": {
+    "mtime": 1798036208.5249865,
+    "seen": 1798671105.976064,
+    "ast_hash": "9b9455c7c2ac786af9db4f1437c2a638",
+    "semantic_hash": "9b9455c7c2ac786af9db4f1437c2a638"
+  },
+  "docs/agents/issues/95-protect-main-so-a-pull-request-needs-the-ci-jobs-to-pass.md": {
+    "mtime": 1798038557.0753138,
+    "seen": 1798671105.976065,
+    "ast_hash": "f0766b974e9dca340fd52fdbd381fbf3",
+    "semantic_hash": "f0766b974e9dca340fd52fdbd381fbf3"
+  },
+  "docs/agents/specs.md": {
+    "mtime": 1798070817.4342604,
+    "seen": 1798671105.976065,
+    "ast_hash": "1c1f0cc7e1a54e7a63afcf76f4eca730",
+    "semantic_hash": "1c1f0cc7e1a54e7a63afcf76f4eca730"
+  },
+  "docs/agents/testing.md": {
+    "mtime": 1798664775.6776807,
+    "seen": 1798671105.976066,
+    "ast_hash": "ebe9b4737eb95539a59c80ff7436314a",
+    "semantic_hash": "ebe9b4737eb95539a59c80ff7436314a"
+  },
+  "esp8266_deauther/src/Adafruit_DotStar-1.1.4/license.txt": {
+    "mtime": 1722032598.3124585,
+    "seen": 1798671105.976067,
+    "ast_hash": "1ebbd3e34237af26da5dc08a4e440464",
+    "semantic_hash": "1ebbd3e34237af26da5dc08a4e440464"
+  },
+  "esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/README.md": {
+    "mtime": 1722032598.2137973,
+    "seen": 1798671105.976067,
+    "ast_hash": "6410d27b6253406ac4e16fe1f4810456",
+    "semantic_hash": "6410d27b6253406ac4e16fe1f4810456"
+  },
+  "serialcommands.md": {
+    "mtime": 1798634578.6089795,
+    "seen": 1798671105.976068,
+    "ast_hash": "506340cb951acff53d84f9339ccc0c71",
+    "semantic_hash": "506340cb951acff53d84f9339ccc0c71"
+  },
+  "settings.md": {
+    "mtime": 1798058235.1456728,
+    "seen": 1798671105.9760692,
+    "ast_hash": "2e76fec3bd9cee9c2b44828d731abfb0",
+    "semantic_hash": "2e76fec3bd9cee9c2b44828d731abfb0"
+  },
+  "tests/firmware/CMakeLists.txt": {
+    "mtime": 1798634578.6092474,
+    "seen": 1798671105.97607,
+    "ast_hash": "ba3475b683db356898e74a48ecc62901",
+    "semantic_hash": "ba3475b683db356898e74a48ecc62901"
+  },
+  "tests/utils/requirements.txt": {
+    "mtime": 1798058235.1471806,
+    "seen": 1798671105.976071,
+    "ast_hash": "496bb1b106e0bfc4a8d5cb161c6c0e66",
+    "semantic_hash": "496bb1b106e0bfc4a8d5cb161c6c0e66"
+  },
+  "utils/font_helper/fonts/crypt/output.txt": {
+    "mtime": 1724196133.0942774,
+    "seen": 1798671105.976071,
+    "ast_hash": "e1b60c9a948d53a14bc34ae9a21b166a",
+    "semantic_hash": "e1b60c9a948d53a14bc34ae9a21b166a"
+  },
+  "utils/font_helper/fonts/crypt_36/output.txt": {
+    "mtime": 1724449712.3559403,
+    "seen": 1798671105.9760718,
+    "ast_hash": "ec3cde48e62af6ebbc247d33251e41b7",
+    "semantic_hash": "ec3cde48e62af6ebbc247d33251e41b7"
+  },
+  "utils/font_helper/fonts/predator/output.txt": {
+    "mtime": 1724453900.6400564,
+    "seen": 1798671105.976073,
+    "ast_hash": "0bf8a44e5de30d868eafc73543a5501d",
+    "semantic_hash": "0bf8a44e5de30d868eafc73543a5501d"
+  },
+  "utils/font_helper/fonts/random/output.txt": {
+    "mtime": 1724888122.1694548,
+    "seen": 1798671105.976074,
+    "ast_hash": "6fce59831d36dbe2b3377759647cb025",
+    "semantic_hash": "6fce59831d36dbe2b3377759647cb025"
+  },
+  "utils/font_helper/fonts/simplified/font.txt": {
+    "mtime": 1724018603.0,
+    "seen": 1798671105.976075,
+    "ast_hash": "ec1019bddd91688e48d5f6c79f31d548",
+    "semantic_hash": "ec1019bddd91688e48d5f6c79f31d548"
+  },
+  "utils/font_helper/fonts/simplified/output.txt": {
+    "mtime": 1724182798.6553442,
+    "seen": 1798671105.9760761,
+    "ast_hash": "b7efae2b388753348bd895447af7cb4c",
+    "semantic_hash": "b7efae2b388753348bd895447af7cb4c"
+  },
+  "utils/font_helper/spec/support/fixtures/font.txt": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.9760761,
+    "ast_hash": "68c23518739aa53863271bdd8c6f48e1",
+    "semantic_hash": "68c23518739aa53863271bdd8c6f48e1"
+  },
+  "utils/font_helper/spec/support/fixtures/font_big.txt": {
+    "mtime": 1724182798.6658013,
+    "seen": 1798671105.976077,
+    "ast_hash": "ec1019bddd91688e48d5f6c79f31d548",
+    "semantic_hash": "ec1019bddd91688e48d5f6c79f31d548"
+  },
+  "utils/font_helper/spec/support/fixtures/font_croped.txt": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976078,
+    "ast_hash": "902a5c07a0212fbb84b365366623eb3a",
+    "semantic_hash": "902a5c07a0212fbb84b365366623eb3a"
+  },
+  "utils/font_helper/spec/support/fixtures/font_lacking_characters.txt": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976079,
+    "ast_hash": "fd3ae68ccb57da4b7faebd59721e7fa4",
+    "semantic_hash": "fd3ae68ccb57da4b7faebd59721e7fa4"
+  },
+  "utils/font_helper/spec/support/fixtures/font_remove.txt": {
+    "mtime": 1724021005.3235056,
+    "seen": 1798671105.97608,
+    "ast_hash": "7a76c4d94ad8701e5abd5f4173ffd963",
+    "semantic_hash": "7a76c4d94ad8701e5abd5f4173ffd963"
+  },
+  "utils/font_helper/spec/support/fixtures/font_simplified.txt": {
+    "mtime": 1724185544.0641136,
+    "seen": 1798671105.976081,
+    "ast_hash": "b7efae2b388753348bd895447af7cb4c",
+    "semantic_hash": "b7efae2b388753348bd895447af7cb4c"
+  },
+  "utils/font_helper/spec/support/fixtures/font_to_be_croped.txt": {
+    "mtime": 1724018590.0,
+    "seen": 1798671105.976081,
+    "ast_hash": "29b023df836b4d8f9de3bbda7e7b89e2",
+    "semantic_hash": "29b023df836b4d8f9de3bbda7e7b89e2"
+  },
+  "utils/font_helper/spec/support/fixtures/font_to_trim.txt": {
+    "mtime": 1724182798.6664336,
+    "seen": 1798671105.9760818,
+    "ast_hash": "645776af186196603ed02793de274b6c",
+    "semantic_hash": "645776af186196603ed02793de274b6c"
+  },
+  "utils/old_web_converter/converter.html": {
+    "mtime": 1722026734.6824267,
+    "seen": 1798671105.976083,
+    "ast_hash": "a7e63691e86e99a7823e848cbdcf1707",
+    "semantic_hash": "a7e63691e86e99a7823e848cbdcf1707"
+  },
+  "utils/old_web_converter/readme.md": {
+    "mtime": 1722026734.6833827,
+    "seen": 1798671105.976083,
+    "ast_hash": "ed2ad03805dc33eb2a2a399d56c9b8c7",
+    "semantic_hash": "ed2ad03805dc33eb2a2a399d56c9b8c7"
+  },
+  "utils/vendor_list_updater/README.md": {
+    "mtime": 1722026734.6839,
+    "seen": 1798671105.976084,
+    "ast_hash": "cb0d923b5bb69a493402aac8fa69d0f7",
+    "semantic_hash": "cb0d923b5bb69a493402aac8fa69d0f7"
+  },
+  "utils/web_converter/readme.md": {
+    "mtime": 1722026734.6863961,
+    "seen": 1798671105.976085,
+    "ast_hash": "ff1dfa140bafc4fcfeab03f6800aa9e5",
+    "semantic_hash": "ff1dfa140bafc4fcfeab03f6800aa9e5"
+  },
+  "web_interface/attack.html": {
+    "mtime": 1722026734.6870933,
+    "seen": 1798671105.976085,
+    "ast_hash": "0e8e479b0ff89f1e2b0578a50d97452b",
+    "semantic_hash": "0e8e479b0ff89f1e2b0578a50d97452b"
+  },
+  "web_interface/index.html": {
+    "mtime": 1722026734.687553,
+    "seen": 1798671105.976086,
+    "ast_hash": "1c4d07110f1d11ba6c0e09eb563433ec",
+    "semantic_hash": "1c4d07110f1d11ba6c0e09eb563433ec"
+  },
+  "web_interface/info.html": {
+    "mtime": 1722026734.6877813,
+    "seen": 1798671105.976087,
+    "ast_hash": "97382302e60899d37e0a5a6f85ba2b54",
+    "semantic_hash": "97382302e60899d37e0a5a6f85ba2b54"
+  },
+  "web_interface/scan.html": {
+    "mtime": 1722026734.6959257,
+    "seen": 1798671105.976087,
+    "ast_hash": "4cd6b99596ee22fa066a27f34b394855",
+    "semantic_hash": "4cd6b99596ee22fa066a27f34b394855"
+  },
+  "web_interface/settings.html": {
+    "mtime": 1722026734.6964028,
+    "seen": 1798671105.976088,
+    "ast_hash": "c613be3e86ac84d8b730fa3d38e5c204",
+    "semantic_hash": "c613be3e86ac84d8b730fa3d38e5c204"
+  },
+  "web_interface/ssids.html": {
+    "mtime": 1722026734.6967974,
+    "seen": 1798671105.976089,
+    "ast_hash": "9348b26ac0efa3da6decc04183413b7f",
+    "semantic_hash": "9348b26ac0efa3da6decc04183413b7f"
+  },
+  "utils/font_helper/fonts/predator/predator.jpeg": {
+    "mtime": 1724453900.6402605,
+    "seen": 1798671105.976089,
+    "ast_hash": "903c9a53b1748703c9ba81ad1605c16b",
+    "semantic_hash": "903c9a53b1748703c9ba81ad1605c16b"
+  }
+}
