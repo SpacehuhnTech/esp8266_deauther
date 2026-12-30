@@ -36,7 +36,7 @@ void CLI::enable() {
 }
 
 void CLI::disable() {
-    enabled = true;
+    enabled = false;
     prntln(CLI_SERIAL_DISABLED);
 }
 

@@ -153,9 +153,11 @@ TEST_F(CliInputTest, StopClearsTheQueue) {
 }
 
 TEST_F(CliInputTest, EnableAndDisableReportTheState) {
+  EXPECT_FALSE(console->isEnabled());
   EXPECT_TRUE(Contains(output([&] { console->enable(); }), "Serial interface enabled"));
-  // disable() keeps the private flag set (#73), which nothing reads.
+  EXPECT_TRUE(console->isEnabled());
   EXPECT_TRUE(Contains(output([&] { console->disable(); }), "Serial interface disabled"));
+  EXPECT_FALSE(console->isEnabled());
 }
 
 TEST_F(CliInputTest, LoadCreatesAndRunsTheDefaultAutostartFile) {

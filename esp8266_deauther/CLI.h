@@ -51,6 +51,7 @@ class CLI {
 
         void enable();
         void disable();
+        bool isEnabled() const { return enabled; }
 
         void update();
         void stop();

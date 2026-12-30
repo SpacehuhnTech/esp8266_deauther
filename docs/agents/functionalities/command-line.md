@@ -84,11 +84,5 @@ Both can be read and changed with `get` and `set`, and `/run?cmd=set serial fals
 - The `/run` endpoint has no authentication. Anyone connected to the device's access point can run any command, including `set`, `reset` and `reboot`. The access point is the only protection.
 - With `serialInterface` off, nothing can be typed or printed over serial, but `/autostart.txt` and `/run` still work.
 - `delay` stops the display from updating and serial lines from being read until it ends.
-- The `CLI::enable()` and `CLI::disable()` methods only print a message; the `enabled` flag is never read.
+- The `CLI::enable()` and `CLI::disable()` methods set the `enabled` flag and print a message, but nothing reads the flag and nothing calls `disable()`.
 - Behavior was checked by reading the code, not tested on a device.
-
-### Known mismatches
-
-Fixing these is tracked in separate issues:
-
-- [#73](https://github.com/darthjee/esp8266_deauther/issues/73): `CLI::disable()` sets `enabled` to `true` instead of `false`. Nothing reads the flag today.
