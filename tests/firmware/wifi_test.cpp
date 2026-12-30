@@ -571,12 +571,12 @@ TEST_F(WifiTest, TheContentTypeFollowsTheExtension) {
 }
 
 TEST_F(WifiTest, ACompressedFileRequestedDirectlyKeepsItsType) {
-  GTEST_SKIP() << "Known bug #79";
-
   writeContent("/web/a.css.gz", "gz");
+  writeContent("/web/a.bin.gz", "gz");
   wifi::startAP();
 
   EXPECT_EQ(request("/a.css.gz").type, "text/css");
+  EXPECT_EQ(request("/a.bin.gz").type, "text/plain");
 }
 
 TEST_F(WifiTest, ADownloadIsAnOctetStream) {

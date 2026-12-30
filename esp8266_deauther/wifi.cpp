@@ -136,7 +136,7 @@ namespace wifi {
     String getContentType(String filename) {
         if (server.hasArg("download")) return String(F("application/octet-stream"));
         else if (filename.endsWith(str(W_DOT_GZIP))) filename = filename.substring(0, filename.length() - 3);
-        else if (filename.endsWith(str(W_DOT_HTM))) return str(W_HTML);
+        if (filename.endsWith(str(W_DOT_HTM))) return str(W_HTML);
         else if (filename.endsWith(str(W_DOT_HTML))) return str(W_HTML);
         else if (filename.endsWith(str(W_DOT_CSS))) return str(W_CSS);
         else if (filename.endsWith(str(W_DOT_JS))) return str(W_JS);
