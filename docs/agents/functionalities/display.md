@@ -72,7 +72,7 @@ For what happens inside SCAN, SHOW, ATTACK and PACKET MONITOR, see [scanning](sc
 | Scan loading | (nothing) | (nothing) | Stop scan, return to menu | Stop scan, return to menu |
 | Packet monitor | Channel up | Channel down | Stop, return to menu | Stop, return to menu |
 | Clock set time | +1 min (hold: +10 min) | -1 min (hold: -10 min) | Return to menu | Return to menu |
-| Clock display screens | (nothing) | (nothing) | Return to menu | (nothing) |
+| Clock display screens | (nothing) | (nothing) | Return to menu | Return to menu |
 | Intro | (nothing) | (nothing) | (nothing) | (nothing) |
 | Button test | (nothing) | (nothing) | Return to menu | Return to menu |
 
@@ -148,7 +148,6 @@ A compile-time define in `DisplayUI.h`, added by this fork in [#20](https://gith
 Fixing these is tracked in separate issues:
 
 - [#68](https://github.com/darthjee/esp8266_deauther/issues/68): `settings.md` says `displayTimeout` 0 disables the timeout. In `DisplayUI::update()` a value of 0 makes the display turn off right away and wake only through `screen on`.
-- [#62](https://github.com/darthjee/esp8266_deauther/issues/62): B does not leave the clock display screens.
 - [#162](https://github.com/darthjee/esp8266_deauther/issues/162): removing the last access point, station or name keeps its detail menu open, and crashes for a station.
 - [#163](https://github.com/darthjee/esp8266_deauther/issues/163): holding A to remove an SSID moves the cursor up.
 - [#164](https://github.com/darthjee/esp8266_deauther/issues/164): `screen off` is undone after a recent button press.

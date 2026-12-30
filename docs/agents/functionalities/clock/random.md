@@ -35,7 +35,7 @@ Another drawing of the same time, a few seconds later, could place the same numb
 
 ### Display
 
-`CLOCK` menu, `RANDOM CLOCK`. Press A to go back to the menu. The same screen is shown by itself once the intro ends and no scan is running.
+`CLOCK` menu, `RANDOM CLOCK`. Press A or B to go back to the menu. The same screen is shown by itself once the intro ends and no scan is running.
 
 ## How it works
 

@@ -35,4 +35,3 @@ Example: from 07:58, UP shows 07:59 and then 08:00; from 23:59, UP shows 00:00, 
 
 - Only whole minutes can be changed. To change the hour, press until the minutes carry.
 - The hold steps of 10 minutes lose the part that overflows the minute count: at minute 55, holding UP gives minute 00 of the next hour instead of minute 05, and at minute 05, holding DOWN gives minute 59 of the previous hour instead of minute 55 ([#61](https://github.com/darthjee/esp8266_deauther/issues/61)).
-- A and B both leave this screen, but the display screens only leave with A ([#62](https://github.com/darthjee/esp8266_deauther/issues/62)).

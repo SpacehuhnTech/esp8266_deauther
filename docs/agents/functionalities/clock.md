@@ -20,9 +20,9 @@ Each option file covers what is specific to that screen. The rest is described h
 
 ### Display
 
-Open the `CLOCK` entry of the main menu. Its entries, in this order, are `PREDATOR CLOCK`, `CRYPTIC CLOCK`, `RANDOM CLOCK`, `CLOCK DISPLAY` (the regular clock) and `SET CLOCK`. Pressing A on an entry opens that screen. Pressing A again leaves the screen and goes back to the menu. B also leaves [set time](clock/set-time.md), but does nothing on the display screens.
+Open the `CLOCK` entry of the main menu. Its entries, in this order, are `PREDATOR CLOCK`, `CRYPTIC CLOCK`, `RANDOM CLOCK`, `CLOCK DISPLAY` (the regular clock) and `SET CLOCK`. Pressing A on an entry opens that screen. Pressing A or B again leaves the screen and goes back to the menu; this includes [set time](clock/set-time.md).
 
-The home screen is reached without touching the menu: after the intro, the display shows the random clock until A is pressed.
+The home screen is reached without touching the menu: after the intro, the display shows the random clock until A or B is pressed.
 
 The clock has no serial command and no web interface, so [serialcommands.md](../../../serialcommands.md) and the web interface have nothing about it.
 
@@ -63,6 +63,5 @@ The fonts are arrays in `esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDis
 - The clock needs a display. It is not available when [`displayInterface`](../../../settings.md#display-interface) is disabled.
 - Known bugs, documented here as they are today and not fixed by this page:
   - [#61](https://github.com/darthjee/esp8266_deauther/issues/61): `DisplayUI::setTime` drops the overflow when the minutes carry, so the 10-minute steps of [set time](clock/set-time.md) can land on the wrong minute.
-  - [#62](https://github.com/darthjee/esp8266_deauther/issues/62): the clock display screens are left only with A; B does nothing.
   - [#63](https://github.com/darthjee/esp8266_deauther/issues/63): at 00:00:00 the random arrangement is re-rolled on every draw, so it flickers for that second.
   - [#64](https://github.com/darthjee/esp8266_deauther/issues/64): on boards without a DS3231 the software clock runs fast for the first seconds after boot.

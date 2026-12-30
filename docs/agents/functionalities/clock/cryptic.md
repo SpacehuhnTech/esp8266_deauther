@@ -85,7 +85,7 @@ Each figure was generated from the font's `.pbm` images in `utils/font_helper/fo
 
 ### Display
 
-`CLOCK` menu, `CRYPTIC CLOCK`. Press A to go back to the menu.
+`CLOCK` menu, `CRYPTIC CLOCK`. Press A or B to go back to the menu.
 
 ## Related files and settings
 

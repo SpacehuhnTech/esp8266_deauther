@@ -275,8 +275,6 @@ TEST_F(DisplayButtonTest, ALeavesTheClockDisplay) {
 }
 
 TEST_F(DisplayButtonTest, BLeavesTheClockDisplay) {
-  GTEST_SKIP() << "Known bug #62";
-
   openClock("CRYPTIC CLOCK");
 
   click(BUTTON_B);

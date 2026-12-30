@@ -19,7 +19,7 @@ The seconds are not shown. Because the text is only recomputed every few seconds
 
 ### Display
 
-`CLOCK` menu, `CLOCK DISPLAY`. Press A to go back to the menu.
+`CLOCK` menu, `CLOCK DISPLAY`. Press A or B to go back to the menu.
 
 ## Related files and settings
 
