@@ -50,8 +50,8 @@ GoogleTest tests cover the firmware, with the radio, the web server, the display
   - an empty `config.h`, which the sketch's `debug.h` includes;
   - for the LED tests, the parts of `Attack` and `Scan` that `led.cpp` uses (`scan_attack.{h,cpp}`, driven by test flags) and fakes of the NeoPixel, DotStar and MY92xx libraries (`support/led/`).
 - The sources are compiled with `-funsigned-char`, as on the ESP8266, and the sketch folder is searched last (`-idirafter`), so its `debug.h` does not hide the package's one.
-- Sanitizers are off by default and enabled with the `FIRMWARE_TESTS_SANITIZE` CMake option. Leave them off until [#67](https://github.com/darthjee/esp8266_deauther/issues/67) is fixed, or out-of-bounds accesses abort the test binary.
-- CI runs the default 64-bit build on Linux. The same commands also run on macOS, where `NamesEditTest.ReplaceOverwritesEveryField` currently fails.
+- AddressSanitizer and UndefinedBehaviorSanitizer are off by default, and CI runs without them. Enable them with the `FIRMWARE_TESTS_SANITIZE` CMake option, in a separate build directory, and run CTest with `ASAN_OPTIONS=detect_leaks=0`, since neither the fixtures nor the firmware's lists free everything. The suite passes with them on. CTest hides the output of passing tests, so use `ctest -V` to see reports that do not fail a test.
+- CI runs the default 64-bit build on Linux. The same commands also run on macOS.
 - `.claude/scripts/check_firmware_tests.sh` builds in `tests/firmware/build/` and runs CTest, with coverage from `gcovr` when it is installed: a text summary, and a Cobertura report in `coverage/firmware/cobertura.xml` that leaves out the third-party libraries in `esp8266_deauther/src/`. A `gcovr` failure fails the script. See [Coverage reporting](#coverage-reporting).
 - `tests/firmware/Dockerfile` and `docker-compose.yml` run that script locally, in the image of the CI job plus `gcovr` ([Running in Docker](#running-in-docker)).
 - `report/unlisted_files.py` completes that report with the [files no test compiles](#files-no-test-compiles). The script first runs its tests (`report/test_unlisted_files.py`, Python `unittest`, standard library only), with or without `gcovr`.
@@ -85,7 +85,7 @@ On top of the stand-ins above, it uses these from `support/`:
 - `ESP8266WebServer.h` (keeps the registered handlers, so a test can call each route, and records the responses), `DNSServer.h`, `ESP8266mDNS.h`, `WiFiClient.h`, and `IPAddress.h`, since the package's one does not compile on the host;
 - `radio_globals.{h,cpp}`: `attack` and `scan`;
 - `fake_cli.cpp`: the fake `CLI`, the only faked firmware class of this executable, which records the commands `exec()` receives;
-- `radio_fixture.h`: the shared fixture. It replaces the target lists instead of calling `removeAll()`, because of [#67](https://github.com/darthjee/esp8266_deauther/issues/67).
+- `radio_fixture.h`: the shared fixture. It replaces the target lists instead of calling `removeAll()`, which also resets their flags.
 
 The tests (`attack_test.cpp`, `scan_test.cpp`, `wifi_test.cpp`) cover:
 
@@ -288,13 +288,6 @@ A test that runs into a known bug is written for the correct behavior and left p
 | [#62](https://github.com/darthjee/esp8266_deauther/issues/62) | Button B does not leave the clock display screens |
 | [#63](https://github.com/darthjee/esp8266_deauther/issues/63) | `Clock`'s random mode does not cache the text at 00:00:00 |
 | [#64](https://github.com/darthjee/esp8266_deauther/issues/64) | Without a real-time clock, the clock runs fast after boot |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | `SimpleList`: `search()` without a match, `add(0, item)`, `insert()` after a read, and `add()` after removing the only item |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | `SimpleList::getLast()` right after sorting items of 24 bytes or more |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | `SimpleList::moveToEnd()` on a single-item list |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | `str()`, `keyword()` and `searchVendor()` access memory out of bounds |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | `Stations::remove(ssid)` skips adjacent matches |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | The web server's `application/json` content type, which `str()` corrupts on the host. Other tests of JSON answers do not check the type |
-| [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | The display menu's access point clone, and the intro's first row, garbled by `str()` |
 | [#68](https://github.com/darthjee/esp8266_deauther/issues/68) | A `displayTimeout` of 0 turns the display off |
 | [#72](https://github.com/darthjee/esp8266_deauther/issues/72) | The `.lang` check for `cn.lang`, `cs.lang`, `nl.lang`, `pl.lang` and `th.lang` |
 | [#142](https://github.com/darthjee/esp8266_deauther/issues/142) | A quote or backslash in the SSID or password makes `/settings.json` invalid |

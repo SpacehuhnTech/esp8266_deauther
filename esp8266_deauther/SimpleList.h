@@ -164,12 +164,15 @@ void SimpleList<T>::add(int index, T obj) {
     newNode->data = obj;
 
     if (index == 0) {
-        listBegin = newNode;
+        newNode->next = listBegin;
+        listBegin     = newNode;
     } else {
         SimpleListNode<T>* nodePrev = getNode(index - 1);
         newNode->next  = nodePrev->next;
         nodePrev->next = newNode;
     }
+
+    isCached = false;
 
     listSize++;
     sorted = false;
@@ -223,6 +226,8 @@ void SimpleList<T>::insert(T obj) {
             if (p) p->next = newNode;
         }
     }
+
+    isCached = false;
 
     listSize++;
 }
@@ -281,6 +286,8 @@ void SimpleList<T>::swap(int x, int y) {
             // a -> h -> c -> ... -> g -> b -> i
             if (nodeG != nodeB) // when more than 1 nodes between b and h exist
                 nodeG->next = nodeB;
+
+            isCached = false;
         }
     }
 }
@@ -294,6 +301,8 @@ void SimpleList<T>::remove(int index) {
 
     if (index == 0) {
         listBegin = nodeToDelete->next;
+
+        if (!listBegin) listEnd = NULL;
     } else {
         nodePrev->next = nodeToDelete->next;
 
@@ -358,7 +367,7 @@ template<typename T>
 void SimpleList<T>::moveToEnd() {
     SimpleListNode<T>* h = listBegin;
 
-    if (!h) return;
+    if (listSize < 2) return;
 
     listBegin     = listBegin->next;
     listEnd->next = h;
@@ -377,36 +386,22 @@ template<typename T>
 int SimpleList<T>::search(T obj) {
     if (compare == NULL) return -1;
 
-    int i = 0;
-
-    SimpleListNode<T>* hNode = getNode(i);
-    bool found               = compare(obj, hNode->data) == 0;
-
-    while (!found && i < listSize) {
-        i++;
-        hNode = getNode(i);
-        found = compare(obj, hNode->data) == 0;
+    for (int i = 0; i < listSize; i++) {
+        if (compare(obj, getNode(i)->data) == 0) return i;
     }
 
-    return found ? i : -1;
+    return -1;
 }
 
 template<typename T>
 int SimpleList<T>::searchNext(T obj) {
     if (compare == NULL) return -1;
 
-    int i = lastIndexGot;
-
-    SimpleListNode<T>* hNode = lastNodeGot;
-    bool found               = compare(obj, hNode->data) == 0;
-
-    while (!found && i < listSize) {
-        i++;
-        hNode = getNode(i);
-        found = compare(obj, hNode->data) == 0;
+    for (int i = isCached ? lastIndexGot : 0; i < listSize; i++) {
+        if (compare(obj, getNode(i)->data) == 0) return i;
     }
 
-    return found ? i : -1;
+    return -1;
 }
 
 template<typename T>

@@ -168,7 +168,7 @@ String replaceUtf8(String str, String r) {
 
 // for reading Strings from the PROGMEM
 String str(const char* ptr) {
-    char keyword[strlen_P(ptr)];
+    char keyword[strlen_P(ptr) + 1];
 
     strcpy_P(keyword, ptr);
     return String(keyword);
@@ -176,7 +176,7 @@ String str(const char* ptr) {
 
 // for converting keywords
 String keyword(const char* keywordPtr) {
-    char keyword[strlen_P(keywordPtr)];
+    char keyword[strlen_P(keywordPtr) + 1];
 
     strcpy_P(keyword, keywordPtr);
 
@@ -405,9 +405,9 @@ int binSearchVendors(uint8_t* searchBytes, int lowerEnd, int upperEnd) {
 String searchVendor(uint8_t* mac) {
     String vendorName = String();
     int    pos        = binSearchVendors(mac, 0, sizeof(data_macs) / 5 - 1);
-    int    realPos    = pgm_read_byte_near(data_macs + pos * 5 + 3) | pgm_read_byte_near(data_macs + pos * 5 + 4) << 8;
 
     if (pos >= 0) {
+        int  realPos = pgm_read_byte_near(data_macs + pos * 5 + 3) | pgm_read_byte_near(data_macs + pos * 5 + 4) << 8;
         char tmp;
 
         for (int i = 0; i < 8; i++) {

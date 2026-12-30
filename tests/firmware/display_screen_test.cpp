@@ -174,10 +174,6 @@ TEST_F(DisplayScreenTest, IntroShowsTheFirmware) {
 }
 
 TEST_F(DisplayScreenTest, IntroStartsWithTheFirmwareName) {
-  // The name is 16 characters long, and str() writes past its buffer: on the
-  // host the row is garbled.
-  GTEST_SKIP() << "Known bug #67";
-
   ui->setMode(DISPLAY_MODE::INTRO);
 
   EXPECT_EQ(centered("ESP8266 Deauther"), frame().at(0));

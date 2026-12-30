@@ -89,8 +89,8 @@ class RadioTest : public ::testing::Test {
 
       settings::reset();
       if (scan.isScanning()) scan.stop();
-      // New lists rather than removeAll(): adding to a list whose only item was
-      // removed writes to freed memory (#67). The old items are leaked.
+      // New lists rather than removeAll(): this also resets their flags, such
+      // as `changed`. The old items are leaked.
       accesspoints = Accesspoints();
       stations     = Stations();
       names        = Names();

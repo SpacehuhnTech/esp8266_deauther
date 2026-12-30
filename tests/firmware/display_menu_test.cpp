@@ -245,10 +245,6 @@ TEST_F(DisplayMenuTest, AccessPointDetailsAreNotClickable) {
 }
 
 TEST_F(DisplayMenuTest, CloningAnAccessPointSavesItsSsidAndGoesToTheShowMenu) {
-  // Crashes now and then: refilling the cleared menu writes to freed memory,
-  // and here that corrupts the cloned SSID list.
-  GTEST_SKIP() << "Known bug #67";
-
   addTargets();
   openList("APs ");
   holdOn(" alpha");

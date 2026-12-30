@@ -75,6 +75,10 @@ TEST(FunctionsUtf8Test, Utf8LenCountsCharactersRatherThanBytes) {
 
 // ===== eqls, keyword, escape ===== //
 
+TEST(FunctionsKeywordTest, StrReturnsTheDecodedProgmemString) {
+  EXPECT_EQ(str(SETUP_OK), "OK");
+}
+
 TEST(FunctionsKeywordTest, KeywordTruncatesAtTheFirstSlashOrComma) {
   EXPECT_EQ(keyword(CLI_ENABLE), "enable");  // "enable/d"
   EXPECT_EQ(keyword(CLI_WPA2), "wpa");       // "wpa/2,-wpa/2"
@@ -247,13 +251,7 @@ TEST(FunctionsVendorTest, SearchVendorReturnsAnEmptyStringForAnUnknownPrefix) {
   uint8_t mac[6];
 
   // 12:34:56 is absent from oui.h's data_macs at the time of writing this
-  // test. searchVendor() computes realPos from pos unconditionally, before
-  // checking pos >= 0, so this call also does an out-of-bounds read of
-  // data_macs one element before index 0 (see #67). The result is
-  // discarded (the `if (pos >= 0)` guard skips the loop that would use it),
-  // so this is safe to run normally only because sanitizers are off by
-  // default (see tests/firmware/CMakeLists.txt's FIRMWARE_TESTS_SANITIZE
-  // option).
+  // test.
   setMac(mac, 0x12, 0x34, 0x56, 0x00, 0x00, 0x00);
   EXPECT_EQ(searchVendor(mac), "");
 }
@@ -524,38 +522,4 @@ TEST(FunctionsFileTest, ProgmemToSpiffsCopiesDataIntoAFile) {
 TEST(FunctionsWifiTest, SetWifiChannelAndSetOutputPowerAreCallable) {
   setWifiChannel(6, false);
   setOutputPower(10.0f);
-}
-
-// ===== #67 pending rows ===== //
-//
-// str() and keyword() both size their local buffer as strlen_P(ptr) instead
-// of strlen_P(ptr) + 1, so strcpy_P() writes its terminating NUL one byte
-// past the end of that buffer. searchVendor() reads data_macs one element
-// before index 0 for an unknown MAC (see the comment on the non-skipped
-// "unknown prefix" case above). None of the three changes the value these
-// functions return, so each test below is written for that correct,
-// already-observed value; they are only skipped because enabling
-// AddressSanitizer (see tests/firmware/CMakeLists.txt's
-// FIRMWARE_TESTS_SANITIZE option) would abort the whole test binary on the
-// out-of-bounds access before the assertion ever runs.
-
-TEST(FunctionsPendingTest, StrReturnsTheDecodedProgmemString) {
-  GTEST_SKIP() << "Known bug #67";
-
-  EXPECT_EQ(str(SETUP_OK), "OK");
-}
-
-TEST(FunctionsPendingTest, KeywordTruncatesAtTheFirstSlashOrComma) {
-  GTEST_SKIP() << "Known bug #67";
-
-  EXPECT_EQ(keyword(CLI_ENABLE), "enable");
-}
-
-TEST(FunctionsPendingTest, SearchVendorForAnUnknownMacStillReturnsAnEmptyString) {
-  GTEST_SKIP() << "Known bug #67";
-
-  uint8_t mac[6];
-
-  setMac(mac, 0x12, 0x34, 0x56, 0x00, 0x00, 0x00);
-  EXPECT_EQ(searchVendor(mac), "");
 }

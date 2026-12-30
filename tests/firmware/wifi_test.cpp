@@ -370,11 +370,7 @@ TEST_F(WifiTest, AttackJsonIsTheAttackStatus) {
   EXPECT_EQ(response.body, attack.getStatusJSON().c_str());
 }
 
-// str() writes past its buffer, and on the host that leaves a 16-character
-// string such as "application/json" without its final zero.
 TEST_F(WifiTest, AJsonAnswerHasTheJsonContentType) {
-  GTEST_SKIP() << "Known bug #67";
-
   writeContent("/data.json", "{}");
   wifi::startAP();
 

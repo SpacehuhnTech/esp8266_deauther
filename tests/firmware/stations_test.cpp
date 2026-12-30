@@ -300,9 +300,6 @@ TEST(StationsRemoveBySsidTest, RemoveDropsTheStationLinkedToTheSsid) {
   stations.add(macA, 0); // linked to GuestWiFi
   stations.add(macB, 1); // linked to OtherWiFi
 
-  // Only one station is linked to GuestWiFi, so this stays clear of the
-  // #67 skip bug, which only shows up with adjacent matches (see the
-  // pending case below).
   stations.remove(String("GuestWiFi"));
 
   ASSERT_EQ(stations.count(), 1);
@@ -341,15 +338,10 @@ TEST(StationsRemoveOldestTest, RemoveOldestRemovesTheStationWithTheSmallestTime)
   EXPECT_EQ(stations.getMacStr(1), macBytesToStr(3));
 }
 
-// ===== #67 pending row ===== //
+// ===== remove adjacent stations by ssid ===== //
 
-// Stations::remove(ssid) increments its loop index after a match removes an
-// element, so the entry that shifts into the removed slot is skipped.
-// Written for the correct behavior: every station linked to the ssid
-// should be removed, even when they are adjacent.
-TEST(StationsPendingTest, RemoveBySsidDoesNotSkipAdjacentMatches) {
-  GTEST_SKIP() << "Known bug #67";
-
+// Every station linked to the ssid is removed, even when they are adjacent.
+TEST(StationsRemoveBySsidTest, RemoveBySsidDoesNotSkipAdjacentMatches) {
   resetAccesspoints();
 
   WiFi.networks.clear();

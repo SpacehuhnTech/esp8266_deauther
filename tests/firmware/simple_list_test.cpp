@@ -65,7 +65,6 @@ TYPED_TEST(SimpleListTest, AddAtAnIndexInsertsWithoutDisturbingOtherItems) {
   this->list.add(makeItem<TypeParam>(2));
   this->list.add(makeItem<TypeParam>(3));
 
-  // index 0 is a known bug (#67), so an index in the middle is used here.
   this->list.add(1, makeItem<TypeParam>(99));
 
   ASSERT_EQ(this->list.size(), 4);
@@ -251,8 +250,6 @@ TYPED_TEST(SimpleListTest, SortOfAnAlreadySortedListKeepsItSorted) {
 }
 
 // insert in a sorted list: before, between and after the items.
-// Each case builds the list without any intervening read, since reading
-// before an insert is a known bug (#67, tested below).
 
 TYPED_TEST(SimpleListTest, InsertBeforeAllItems) {
   this->list.setCompare(&compareItems<TypeParam>);
@@ -315,9 +312,6 @@ TYPED_TEST(SimpleListTest, SearchBinSearchHasAndCountFindAMatch) {
   EXPECT_EQ(this->list.count(needle), 1);
 }
 
-// has() falls back to search() on an unsorted list, which runs into the
-// known bug (#67) tested below. So a missing value is only tested here on
-// a sorted list.
 TYPED_TEST(SimpleListTest, HasReturnsFalseForAMissingValueOnASortedList) {
   this->list.setCompare(&compareItems<TypeParam>);
   this->list.insert(makeItem<TypeParam>(10));
@@ -390,11 +384,58 @@ TYPED_TEST(SimpleListTest, MoveToEndMovesTheFirstItemToTheEnd) {
   EXPECT_EQ(this->list.get(2).value, 1);
 }
 
-// Pending: known bugs (#67), written for the correct behavior.
+TYPED_TEST(SimpleListTest, HasReturnsFalseForAMissingValueOnAnUnsortedList) {
+  this->list.setCompare(&compareItems<TypeParam>);
+  this->list.add(makeItem<TypeParam>(20));
+  this->list.add(makeItem<TypeParam>(10));
+
+  EXPECT_FALSE(this->list.has(makeItem<TypeParam>(99)));
+}
+
+// searchNext
+
+TYPED_TEST(SimpleListTest, SearchNextWithoutAMatchReturnsMinusOne) {
+  this->list.setCompare(&compareItems<TypeParam>);
+
+  EXPECT_EQ(this->list.searchNext(makeItem<TypeParam>(99)), -1);
+
+  this->list.add(makeItem<TypeParam>(10));
+  this->list.add(makeItem<TypeParam>(20));
+
+  EXPECT_EQ(this->list.searchNext(makeItem<TypeParam>(99)), -1);
+
+  // The last read item is now cached.
+  EXPECT_EQ(this->list.get(1).value, 20);
+  EXPECT_EQ(this->list.searchNext(makeItem<TypeParam>(99)), -1);
+}
+
+TYPED_TEST(SimpleListTest, SearchNextStartsFromTheBeginningAfterARemove) {
+  this->list.setCompare(&compareItems<TypeParam>);
+  this->list.add(makeItem<TypeParam>(10));
+  this->list.add(makeItem<TypeParam>(20));
+  this->list.add(makeItem<TypeParam>(30));
+
+  EXPECT_EQ(this->list.get(2).value, 30);
+  this->list.remove(2);
+
+  EXPECT_EQ(this->list.searchNext(makeItem<TypeParam>(10)), 0);
+}
+
+// cache and bounds
+
+TYPED_TEST(SimpleListTest, AddAtIndexZeroRightAfterAReadLeavesLaterReadsRight) {
+  this->list.add(makeItem<TypeParam>(1));
+  this->list.add(makeItem<TypeParam>(2));
+
+  EXPECT_EQ(this->list.get(1).value, 2);
+  this->list.add(0, makeItem<TypeParam>(99));
+
+  EXPECT_EQ(this->list.get(1).value, 1);
+  EXPECT_EQ(this->list.get(2).value, 2);
+}
+
 
 TYPED_TEST(SimpleListTest, SearchWithoutAMatchReturnsMinusOne) {
-  GTEST_SKIP() << "Known bug #67";
-
   EXPECT_EQ(this->list.search(makeItem<TypeParam>(1)), -1);
 
   this->list.setCompare(&compareItems<TypeParam>);
@@ -405,8 +446,6 @@ TYPED_TEST(SimpleListTest, SearchWithoutAMatchReturnsMinusOne) {
 }
 
 TYPED_TEST(SimpleListTest, AddAtIndexZeroKeepsTheRestOfTheList) {
-  GTEST_SKIP() << "Known bug #67";
-
   this->list.add(makeItem<TypeParam>(1));
   this->list.add(makeItem<TypeParam>(2));
   this->list.add(makeItem<TypeParam>(3));
@@ -421,8 +460,6 @@ TYPED_TEST(SimpleListTest, AddAtIndexZeroKeepsTheRestOfTheList) {
 }
 
 TYPED_TEST(SimpleListTest, InsertBeforeAnItemThatWasJustReadLeavesLaterReadsRight) {
-  GTEST_SKIP() << "Known bug #67";
-
   this->list.setCompare(&compareItems<TypeParam>);
   this->list.insert(makeItem<TypeParam>(10));
   this->list.insert(makeItem<TypeParam>(20));
@@ -444,8 +481,6 @@ TYPED_TEST(SimpleListTest, InsertBeforeAnItemThatWasJustReadLeavesLaterReadsRigh
 }
 
 TYPED_TEST(SimpleListTest, AddAfterRemovingTheOnlyItem) {
-  GTEST_SKIP() << "Known bug #67";
-
   this->list.add(makeItem<TypeParam>(1));
   this->list.removeFirst();
 
@@ -456,8 +491,6 @@ TYPED_TEST(SimpleListTest, AddAfterRemovingTheOnlyItem) {
 }
 
 TEST(SimpleListLargeItemTest, GetLastRightAfterSortingLargeItemsReturnsTheLastItem) {
-  GTEST_SKIP() << "Known bug #67";
-
   SimpleList<LargeItem> list;
 
   list.add(makeItem<LargeItem>(30));
@@ -471,8 +504,6 @@ TEST(SimpleListLargeItemTest, GetLastRightAfterSortingLargeItemsReturnsTheLastIt
 }
 
 TYPED_TEST(SimpleListTest, MoveToEndOnASingleItemListKeepsTheItemAndClearWorksAfterIt) {
-  GTEST_SKIP() << "Known bug #67";
-
   this->list.add(makeItem<TypeParam>(1));
 
   this->list.moveToEnd();
