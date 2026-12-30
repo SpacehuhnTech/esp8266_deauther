@@ -146,6 +146,9 @@ namespace settings {
         data.version.minor    = DEAUTHER_VERSION_MINOR;
         data.version.revision = DEAUTHER_VERSION_REVISION;
 
+        data.autosave.enabled = AUTOSAVE_ENABLED;
+        data.autosave.time    = AUTOSAVE_TIME;
+
         data.attack.attack_all_ch         = ATTACK_ALL_CH;
         data.attack.random_tx             = RANDOM_TX;
         data.attack.timeout               = ATTACK_TIMEOUT;

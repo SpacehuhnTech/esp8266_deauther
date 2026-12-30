@@ -299,7 +299,6 @@ A test that runs into a known bug is written for the correct behavior and left p
 | [#69](https://github.com/darthjee/esp8266_deauther/issues/69) | No button leaves the button test screen |
 | [#72](https://github.com/darthjee/esp8266_deauther/issues/72) | The `.lang` check for `cn.lang`, `cs.lang`, `nl.lang`, `pl.lang` and `th.lang` |
 | [#79](https://github.com/darthjee/esp8266_deauther/issues/79) | A `.gz` path requested directly gets the wrong content type |
-| [#82](https://github.com/darthjee/esp8266_deauther/issues/82) | `settings::reset()` does not apply the autosave defaults |
 | [#142](https://github.com/darthjee/esp8266_deauther/issues/142) | A quote or backslash in the SSID or password makes `/settings.json` invalid |
 | [#143](https://github.com/darthjee/esp8266_deauther/issues/143) | `settings::print()` alters an SSID or password with commas, braces or quotes |
 | [#144](https://github.com/darthjee/esp8266_deauther/issues/144) | A disabled digital LED (`LED_ANODE` false) is not turned off after boot |

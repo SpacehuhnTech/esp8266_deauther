@@ -16,7 +16,7 @@ class CliSettingsTest : public CliTest {
 
 TEST_F(CliSettingsTest, GetsEverySetting) {
   const std::vector<std::pair<const char*, const char*>> defaults = {
-    { "autosave", "true" },        { "autosavetime", "60" },     { "beaconchannel", "0" },
+    { "autosave", "true" },        { "autosavetime", "30000" },    { "beaconchannel", "0" },
     { "randomTX", "false" },       { "attacktimeout", "600" },   { "deauthspertarget", "25" },
     { "deauthReason", "1" },       { "beaconInterval", "true" }, { "probesPerSSID", "1" },
     { "channel", "1" },            { "chtime", "200" },          { "minDeauths", "3" },
@@ -25,10 +25,6 @@ TEST_F(CliSettingsTest, GetsEverySetting) {
     { "serial", "true" },          { "serialEcho", "true" },     { "led", "false" },
     { "display", "false" },        { "displayTimeout", "600" }
   };
-
-  // The autosave defaults are not applied by reset() (#82).
-  run("set autosave true");
-  run("set autosavetime 60");
 
   for (const auto& setting : defaults) {
     EXPECT_EQ(get(setting.first), std::string(setting.second) + "\r\n") << setting.first;

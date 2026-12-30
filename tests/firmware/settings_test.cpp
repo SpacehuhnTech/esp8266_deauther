@@ -216,8 +216,6 @@ TEST_F(SettingsTest, ResetAppliesTheDefaults) {
 }
 
 TEST_F(SettingsTest, ResetAppliesTheAutosaveDefaults) {
-  GTEST_SKIP() << "Known bug #82";
-
   settings::setAutosaveSettings({ false, 0 });
 
   settings::reset();
