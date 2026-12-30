@@ -260,7 +260,7 @@ void Names::setName(int num, String name) {
 void Names::setMac(int num, String macStr) {
     if (!check(num)) return;
 
-    uint8_t mac[6];
+    uint8_t mac[6] = { 0 };
 
     strToMac(macStr, mac);
     internal_add(mac, getName(num), getBssid(num), getCh(num), getSelected(num));
@@ -283,7 +283,7 @@ void Names::setCh(int num, uint8_t ch) {
 void Names::setBSSID(int num, String bssidStr) {
     if (!check(num)) return;
 
-    uint8_t mac[6];
+    uint8_t mac[6] = { 0 };
 
     strToMac(bssidStr, mac);
     internal_add(getMac(num), getName(num), mac, getCh(num), getSelected(num));
@@ -493,7 +493,7 @@ bool Names::internal_add(String macStr, String name, String bssidStr, uint8_t ch
     if (!strToMac(macStr, mac)) return false;
 
     if (bssidStr.length() == 17) {
-        uint8_t bssid[6];
+        uint8_t bssid[6] = { 0 };
         strToMac(bssidStr, bssid);
         internal_add(mac, name, bssid, ch, selected);
     } else {

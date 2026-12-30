@@ -438,6 +438,13 @@ String macToStr(const uint8_t* mac) {
     return bytesToStr(mac, 6);
 }
 
+bool isHex(const String& str) {
+    for (unsigned int i = 0; i < str.length(); i++) {
+        if (!isxdigit(str[i])) return false;
+    }
+    return true;
+}
+
 bool strToMac(String macStr, uint8_t* mac) {
     macStr.replace(String(DOUBLEPOINT), String());  // ":" -> ""
     macStr.replace("0x", String());                 // "0x" -> ""
@@ -445,7 +452,7 @@ bool strToMac(String macStr, uint8_t* mac) {
     macStr.replace(String(DOUBLEQUOTES), String()); // "\"" -> ""
     macStr.toUpperCase();
 
-    if (macStr.length() != 12) {
+    if ((macStr.length() != 12) || !isHex(macStr)) {
         prntln(F_ERROR_MAC);
         return false;
     }
@@ -466,25 +473,39 @@ String ipToStr(const uint8_t* ip) {
     return str;
 }
 
+// A part of an IP address: 1 to 3 digits, from 0 to 255
+bool strToOctet(const String& str, uint8_t& octet) {
+    if ((str.length() == 0) || (str.length() > 3)) return false;
+
+    for (unsigned int i = 0; i < str.length(); i++) {
+        if (!isdigit(str[i])) return false;
+    }
+
+    int value = str.toInt();
+
+    if (value > 255) return false;
+
+    octet = (uint8_t)value;
+    return true;
+}
+
 bool strToIP(String ipStr, uint8_t* ip) {
-    String parts[4]  = { "0", "0", "0", "0" };
-    int    ipAddr[4] = { -1, -1, -1, -1 };
+    uint8_t ipAddr[4];
+    int     start = 0;
 
-    int j = 0;
+    for (int i = 0; i < 4; i++) {
+        int dot = ipStr.indexOf('.', start);
+        int end = dot < 0 ? ipStr.length() : dot;
 
-    for (int i = 0; i<ipStr.length(); i++) {
-        if (ipStr[i] == '.') j++;
-        else parts[j] += ipStr[i];
+        // only the last part has no dot after it
+        if ((dot < 0) != (i == 3)) return false;
+
+        if (!strToOctet(ipStr.substring(start, end), ipAddr[i])) return false;
+
+        start = end + 1;
     }
 
-    for (int i = 0; i<4; i++) {
-        ipAddr[i] = parts[i].toInt();
-        if ((ipAddr[i] < 0) || (ipAddr[i] > 255)) return false;
-    }
-
-    for (int i = 0; i<4; i++) {
-        ip[i] = (uint8_t)ipAddr[i];
-    }
+    for (int i = 0; i < 4; i++) ip[i] = ipAddr[i];
 
     return true;
 }

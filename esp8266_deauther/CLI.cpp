@@ -792,8 +792,12 @@ void CLI::runCommand(String input) {
 
         // WiFi
         else if (eqls(str, S_JSON_CHANNEL)) newSettings.wifi.channel = unsignedVal;
-        else if (eqls(str, S_JSON_MACST)) strToMac(strVal, newSettings.wifi.mac_st);
-        else if (eqls(str, S_JSON_MACAP)) strToMac(strVal, newSettings.wifi.mac_ap);
+        else if (eqls(str, S_JSON_MACST)) {
+            if (!strToMac(strVal, newSettings.wifi.mac_st)) return;
+        }
+        else if (eqls(str, S_JSON_MACAP)) {
+            if (!strToMac(strVal, newSettings.wifi.mac_ap)) return;
+        }
 
         // Sniffer
         else if (eqls(str, S_JSON_CHTIME)) newSettings.sniffer.channel_time = unsignedVal;
@@ -803,7 +807,12 @@ void CLI::runCommand(String input) {
         else if (eqls(str, S_JSON_SSID)) strncpy(newSettings.ap.ssid, strVal.c_str(), 32);
         else if (eqls(str, S_JSON_PASSWORD)) strncpy(newSettings.ap.password, strVal.c_str(), 64);
         else if (eqls(str, S_JSON_HIDDEN)) newSettings.ap.hidden = boolVal;
-        else if (eqls(str, S_JSON_IP)) strToIP(strVal, newSettings.ap.ip);
+        else if (eqls(str, S_JSON_IP)) {
+            if (!strToIP(strVal, newSettings.ap.ip)) {
+                parameterError(strVal);
+                return;
+            }
+        }
 
         // Web
         else if (eqls(str, S_JSON_WEBINTERFACE)) newSettings.web.enabled = boolVal;
@@ -1056,8 +1065,8 @@ void CLI::runCommand(String input) {
     // ===== SEND ===== //
     // send deauth <apMac> <stMac> <rason> <channel>
     else if (eqlsCMD(0, CLI_SEND) && (list->size() == 6) && eqlsCMD(1, CLI_DEAUTH)) {
-        uint8_t apMac[6];
-        uint8_t stMac[6];
+        uint8_t apMac[6] = { 0 };
+        uint8_t stMac[6] = { 0 };
         strToMac(list->get(2), apMac);
         strToMac(list->get(3), stMac);
         uint8_t reason  = list->get(4).toInt();
@@ -1071,7 +1080,7 @@ void CLI::runCommand(String input) {
 
     // send beacon <mac> <ssid> <ch> [wpa2]
     else if (eqlsCMD(0, CLI_SEND) && (list->size() >= 5) && eqlsCMD(1, CLI_BEACON)) {
-        uint8_t mac[6];
+        uint8_t mac[6] = { 0 };
         strToMac(list->get(2), mac);
         uint8_t channel = list->get(4).toInt();
         String  ssid    = list->get(3);
@@ -1085,7 +1094,7 @@ void CLI::runCommand(String input) {
 
     // send probe <mac> <ssid> <ch>
     else if (eqlsCMD(0, CLI_SEND) && (list->size() == 5) && eqlsCMD(1, CLI_PROBE)) {
-        uint8_t mac[6];
+        uint8_t mac[6] = { 0 };
         strToMac(list->get(2), mac);
         uint8_t channel = list->get(4).toInt();
         String  ssid    = list->get(3);

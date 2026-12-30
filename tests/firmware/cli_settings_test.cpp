@@ -140,10 +140,26 @@ TEST_F(CliSettingsTest, SetNeedsOneValue) {
 }
 
 TEST_F(CliSettingsTest, DoesNotReportAnInvalidAddressAsSet) {
-  GTEST_SKIP() << "Known bug #160";
+  const std::string macSt = get("macSt");
+  const std::string macAP = get("macAP");
 
-  EXPECT_EQ(countOf(run("set macSt bogus"), "Set "), 0u);
-  EXPECT_EQ(countOf(run("set ip 999.1.1.1"), "Set "), 0u);
+  for (const char* line : { "set macSt bogus", "set macAP zz:zz:zz:zz:zz:zz" }) {
+    const std::string printed = run(line);
+
+    EXPECT_TRUE(Contains(printed, "ERROR: MAC address invalid")) << line;
+    EXPECT_EQ(countOf(printed, "Set "), 0u) << line;
+  }
+
+  for (const char* value : { "999.1.1.1", "bogus", "1.2.3", "1.2.3.4.5" }) {
+    const std::string printed = run(String("set ip ") + value);
+
+    EXPECT_TRUE(Contains(printed, std::string("Invalid parameter \"") + value + "\"")) << value;
+    EXPECT_EQ(countOf(printed, "Set "), 0u) << value;
+  }
+
+  EXPECT_EQ(get("macSt"), macSt);
+  EXPECT_EQ(get("macAP"), macAP);
+  EXPECT_EQ(get("ip"), "192.168.4.1\r\n");
 }
 
 TEST_F(CliSettingsTest, ResetsTheSettings) {

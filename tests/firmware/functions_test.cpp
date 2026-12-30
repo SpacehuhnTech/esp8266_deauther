@@ -141,6 +141,16 @@ TEST(FunctionsMacTest, StrToMacRejectsTheWrongLength) {
   EXPECT_FALSE(strToMac("AA:BB:CC", mac));
 }
 
+TEST(FunctionsMacTest, StrToMacRejectsNonHexDigitsWithoutWriting) {
+  uint8_t mac[6];
+
+  for (const char* str : { "zz:zz:zz:zz:zz:zz", "AA:BB:CC:DD:EE:FG", "not-a-number" }) {
+    setMac(mac, 1, 2, 3, 4, 5, 6);
+    EXPECT_FALSE(strToMac(str, mac)) << str;
+    EXPECT_EQ(macToStr(mac), "01:02:03:04:05:06") << str;
+  }
+}
+
 TEST(FunctionsMacTest, MacToStrFormatsLowercaseWithColonsAndLeadingZeros) {
   uint8_t mac[6];
 
@@ -170,6 +180,25 @@ TEST(FunctionsMacTest, StrToIpRejectsTheWrongSegmentCount) {
   // No dots at all: every digit lands in the first segment, which is then
   // far out of the 0-255 range.
   EXPECT_FALSE(strToIP("192168111", ip));
+}
+
+TEST(FunctionsMacTest, StrToIpParsesTheLimitsOfAnOctet) {
+  uint8_t ip[4];
+
+  ASSERT_TRUE(strToIP("0.255.001.10", ip));
+  EXPECT_EQ(ipToStr(ip), "0.255.1.10");
+}
+
+TEST(FunctionsMacTest, StrToIpRejectsAnInvalidAddressWithoutWriting) {
+  uint8_t ip[4] = { 1, 2, 3, 4 };
+
+  for (const char* str : {
+         "", "bogus", "1.2.3", "1.2.3.4.5", "1.2.3.", ".1.2.3", "1..2.3", "1.2.3.4.", "1.2.3.256",
+         "1.2.3.-1", "1.2.3.+1", "1.2.3.4a", "1.2.3. 4", "1.2.3.0004"
+       }) {
+    EXPECT_FALSE(strToIP(str, ip)) << str;
+    EXPECT_EQ(ipToStr(ip), "1.2.3.4") << str;
+  }
 }
 
 TEST(FunctionsMacTest, StrToColorParsesAValidHexColorAfterStrippingPunctuation) {
