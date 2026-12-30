@@ -16,6 +16,10 @@ A personal fork of [SpacehuhnTech's ESP8266 Deauther](https://github.com/Spacehu
 - Do not edit generated files by hand. `esp8266_deauther/webfiles.h` and `esp8266_deauther/data/web/` come from `web_interface/`: change the source, then run `utils/web_converter/webConverter.py`.
 - Board-specific values (pins, display, LEDs) belong in `esp8266_deauther/A_config.h`, behind the board's `#define`.
 
+## Codebase Graph
+
+For codebase, architecture, file-relationship, or data-flow questions, consult [`graphify-out/GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md) and [`graphify-out/graph.json`](graphify-out/graph.json) before falling back to raw file searches. Use `/graphify` to rebuild or update the graph when it is absent or stale.
+
 ## Documentation
 
 All project documentation lives under [`docs/agents/`](docs/agents/):
