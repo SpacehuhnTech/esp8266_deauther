@@ -455,6 +455,17 @@ bool strToMac(String macStr, uint8_t* mac) {
     return true;
 }
 
+String ipToStr(const uint8_t* ip) {
+    String str = String(ip[0]);
+
+    for (uint8_t i = 1; i < 4; i++) {
+        str += POINT;
+        str += String(ip[i]);
+    }
+
+    return str;
+}
+
 bool strToIP(String ipStr, uint8_t* ip) {
     String parts[4]  = { "0", "0", "0", "0" };
     int    ipAddr[4] = { -1, -1, -1, -1 };

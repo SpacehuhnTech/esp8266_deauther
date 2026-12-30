@@ -740,7 +740,7 @@ void CLI::runCommand(String input) {
         else if (eqls(str, S_JSON_SSID)) prntln(settings::getAccessPointSettings().ssid);
         else if (eqls(str, S_JSON_PASSWORD)) prntln(settings::getAccessPointSettings().password);
         else if (eqls(str, S_JSON_HIDDEN)) prntln(settings::getAccessPointSettings().hidden);
-        else if (eqls(str, S_JSON_IP)) prntln(settings::getAccessPointSettings().ip);
+        else if (eqls(str, S_JSON_IP)) prntln(ipToStr(settings::getAccessPointSettings().ip));
 
         // Web
         else if (eqls(str, S_JSON_WEBINTERFACE)) prntln(settings::getWebSettings().enabled);

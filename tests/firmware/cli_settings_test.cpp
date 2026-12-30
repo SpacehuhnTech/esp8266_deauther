@@ -39,8 +39,6 @@ TEST_F(CliSettingsTest, GetsTheVersionLanguageAndMacAddresses) {
 }
 
 TEST_F(CliSettingsTest, GetsTheIpAddress) {
-  GTEST_SKIP() << "Known bug #159";
-
   EXPECT_EQ(get("ip"), "192.168.4.1\r\n");
 }
 
