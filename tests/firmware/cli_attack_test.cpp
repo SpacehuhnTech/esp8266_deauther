@@ -397,8 +397,6 @@ TEST_F(CliScreenTest, KeepsTheModeWhenItIsUnknownOrMissing) {
 }
 
 TEST_F(CliScreenTest, DoesNotReportAChangeForAnUnknownMode) {
-  GTEST_SKIP() << "Known bug #156";
-
   EXPECT_EQ(countOf(run("screen mode bogus"), "Changed screen mode"), 0u);
 }
 

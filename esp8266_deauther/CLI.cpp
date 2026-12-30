@@ -1274,7 +1274,10 @@ void CLI::runCommand(String input) {
         else if (eqlsCMD(2, CLI_MODE_PACKETMONITOR)) displayUI.setMode(DISPLAY_MODE::PACKETMONITOR);
         else if (eqlsCMD(2, CLI_MODE_LOADINGSCREEN)) displayUI.setMode(DISPLAY_MODE::LOADSCAN);
         else if (eqlsCMD(2, CLI_MODE_MENU)) displayUI.setMode(DISPLAY_MODE::MENU);
-        else parameterError(list->get(2));
+        else {
+            parameterError(list->get(2));
+            return;
+        }
         prntln(CLI_CHANGED_SCREEN);
     }
 
