@@ -74,7 +74,7 @@ For what happens inside SCAN, SHOW, ATTACK and PACKET MONITOR, see [scanning](sc
 | Clock set time | +1 min (hold: +10 min) | -1 min (hold: -10 min) | Return to menu | Return to menu |
 | Clock display screens | (nothing) | (nothing) | Return to menu | (nothing) |
 | Intro | (nothing) | (nothing) | (nothing) | (nothing) |
-| Button test | (nothing) | (nothing) | (nothing) | (nothing) |
+| Button test | (nothing) | (nothing) | Return to menu | Return to menu |
 
 Holding UP or DOWN in the menu repeats the cursor movement. Holding UP or DOWN in the packet monitor repeats the channel change. When the display is off after a timeout, the first button press only wakes the display and does not act on the screen.
 
@@ -84,7 +84,7 @@ The intro is the first screen when the display is enabled. It shows the firmware
 
 #### Button test
 
-Shows the state of UP, DOWN, A and B (pressed or not). It is only reachable with `screen mode buttontest` and no button leaves it: `screen mode menu` returns to the menu.
+Shows the state of UP, DOWN, A and B (pressed or not). It is only reachable with `screen mode buttontest`. A click of A or B returns to the menu (`screen mode menu` also does). The click fires on release, so the screen shows the button while it is held; holding A for 800 ms or more does not leave.
 
 ### Serial command line
 
@@ -140,7 +140,7 @@ A compile-time define in `DisplayUI.h`, added by this fork in [#20](https://gith
 
 - `BUTTON_B` defaults to 255 in `A_config.h`, which the button library treats as not wired and never sets up. Only two board definitions set it (the DSTIKE USB and one Maltronics board). On every other board B is unavailable, and the `[BACK]` entry is the only way to go back.
 - The `LED` entry in the main menu exists only on boards that define `HIGHLIGHT_LED`. Three board definitions set it.
-- The button test is reachable only through `screen mode buttontest`. No button leaves it; `screen mode menu` returns to the menu.
+- The button test is reachable only through `screen mode buttontest`. A or B leaves it (only A on boards without a B button).
 - Behavior was checked by reading the code, not tested on a device.
 
 ### Known mismatches
@@ -148,7 +148,6 @@ A compile-time define in `DisplayUI.h`, added by this fork in [#20](https://gith
 Fixing these is tracked in separate issues:
 
 - [#68](https://github.com/darthjee/esp8266_deauther/issues/68): `settings.md` says `displayTimeout` 0 disables the timeout. In `DisplayUI::update()` a value of 0 makes the display turn off right away and wake only through `screen on`.
-- [#69](https://github.com/darthjee/esp8266_deauther/issues/69): no button leaves the button test screen.
 - [#62](https://github.com/darthjee/esp8266_deauther/issues/62): B does not leave the clock display screens.
 - [#162](https://github.com/darthjee/esp8266_deauther/issues/162): removing the last access point, station or name keeps its detail menu open, and crashes for a station.
 - [#163](https://github.com/darthjee/esp8266_deauther/issues/163): holding A to remove an SSID moves the cursor up.

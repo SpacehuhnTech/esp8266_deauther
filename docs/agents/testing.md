@@ -296,7 +296,6 @@ A test that runs into a known bug is written for the correct behavior and left p
 | [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | The web server's `application/json` content type, which `str()` corrupts on the host. Other tests of JSON answers do not check the type |
 | [#67](https://github.com/darthjee/esp8266_deauther/issues/67) | The display menu's access point clone, and the intro's first row, garbled by `str()` |
 | [#68](https://github.com/darthjee/esp8266_deauther/issues/68) | A `displayTimeout` of 0 turns the display off |
-| [#69](https://github.com/darthjee/esp8266_deauther/issues/69) | No button leaves the button test screen |
 | [#72](https://github.com/darthjee/esp8266_deauther/issues/72) | The `.lang` check for `cn.lang`, `cs.lang`, `nl.lang`, `pl.lang` and `th.lang` |
 | [#142](https://github.com/darthjee/esp8266_deauther/issues/142) | A quote or backslash in the SSID or password makes `/settings.json` invalid |
 | [#143](https://github.com/darthjee/esp8266_deauther/issues/143) | `settings::print()` alters an SSID or password with commas, braces or quotes |

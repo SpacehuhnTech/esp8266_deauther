@@ -300,15 +300,26 @@ TEST_F(DisplayButtonTest, UpAndDownDoNothingOnTheClockDisplay) {
 // ===== other screens ===== //
 
 TEST_F(DisplayButtonTest, AOrBLeaveTheButtonTest) {
-  GTEST_SKIP() << "Known bug #69";
-
   for (uint8_t button : { BUTTON_A, BUTTON_B }) {
+    SCOPED_TRACE(int(button));
     ui->setMode(DISPLAY_MODE::BUTTON_TEST);
 
     click(button);
 
-    EXPECT_EQ(DISPLAY_MODE::MENU, ui->getMode()) << int(button);
+    expectMenuAgain();
   }
+}
+
+TEST_F(DisplayButtonTest, UpDownAndAHeldAStayOnTheButtonTest) {
+  ui->setMode(DISPLAY_MODE::BUTTON_TEST);
+
+  for (uint8_t button : { BUTTON_UP, BUTTON_DOWN }) {
+    click(button);
+    hold(button);
+  }
+  hold(BUTTON_A);  // the hold suppresses the click
+
+  EXPECT_EQ(DISPLAY_MODE::BUTTON_TEST, ui->getMode());
 }
 
 TEST_F(DisplayButtonTest, ButtonsDoNothingOnTheIntroAndResettingScreens) {
