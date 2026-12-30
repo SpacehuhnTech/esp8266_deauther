@@ -300,7 +300,6 @@ A test that runs into a known bug is written for the correct behavior and left p
 | [#153](https://github.com/darthjee/esp8266_deauther/issues/153) | Starting an attack while another runs leaves no attack active, from the command line or the display menu |
 | [#154](https://github.com/darthjee/esp8266_deauther/issues/154) | `send deauth`, `beacon` and `probe` accept an invalid MAC address and transmit |
 | [#155](https://github.com/darthjee/esp8266_deauther/issues/155) | `startap` names the wrong invalid parameter |
-| [#157](https://github.com/darthjee/esp8266_deauther/issues/157) | `add ssid -ap` with an unknown id adds an empty SSID |
 | [#158](https://github.com/darthjee/esp8266_deauther/issues/158) | `remove ssid` names the wrong SSID |
 | [#159](https://github.com/darthjee/esp8266_deauther/issues/159) | `get ip` prints `true` |
 | [#160](https://github.com/darthjee/esp8266_deauther/issues/160) | `set macSt`, `macAP` and `ip` report success for an invalid value |

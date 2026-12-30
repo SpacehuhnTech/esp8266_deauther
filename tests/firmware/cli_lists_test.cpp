@@ -193,8 +193,6 @@ TEST_F(CliListTest, AddsTheSsidOfAnAccesspoint) {
 }
 
 TEST_F(CliListTest, AddsNoSsidForAnUnknownAccesspoint) {
-  GTEST_SKIP() << "Known bug #157";
-
   run("add ssid -ap 9");
   EXPECT_EQ(ssids.count(), 2);
 }
