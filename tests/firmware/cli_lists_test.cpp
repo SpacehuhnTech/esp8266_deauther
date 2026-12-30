@@ -338,8 +338,6 @@ TEST_F(CliListTest, RemoveReportsAnUnknownListOrNumber) {
 }
 
 TEST_F(CliListTest, NamesTheRemovedSsid) {
-  GTEST_SKIP() << "Known bug #158";
-
   EXPECT_TRUE(Contains(run("remove ssid 0"), "Removed SSID first"));
 }
 

@@ -157,9 +157,9 @@ String SSIDs::getEncStr(int num) {
 void SSIDs::remove(int num) {
     if (!check(num)) return;
 
-    internal_remove(num);
     prnt(SS_REMOVED);
     prntln(getName(num));
+    internal_remove(num);
     changed = true;
 }
 
