@@ -21,3 +21,4 @@ coverage/
 
 # Claude Code local state
 .claude/state/
+graphify-out/graph.html
