@@ -12,7 +12,7 @@ The clock's fonts (`ArialMT_Plain_24`, `Cryptic_Plain_36`, `Predator_Plain_24` a
 
 ### Requirements and running it
 
-The tool needs Docker and Docker Compose; there is no documented way to run it with a host Ruby install. From `utils/font_helper/`:
+The tool needs Docker and Docker Compose; there is no documented way to run it with a host Ruby install (only the [font check](#verifying-a-font-against-the-firmware) has a host mode, used by CI). From `utils/font_helper/`:
 
 ```bash
 ./font_helper.sh script fonts/<name>/script.yml
@@ -198,7 +198,7 @@ What `Open` reads is exactly what `Write` produces: the body of an OLED display 
 
 ### Installing a font in the firmware
 
-There is no automation for this step. A generated `output.txt` is copied by hand into `esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayFonts.h`, between that font's `const uint8_t <Name>[] PROGMEM = {` and the closing `};`, and the array name is then referenced from `esp8266_deauther/Clock.cpp`. `AGENTS.md`'s rule against editing the third-party libraries in `esp8266_deauther/src/` explicitly excepts "the display fonts added by this fork", which is what makes this hand copy sanctioned rather than a violation.
+There is no automation for this step, but the result is [checked](#verifying-a-font-against-the-firmware). A generated `output.txt` is copied by hand into `esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayFonts.h`, between that font's `const uint8_t <Name>[] PROGMEM = {` and the closing `};`, and the array name is then referenced from `esp8266_deauther/Clock.cpp`. `AGENTS.md`'s rule against editing the third-party libraries in `esp8266_deauther/src/` explicitly excepts "the display fonts added by this fork", which is what makes this hand copy sanctioned rather than a violation.
 
 | Script folder | Size | Firmware array | Clock mode |
 |---------------|------|-----------------|------------|
@@ -210,11 +210,19 @@ There is no automation for this step. A generated `output.txt` is copied by hand
 
 See [Clock](clock.md) for what each mode actually draws. `Random_Plain_24` is 29 pixels high despite its name. `fonts/crypt/` is an earlier, 24-high cryptic font superseded by `fonts/crypt_36/`; its output is not used by any array and its script is kept only as a record.
 
-The four installed fonts' `output.txt` matched their arrays in `OLEDDisplayFonts.h` byte for byte when this page was written, so the committed scripts did reproduce the firmware's fonts at that time. Nothing keeps that true automatically; see [Verifying a font against the firmware](#verifying-a-font-against-the-firmware) and [#103](https://github.com/darthjee/esp8266_deauther/issues/103).
-
 ### Verifying a font against the firmware
 
-Nothing automates this, so it is a manual procedure: run the font's script (`./font_helper.sh script fonts/<name>/script.yml`), then diff the regenerated `output.txt` against the body of the matching array in `OLEDDisplayFonts.h`. See [#103](https://github.com/darthjee/esp8266_deauther/issues/103) for turning this into a committed check. Running the script overwrites the committed `output.txt` in place, so check `git status` afterwards and discard the rewrite once the comparison is done.
+From the repository root:
+
+```bash
+.claude/scripts/check_fonts.sh
+```
+
+It regenerates each installed font from its `script.yml` and compares the result with the body of the matching array in `OLEDDisplayFonts.h`, so the scripts stay the source of truth. It prints `OK` or `FAIL` per array, with a unified diff for each mismatch, and exits non-zero on any of them. The scripts run on a temporary copy of the fonts, so the committed `output.txt` files are not rewritten.
+
+The script maps each folder to its array name. `fonts/crypt/` is marked as not installed and is skipped, and a folder missing from the mapping fails the check: add new fonts to it.
+
+By default the font helper runs in its container. `FONT_HELPER_RUNNER=host` runs it with `bundle exec ruby` instead, which the CircleCI `font_arrays` job uses, since it already runs in a Ruby image.
 
 ### The existing fonts
 
@@ -238,10 +246,11 @@ The five folders under `utils/font_helper/fonts/` show two shapes of the pipelin
 - `utils/font_helper/font_helper.rb`, `utils/font_helper/font_helper.sh`, `utils/font_helper/Dockerfile`, `utils/font_helper/docker-compose.yml`: the entry point and the container it runs in.
 - `esp8266_deauther/src/esp8266-oled-ssd1306-4.1.0/OLEDDisplayFonts.h`: where a generated font is installed by hand.
 - `esp8266_deauther/Clock.{h,cpp}`: where an installed font's array name is used.
+- `.claude/scripts/check_fonts.sh`: [compares the installed arrays with the font scripts](#verifying-a-font-against-the-firmware).
 - `.claude/scripts/check_font-helper.sh`: runs the font helper's RSpec suite and RuboCop over `utils/font_helper/source` and `utils/font_helper/spec`. That test and lint setup is out of scope for this page.
 - `development-tools.md`: the other tools under `utils/` (not yet written; this will become a link once that page exists).
 
 ## Limitations
 
-- There is no automation installing a generated font into `OLEDDisplayFonts.h`, and nothing checks that the header still matches the script that produced it, so a font edited directly in the header can drift from `utils/font_helper/fonts/` silently. See [#103](https://github.com/darthjee/esp8266_deauther/issues/103).
-- Docker is required; there is no documented way to run the tool with a host Ruby install.
+- There is no automation installing a generated font into `OLEDDisplayFonts.h`; the copy is manual.
+- Docker is required; there is no documented way to run the tool with a host Ruby install, apart from the font check's host mode.

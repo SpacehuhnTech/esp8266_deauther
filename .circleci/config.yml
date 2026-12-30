@@ -16,6 +16,8 @@ workflows:
           step_name: RuboCop
           script: rubocop source spec
           filters: *all_tags
+      - font_arrays:
+          filters: *all_tags
       - firmware_build:
           filters: *all_tags
       - firmware_tests:
@@ -117,6 +119,23 @@ jobs:
           steps:
             - upload_codacy_coverage:
                 report: utils/font_helper/coverage/lcov.info
+
+  # Checks that the firmware's font arrays still match the font helper scripts.
+  # See docs/agents/functionalities/font-helper.md.
+  font_arrays:
+    docker:
+      - image: darthjee/circleci_ruby_331:1.2.0
+    working_directory: ~/project/utils/font_helper
+    steps:
+      - checkout:
+          path: ~/project
+      - run:
+          name: Bundle install
+          command: bundle install
+      - run:
+          name: Compare the font arrays with the font scripts
+          working_directory: ~/project
+          command: FONT_HELPER_RUNNER=host .claude/scripts/check_fonts.sh
 
   # Compiles the firmware (esp8266_deauther) and the reset sketch (Reset_Sketch)
   # with arduino-cli. See docs/agents/testing.md#firmware-build.

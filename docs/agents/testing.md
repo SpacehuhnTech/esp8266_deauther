@@ -2,7 +2,7 @@
 
 Every component of the repository has automated checks. Their tests live in `tests/` (except the font helper's specs, which stay in `utils/font_helper/spec/`), each runs locally through a script in `.claude/scripts/`, and each runs on CI as a job of the CircleCI `test` workflow. The commands to run for a given change are listed in [CI Checks](contributing.md#ci-checks), and the owner of each test folder in [Folder Structure](folder-structure.md#tests).
 
-The sections below cover the firmware, the web interface and the Python utilities. The font helper's RSpec and RuboCop checks are described with the [font helper](functionalities/font-helper.md). No test uses the network: it is only used to download the pinned tools and dependencies.
+The sections below cover the firmware, the web interface and the Python utilities. The font helper's RSpec and RuboCop checks are described with the [font helper](functionalities/font-helper.md), as is the `font_arrays` check that the firmware's font arrays [still match the font scripts](functionalities/font-helper.md#verifying-a-font-against-the-firmware). No test uses the network: it is only used to download the pinned tools and dependencies.
 
 ## Firmware build
 
